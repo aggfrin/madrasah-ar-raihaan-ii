@@ -124,23 +124,56 @@ async function init(){
 
 async function loadStudents(){
   let ids=null;
+
   if(!isMentor){
     const [parentRes,ownRes]=await Promise.all([
-      supabase.from('parent_student_links').select('student_id').eq('parent_user_id',currentUser.id),
-      supabase.from('student_accounts').select('student_id').eq('user_id',currentUser.id)
+      supabase.from('parent_student_links')
+        .select('student_id')
+        .eq('parent_user_id',currentUser.id),
+      supabase.from('student_accounts')
+        .select('student_id')
+        .eq('user_id',currentUser.id)
     ]);
+
     if(parentRes.error) throw parentRes.error;
     if(ownRes.error) throw ownRes.error;
-    ids=[...new Set([...(parentRes.data||[]),...(ownRes.data||[])].map(x=>x.student_id))];
-    if(!ids.length){$('studentSelect').innerHTML='<option value="">Belum ada santri terhubung</option>';showMessage('Akun ini belum terhubung dengan data santri. Silakan hubungi pembimbing madrasah.');return;}
+
+    ids=[...new Set([
+      ...(parentRes.data||[]),
+      ...(ownRes.data||[])
+    ].map(x=>x.student_id))];
+
+    if(!ids.length){
+      $('studentSelect').innerHTML=
+        '<option value="">Belum ada santri terhubung</option>';
+      showMessage('Akun ini belum terhubung dengan data santri.');
+      return;
+    }
   }
-  let query=supabase.from('students').select('id,full_name,class_id,status,classes(class_name)').order('full_name');
+
+  let query=supabase
+    .from('students')
+    .select('id,full_name,class_id,status')
+    .order('full_name');
+
   if(ids) query=query.in('id',ids);
+
   const {data,error}=await query;
+
   if(error) throw error;
+
   students=data||[];
+
   renderStudentOptions();
+
   if(isMentor) setupBatchTargets();
+
+  if(isMentor && students.length===0){
+    showMessage(
+      'Akun pembimbing terdeteksi, tetapi daftar santri kosong. Periksa izin baca tabel students.',
+      'error'
+    );
+  }
 }
 function renderStudentOptions(){
   const search=$('studentSearch').value.trim().toLocaleLowerCase('id');
