@@ -293,11 +293,28 @@ function renderPayments(){
     const history=transactions.filter(x=>x.payment_item_id===item.id);
     const batch=item.batch_id?batchDetails[item.batch_id]:null;
     const due=batch?.due_date?` · Batas: ${new Date(batch.due_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}`:'';
-    return `<article class="payment-card"><div class="payment-top"><div><h4>${escapeHtml(item.payment_type)}${batch?' · Tagihan massal':''}</h4><p>${escapeHtml(batch?.title||item.description||'Tidak ada keterangan')}${due}</p></div><span class="status ${t.done?'paid':''}">${t.done?'LUNAS':'BELUM LUNAS'}</span></div><div class="money-line"><span>Total: <b>${rupiah(t.total)}</b></span><span>Dibayar: <b>${rupiah(t.paid)}</b></span><span>Sisa: <b>${rupiah(t.remaining)}</b></span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="history"><strong>Riwayat pembayaran (${history.length})</strong>${history.length?history.map(x=>`<div class="history-row"><span>${new Date(x.payment_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span><b>${rupiah(x.amount)}</b></div>`).join(''):'<div class="history-row">Belum ada pembayaran.</div>'}</div>${isMentor&&!t.done?`<div class="actions"><button class="btn gold" data-pay="${item.id}" data-left="${t.remaining}">＋ Catat Pembayaran</button></div>`:''}</article>`;
+    const actions=isMentor?`<div class="actions">${!t.done?`<button class="btn gold" data-pay="${item.id}" data-left="${t.remaining}">＋ Catat Pembayaran</button>`:''}${t.paid===0?`<button class="btn danger" data-delete-payment="${item.id}" data-batch="${item.batch_id||''}">Hapus Tagihan</button>`:`<span class="hint">Tagihan tidak dapat dihapus karena sudah memiliki pembayaran.</span>`}</div>`:'';
+    return `<article class="payment-card"><div class="payment-top"><div><h4>${escapeHtml(item.payment_type)}${batch?' · Tagihan massal':''}</h4><p>${escapeHtml(batch?.title||item.description||'Tidak ada keterangan')}${due}</p></div><span class="status ${t.done?'paid':''}">${t.done?'LUNAS':'BELUM LUNAS'}</span></div><div class="money-line"><span>Total: <b>${rupiah(t.total)}</b></span><span>Dibayar: <b>${rupiah(t.paid)}</b></span><span>Sisa: <b>${rupiah(t.remaining)}</b></span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="history"><strong>Riwayat pembayaran (${history.length})</strong>${history.length?history.map(x=>`<div class="history-row"><span>${new Date(x.payment_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span><b>${rupiah(x.amount)}</b></div>`).join(''):'<div class="history-row">Belum ada pembayaran.</div>'}</div>${actions}</article>`;
   }).join('');
   $('paymentList').innerHTML=html||'<div class="empty-state"><strong>Belum ada tagihan</strong>Jika ada biaya yang perlu dibayarkan, pembimbing dapat membuat tagihan baru.</div>';
   $('statTotal').textContent=rupiah(total);$('statPaid').textContent=rupiah(paid);$('statRemaining').textContent=rupiah(Math.max(0,total-paid));
   $('paymentList').querySelectorAll('[data-pay]').forEach(btn=>btn.addEventListener('click',()=>recordPayment(Number(btn.dataset.pay),Number(btn.dataset.left))));
+  $('paymentList').querySelectorAll('[data-delete-payment]').forEach(btn=>btn.addEventListener('click',()=>deletePaymentItem(Number(btn.dataset.deletePayment),Boolean(btn.dataset.batch))));
+}
+async function deletePaymentItem(itemId,isBatch){
+  if(!isMentor||busy)return;
+  const message=isBatch
+    ?'Tagihan ini merupakan bagian dari tagihan massal. Seluruh tagihan dalam kelompok tersebut untuk semua santri akan dihapus jika belum ada pembayaran pada satu pun tagihan. Lanjutkan?'
+    :'Tagihan ini akan dihapus permanen karena belum memiliki pembayaran. Lanjutkan?';
+  if(!confirm(message))return;
+  setBusy(true);
+  try{
+    const {data,error}=await supabase.rpc('delete_student_payment_item',{p_item_id:itemId});
+    if(error)throw error;
+    await loadPayments();
+    showMessage(data||'Tagihan berhasil dihapus.','success');
+  }catch(err){showMessage('Tagihan tidak dapat dihapus: '+err.message,'error');}
+  finally{setBusy(false);}
 }
 async function createPayment(e){
   e.preventDefault();if(!isMentor||!selected||busy)return;
