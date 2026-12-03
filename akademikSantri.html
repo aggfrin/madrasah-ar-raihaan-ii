@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183c32">
+<title>Nilai & Hafalan | MADRASAH AR-RAIHAAN II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#183c32;--g2:#245344;--gold:#b08a4b;--cream:#f5efe4;--paper:#fffdf9;--brown:#2c211b;--muted:#827c72;--line:#ece5d9;--soft:#edf4ee;--shadow:0 12px 35px #2c211b0e}
+*{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(ellipse at 5% 5%,#b08a4b17,transparent 28%),radial-gradient(ellipse at 95% 25%,#24534412,transparent 30%),var(--cream);color:var(--brown);font:13px/1.7 Montserrat,sans-serif}button,select{font:inherit}
+header{background:linear-gradient(120deg,#142f28,#183c32 55%,#285541);color:white;padding:22px 6%}.head{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:13px}.brand-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#d8b979,#a98142);display:grid;place-items:center;font-size:22px}.brand h2{font:700 25px 'Cormorant Garamond',serif;letter-spacing:.7px}.brand small{display:block;color:#e2d9c9;font-size:9px;letter-spacing:1.8px}.head-tag{font-size:9px;letter-spacing:1.3px;border:1px solid #ffffff44;border-radius:30px;padding:8px 13px;color:#e8ddca}
+main{max-width:1200px;margin:28px auto;padding:0 20px 45px}.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:18px}.welcome h1{font:700 36px 'Cormorant Garamond',serif;color:var(--g);line-height:1.2}.welcome p{color:var(--muted);font-size:11px;margin-top:5px}.student-switch{display:flex;align-items:center;gap:9px}.student-switch label{font-size:10px;color:var(--muted);font-weight:700}
+select{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:white;color:var(--g);font:600 10px Montserrat,sans-serif;max-width:260px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 17px}nav a{text-decoration:none;white-space:nowrap;padding:10px 16px;border-radius:11px;background:#fffdf9d9;border:1px solid var(--line);color:#71695e;font-size:10px;font-weight:700}nav a.active,nav a:hover{background:var(--g);color:white;border-color:var(--g)}
+#message{display:none;padding:12px 15px;border-radius:11px;margin-bottom:15px;font-size:11px}#message.show{display:block}#message.error{background:#f8e9e6;color:#a64d42}#message.info{background:#f7f0e2;color:#80653b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.card{min-width:0;background:var(--paper);border:1px solid #b08a4b2b;border-radius:19px;padding:22px;box-shadow:var(--shadow);overflow:hidden}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:17px}.title{display:flex;align-items:center;gap:9px;color:var(--g);font-size:11px;font-weight:700;letter-spacing:.8px}.title:before{content:"";width:4px;height:20px;border-radius:5px;background:var(--gold)}.sub{font-size:9px;color:var(--muted);margin-top:4px}.chart{display:grid;gap:15px}.barrow{display:grid;grid-template-columns:112px 1fr 40px;gap:9px;align-items:center}.barlabel{font-size:10px;color:#71695e;font-weight:600}.track{height:9px;background:#eee9df;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,#326b55,#83a88a);transition:width .6s}.number{text-align:right;color:var(--g);font-size:11px;font-weight:700}.empty{padding:17px 12px;text-align:center;border:1px dashed #e5dccd;background:#f8f4ed;border-radius:11px;color:var(--muted);font-size:10px;line-height:1.8}.note{font-size:9px;color:var(--muted);margin-top:15px;padding-top:12px;border-top:1px dashed var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat{padding:10px 9px;background:#f6f1e8;border:1px solid #eee5d5;border-radius:11px}.stat span{display:block;font-size:8px;color:var(--muted)}.stat strong{display:block;color:var(--g);font-size:19px}
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cat{width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:12px;padding:12px 10px;color:var(--brown)}.cat:hover,.cat.active{border-color:var(--gold);background:#f8f4eb}.cat.locked{opacity:.65}.cat-top{display:flex;justify-content:space-between;align-items:center}.cat-icon{width:29px;height:29px;border-radius:9px;background:#eee5d4;color:var(--g);display:grid;place-items:center}.cat-state{font-size:8px;color:var(--g);font-weight:700}.cat h3{font-size:10px;color:var(--g);margin-top:7px}.cat p{font-size:8px;color:var(--muted);margin-top:3px}.cat .track{height:5px;margin-top:9px}.cat .fill{background:linear-gradient(90deg,#b08a4b,#dfc17d)}.cat-count{display:flex;justify-content:space-between;font-size:8px;color:var(--muted);margin-top:5px}
+#lockInfo{display:none;margin-top:11px;padding:10px 12px;border-radius:10px;background:#f7f0e2;border-left:3px solid var(--gold);font-size:9px;color:#80653b}
+#materials{display:none;margin-top:13px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}#materials.open{display:block}.mat-head{padding:11px 13px;background:#f3eee4;display:flex;justify-content:space-between;color:var(--g);font-size:11px;font-weight:700}.mat-head button{border:0;background:none;font-size:18px;color:var(--muted)}#matList{max-height:260px;overflow:auto}.mat{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 13px;border-top:1px solid #f0ebe2}.mat-name{font-size:9px;color:#625b51}.pill{font-size:8px;font-weight:700;white-space:nowrap;padding:4px 8px;border-radius:20px}.done{background:#eaf2e9;color:var(--g)}.pending{background:#f6eee2;color:#92703e}
+.evals{display:grid;gap:15px}.evalrow{display:grid;grid-template-columns:145px 1fr 30px;gap:9px;align-items:center}.evalname{font-size:9px;color:#71695e;font-weight:600}.evaltrack{height:9px;background:#eee9df;border-radius:20px;overflow:hidden}.evalfill{height:100%;width:0;border-radius:20px}.evalgrade{text-align:right;font-size:11px;color:var(--g);font-weight:700}
+.overall{display:flex;align-items:center;gap:18px}.donut{width:122px;height:122px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--g2) 0deg,#e9e2d6 0deg)}.donut-inner{width:92px;height:92px;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center}.donut-inner strong{font:700 31px 'Cormorant Garamond',serif;color:var(--g);line-height:1}.donut-inner small{font-size:8px;color:var(--muted);letter-spacing:.8px;margin-top:5px}.overall-info h3{font-size:11px;color:var(--g);margin-bottom:5px}.overall-info p{font-size:9px;color:var(--muted);line-height:1.8}.overall-bars{display:grid;gap:12px;margin-top:19px}.overall-row{display:grid;grid-template-columns:130px 1fr 30px;gap:8px;align-items:center}.overall-row span{font-size:9px;color:#71695e}.overall-row strong{font-size:9px;text-align:right;color:var(--g)}.overall-row .track{height:7px}.overall-row:nth-child(1) .fill{background:linear-gradient(90deg,#326b55,#6b9a78)}.overall-row:nth-child(2) .fill{background:linear-gradient(90deg,#b08a4b,#dfc17d)}.overall-row:nth-child(3) .fill{background:linear-gradient(90deg,#4d8290,#83b2b4)}.overall-row:nth-child(4) .fill{background:linear-gradient(90deg,#9b7650,#c6a477)}
+footer{text-align:center;color:#8b8377;font-size:9px;padding:24px 15px;line-height:2;border-top:1px solid #b08a4b26;background:#fffdf973}
+@media(max-width:700px){header{padding:17px 5%}.brand h2{font-size:19px}.brand-icon{width:40px;height:40px}.brand small{font-size:8px}.head-tag{display:none}main{margin-top:21px;padding:0 13px 30px}.welcome{display:block}.welcome h1{font-size:30px}.student-switch{margin-top:12px}.student-switch select{flex:1;max-width:none}.grid{grid-template-columns:1fr;gap:14px}.card{padding:17px 15px;border-radius:16px}.barrow{grid-template-columns:105px 1fr 37px;gap:8px}.evalrow{grid-template-columns:125px 1fr 28px;gap:7px}.overall{gap:14px}.donut{width:105px;height:105px}.donut-inner{width:79px;height:79px}.donut-inner strong{font-size:27px}.overall-row{grid-template-columns:120px 1fr 28px}}
+@media(max-width:360px){.barrow{grid-template-columns:91px 1fr 33px}.evalrow{grid-template-columns:110px 1fr 26px}.overall-row{grid-template-columns:104px 1fr 26px}.donut{width:94px;height:94px}.donut-inner{width:70px;height:70px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><div class="brand-icon">✦</div><div><h2>MADRASAH AR-RAIHAAN II</h2><small>PORTAL INFORMASI AKADEMIK</small></div></div><div class="head-tag">PORTAL SANTRI & WALI MURID</div></div></header>
+<main>
+<section class="welcome"><div><h1>Nilai & Hafalan</h1><p>Pantau hasil belajar, perkembangan diri, dan perjalanan hafalan santri.</p></div><div class="student-switch" id="studentSwitch" hidden><label for="studentSelect">SANTRI</label><select id="studentSelect"></select></div></section>
+<nav><a href="profil.html">⌂ Profil</a><a class="active" href="akademikSantri.html">◈ Nilai & Hafalan</a><a href="kehadiranAdministrasi.html">▣ Administrasi & Absensi</a></nav>
+<div id="message"></div>
+<section class="grid">
+<article class="card">
+ <div class="card-head"><div><div class="title">DIAGRAM NILAI MATA PELAJARAN</div><p class="sub">Nilai mengikuti semester yang dipilih.</p></div><select id="semester"><option>Ganjil</option><option>Genap</option></select></div>
+ <div id="subjectChart" class="chart"><div class="empty">Memuat nilai...</div></div><div class="note">Nilai diperbarui dari tabel nilai yang sama dengan halaman pembimbing. Nilai kosong ditampilkan sebagai —.</div>
+</article>
+<article class="card">
+ <div class="card-head"><div><div class="title">DIAGRAM PERKEMBANGAN HAFALAN</div><p class="sub">Ketuk kategori untuk melihat semua materi dan statusnya.</p></div></div>
+ <div class="stats"><div class="stat"><span>SUDAH SELESAI</span><strong id="doneCount">—</strong></div><div class="stat"><span>BELUM SELESAI</span><strong id="leftCount">—</strong></div><div class="stat"><span>PENCAPAIAN</span><strong id="percent">—</strong></div></div>
+ <div id="categories" class="categories"><div class="empty">Memuat kategori...</div></div><div id="lockInfo"></div>
+ <div id="materials"><div class="mat-head"><span id="matTitle">Daftar hafalan</span><button id="closeMaterials" type="button" aria-label="Tutup">×</button></div><div id="matList"></div></div>
+ <div class="note">Status hafalan mengikuti setoran yang dicatat pembimbing pada halaman Hafalan.</div>
+</article>
+<article class="card">
+ <div class="card-head"><div><div class="title">PERKEMBANGAN DIRI SANTRI</div><p class="sub">Empat aspek berdasarkan evaluasi terbaru pembimbing.</p></div></div>
+ <div id="evaluationChart" class="evals"><div class="empty">Memuat evaluasi...</div></div><div class="note" id="evaluationDate">Tanggal penilaian: —</div>
+</article>
+<article class="card">
+ <div class="card-head"><div><div class="title">RINGKASAN AKADEMIK</div><p class="sub">Perhitungan konsisten dengan ringkasan pada profil santri.</p></div></div>
+ <div class="overall"><div class="donut" id="donut"><div class="donut-inner"><strong id="average">—</strong><small>RATA-RATA</small></div></div><div class="overall-info"><h3 id="averageLabel">Belum ada penilaian</h3><p>Rata-rata nilai mata pelajaran dan evaluasi pembimbing. Jika keduanya tersedia, masing-masing berbobot 50%.</p></div></div>
+ <div id="overallBars" class="overall-bars"></div><div class="note">Ringkasan menggunakan seluruh nilai tersimpan dan evaluasi terbaru, sama seperti profil.html.</div>
+</article>
+</section>
+</main>
+<footer>MADRASAH AR-RAIHAAN II · Portal Informasi Akademik Santri<br>Mengaji dengan cinta, belajar tentang kehidupan.</footer>
+<script type="module">
+import { supabase } from './js/supabase.js';
+const $=id=>document.getElementById(id);
+const categoriesOrder=['Wudhu','Sholat','Safinatun Najah','Surat Pendek'];
+const categoryInfo={'Wudhu':['◈','Doa dan bacaan dalam tahapan berwudhu.'],'Sholat':['۞','Niat dan bacaan dalam rangkaian sholat.'],'Safinatun Najah':['✦','Materi dasar ilmu fikih.'],'Surat Pendek':['۞','Al-Fatihah dan surat-surat Juz 30.']};
+const subjectConfig=[
+ {label:'Tajwid',aliases:['tajwid']},
+ {label:'Aqidah Akhlaq',aliases:['aqidah akhlaq','aqidah akhlak','akidah akhlak','akidah akhlaq']},
+ {label:'Fiqih',aliases:['fiqih','fikih']},
+ {label:'B. Arab',aliases:['b arab','bahasa arab','arab']},
+ {label:'Imla',aliases:['imla']},
+ {label:'SKI',aliases:['ski','sejarah kebudayaan islam']}
+];
+const evalConfig=[
+ {key:'politeness',label:'Kesopanan',color:'linear-gradient(90deg,#326b55,#6b9a78)'},
+ {key:'memorization',label:'Kemampuan Menghafal',color:'linear-gradient(90deg,#b08a4b,#dfc17d)'},
+ {key:'understanding',label:'Memahami Materi',color:'linear-gradient(90deg,#4d8290,#83b2b4)'},
+ {key:'btq',label:"Baca Tulis Al-Qur'an (BTQ)",color:'linear-gradient(90deg,#9b7650,#c6a477)'}
+];
+const letterScore={A:90,B:80,C:70,D:60,E:50};
+let students=[],subjects=[],materials=[],grades=[],records=[],evaluation=null,studentId=null,activeCategory=null,shortUnlocked=false;
+function msg(t,type='info'){$('message').textContent=t;$('message').className='show '+type}
+function normalize(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ')}
+function score(v){if(v===null||v===undefined||v==='')return null;let s=String(v).trim().toUpperCase();if(letterScore[s]!==undefined)return letterScore[s];let n=Number(v);return Number.isFinite(n)&&n>=0&&n<=100?n:null}
+function avg(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
+function categoryItems(c){return materials.filter(x=>x.category===c).sort((a,b)=>(a.sort_order??0)-(b.sort_order??0))}
+function completed(c,m){return records.some(x=>x.category===c&&x.material===m&&x.is_completed===true)}
+function dateText(v){if(!v)return '—';let d=new Date(v+'T00:00:00');return isNaN(d)?'—':d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
+function setBar(host,label,value){
+ const row=document.createElement('div');row.className='barrow';const name=document.createElement('div');name.className='barlabel';name.textContent=label;
+ const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=value===null?'0%':Math.max(0,Math.min(100,value))+'%';track.append(fill);
+ const n=document.createElement('div');n.className='number';n.textContent=value===null?'—':Number.isInteger(value)?value:value.toFixed(1);row.append(name,track,n);host.append(row);
+}
+function drawSubjects(){
+ const host=$('subjectChart');host.innerHTML='';let count=0;const sem=$('semester').value;
+ subjectConfig.forEach(c=>{
+  const s=subjects.find(x=>c.aliases.includes(normalize(x.subject_name)));
+  const rows=s?grades.filter(g=>String(g.subject_id)===String(s.id)&&g.semester===sem):[];
+  rows.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+  let v=rows.length?Number(rows[0].score):null;if(!Number.isFinite(v)||v<0||v>100)v=null;if(v!==null)count++;
+  setBar(host,c.label,v);
+ });
+ if(!count){const e=document.createElement('div');e.className='empty';e.textContent='Belum ada nilai pada enam mata pelajaran untuk semester '+sem+'.';host.append(e)}
+}
+function drawEvaluation(){
+ const host=$('evaluationChart');host.innerHTML='';
+ evalConfig.forEach(c=>{
+  const v=evaluation?score(evaluation[c.key]):null;const row=document.createElement('div');row.className='evalrow';
+  const name=document.createElement('div');name.className='evalname';name.textContent=c.label;
+  const track=document.createElement('div');track.className='evaltrack';const fill=document.createElement('div');fill.className='evalfill';fill.style.background=c.color;fill.style.width=v===null?'0%':v+'%';track.append(fill);
+  const grade=document.createElement('div');grade.className='evalgrade';grade.textContent=evaluation?.[c.key]||'—';row.append(name,track,grade);host.append(row);
+ });
+ $('evaluationDate').textContent='Tanggal penilaian: '+(evaluation?.assessment_date?dateText(evaluation.assessment_date):'belum ada evaluasi');
+}
+function drawOverall(){
+ const subjectValues=grades.map(x=>Number(x.score)).filter(x=>Number.isFinite(x)&&x>=0&&x<=100);
+ const subjectAverage=avg(subjectValues);
+ const evaluationValues=evaluation?evalConfig.map(x=>score(evaluation[x.key])).filter(x=>x!==null):[];
+ const evaluationAverage=avg(evaluationValues);let total=null;
+ if(subjectAverage!==null&&evaluationAverage!==null){total=(subjectAverage+evaluationAverage)/2;$('averageLabel').textContent='Nilai akademik dan evaluasi'}
+ else if(subjectAverage!==null){total=subjectAverage;$('averageLabel').textContent='Rata-rata nilai mata pelajaran'}
+ else if(evaluationAverage!==null){total=evaluationAverage;$('averageLabel').textContent='Rata-rata evaluasi pembimbing'}
+ else $('averageLabel').textContent='Belum ada penilaian';
+ $('average').textContent=total===null?'—':total.toFixed(1);let deg=total===null?0:Math.max(0,Math.min(100,total))*3.6;
+ $('donut').style.background=`conic-gradient(var(--g2) 0deg ${deg}deg,#e9e2d6 ${deg}deg 360deg)`;
+ const host=$('overallBars');host.innerHTML='';
+ evalConfig.forEach(c=>{const v=evaluation?score(evaluation[c.key]):null;const row=document.createElement('div');row.className='overall-row';const label=document.createElement('span');label.textContent=c.label;const track=document.createElement('div');track.className='track';const fill=document.createElement('div');fill.className='fill';fill.style.width=v===null?'0%':v+'%';track.append(fill);const val=document.createElement('strong');val.textContent=evaluation?.[c.key]||'—';row.append(label,track,val);host.append(row)});
+}
+function drawHafalan(){
+ const total=materials.length,done=records.filter(x=>x.is_completed===true).length,left=Math.max(0,total-done);
+ $('doneCount').textContent=done;$('leftCount').textContent=left;$('percent').textContent=(total?Math.round(done/total*100):0)+'%';
+ const host=$('categories');host.innerHTML='';
+ categoriesOrder.forEach(c=>{
+  const list=categoryItems(c),n=list.filter(x=>completed(c,x.material)).length,p=list.length?Math.round(n/list.length*100):0,locked=c==='Surat Pendek'&&!shortUnlocked;
+  const b=document.createElement('button');b.type='button';b.className='cat'+(activeCategory===c?' active':'')+(locked?' locked':'');
+  const top=document.createElement('div');top.className='cat-top';const icon=document.createElement('span');icon.className='cat-icon';icon.textContent=locked?'🔒':categoryInfo[c][0];const state=document.createElement('span');state.className='cat-state';state.textContent=locked?'TERKUNCI':(list.length&&n===list.length?'SELESAI':'PROGRES');top.append(icon,state);
+  const h=document.createElement('h3');h.textContent=c;const desc=document.createElement('p');desc.textContent=locked?'Selesaikan tiga kategori prasyarat untuk membuka.':categoryInfo[c][1];
+  const tr=document.createElement('div');tr.className='track';const f=document.createElement('div');f.className='fill';f.style.width=p+'%';tr.append(f);
+  const count=document.createElement('div');count.className='cat-count';const a=document.createElement('span');a.textContent=n+' dari '+list.length+' selesai';const z=document.createElement('span');z.textContent=p+'%';count.append(a,z);b.append(top,h,desc,tr,count);
+  b.addEventListener('click',()=>{if(locked)return;activeCategory=activeCategory===c?null:c;drawHafalan();drawMaterials()});host.append(b);
+ });
+ if(!shortUnlocked){const prereq=['Wudhu','Sholat','Safinatun Najah'].map(c=>c+' '+categoryItems(c).filter(x=>completed(c,x.material)).length+'/'+categoryItems(c).length).join(' · ');$('lockInfo').style.display='block';$('lockInfo').textContent='Surat Pendek belum terbuka. Selesaikan seluruh materi prasyarat: '+prereq+'.'}else $('lockInfo').style.display='none';
+}
+function drawMaterials(){
+ const panel=$('materials');if(!activeCategory){panel.classList.remove('open');return}
+ const list=categoryItems(activeCategory);$('matTitle').textContent=activeCategory+' · '+list.filter(x=>completed(activeCategory,x.material)).length+'/'+list.length+' selesai';
+ const host=$('matList');host.innerHTML='';
+ if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='Belum ada materi untuk kategori ini.';host.append(e)}
+ list.forEach(x=>{const yes=completed(activeCategory,x.material);const row=document.createElement('div');row.className='mat';const name=document.createElement('span');name.className='mat-name';name.textContent=x.material;const status=document.createElement('span');status.className='pill '+(yes?'done':'pending');status.textContent=yes?'✓ Sudah dihafal':'Belum dihafal';row.append(name,status);host.append(row)});
+ panel.classList.add('open');
+}
+async function loadDetails(ids){
+ if(!ids.length)return [];
+ const {data,error}=await supabase.from('students').select('id,full_name,classes(class_name)').in('id',ids).order('full_name');if(error)throw error;return data||[];
+}
+async function loadStudent(id){
+ studentId=id;activeCategory=null;
+ $('subjectChart').innerHTML='<div class="empty">Memuat nilai...</div>';$('categories').innerHTML='<div class="empty">Memuat hafalan...</div>';
+ const [g,e,r]=await Promise.all([
+  supabase.from('grades').select('id,student_id,subject_id,score,semester,created_at').eq('student_id',id),
+  supabase.from('student_evaluations').select('politeness,understanding,memorization,btq,assessment_date').eq('student_id',id).order('assessment_date',{ascending:false}).limit(1),
+  supabase.from('memorization_records').select('id,student_id,category,material,is_completed,completed_at,progress,notes').eq('student_id',id)
+ ]);
+ if(g.error)throw g.error;if(e.error)throw e.error;if(r.error)throw r.error;
+ grades=g.data||[];evaluation=e.data?.[0]||null;records=r.data||[];
+ const unlock=await supabase.rpc('can_access_short_surahs',{p_student_id:id});shortUnlocked=!unlock.error&&unlock.data===true;
+ drawSubjects();drawEvaluation();drawOverall();drawHafalan();drawMaterials();
+}
+async function initialize(){
+ const {data:{session},error:authError}=await supabase.auth.getSession();if(authError)throw authError;if(!session){location.href='index.html';return}
+ const {data:profile,error}=await supabase.from('user_profiles').select('account_type').eq('user_id',session.user.id).maybeSingle();if(error)throw error;if(!profile)throw new Error('Data akun belum ditemukan.');
+ if(profile.account_type==='student'){
+  const a=await supabase.from('student_accounts').select('student_id').eq('user_id',session.user.id).maybeSingle();if(a.error)throw a.error;students=a.data?.student_id?await loadDetails([a.data.student_id]):[];
+ }else if(profile.account_type==='parent'){
+  const l=await supabase.from('parent_student_links').select('student_id').eq('parent_user_id',session.user.id);if(l.error)throw l.error;students=await loadDetails((l.data||[]).map(x=>x.student_id));
+ }else throw new Error('Halaman ini khusus untuk akun santri dan wali santri.');
+ if(!students.length){msg('Belum ada santri yang terhubung dengan akun ini.');return}
+ const [s,m]=await Promise.all([supabase.from('subjects').select('id,subject_name').order('id'),supabase.from('memorization_materials').select('id,category,material,sort_order').order('sort_order')]);
+ if(s.error)throw s.error;if(m.error)throw m.error;subjects=s.data||[];
+ materials=(m.data||[]).sort((a,b)=>categoriesOrder.indexOf(a.category)-categoriesOrder.indexOf(b.category)||(a.sort_order??0)-(b.sort_order??0));
+ const select=$('studentSelect');select.innerHTML='';
+ students.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.full_name+(x.classes?.class_name?' — '+x.classes.class_name:'');select.append(o)});
+ $('studentSwitch').hidden=students.length<2;select.value=String(students[0].id);await loadStudent(students[0].id);
+}
+$('studentSelect').addEventListener('change',async()=>{try{await loadStudent(Number($('studentSelect').value))}catch(e){console.error(e);msg('Data santri gagal dimuat: '+e.message,'error')}});
+$('semester').addEventListener('change',drawSubjects);
+$('closeMaterials').addEventListener('click',()=>{activeCategory=null;drawHafalan();drawMaterials()});
+try{await initialize()}catch(e){console.error(e);msg('Terjadi kesalahan saat memuat data akademik: '+e.message,'error')}
+</script>
+</body></html>
