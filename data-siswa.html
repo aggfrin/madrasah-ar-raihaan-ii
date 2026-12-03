@@ -765,8 +765,7 @@ tbody tr:last-child td {
       <table>
         <thead>
   <tr>
-    <th>Foto</th>
-    <th>Nama Siswa</th>
+    <th>Profil Siswa</th>
     <th>Jenis Kelamin</th>
     <th>Jenjang</th>
     <th>Kelas</th>
@@ -1055,7 +1054,7 @@ async function loadOptions() {
 
 async function loadStudents() {
   $('studentList').innerHTML =
-    '<tr><td colspan="7" class="loading">Memuat data siswa...</td></tr>';
+    '<tr><td colspan="6" class="loading">Memuat data siswa...</td></tr>';
 
   const { data, error } = await supabase
     .from('students')
@@ -1077,7 +1076,7 @@ async function loadStudents() {
 
   if (error) {
     $('studentList').innerHTML =
-      '<tr><td colspan="7" class="empty">Gagal memuat data siswa.</td></tr>';
+      '<tr><td colspan="6" class="empty">Gagal memuat data siswa.</td></tr>';
     showPageMessage('Kesalahan database: ' + error.message, true);
     return;
   }
@@ -1125,7 +1124,9 @@ function renderStudents() {
 
   if (!filtered.length) {
     $('studentList').innerHTML =
-      '<tr><td colspan="6" class="empty">Tidak ada data siswa yang ditemukan.</td></tr>';
+      `<tr><td colspan="${isMentor ? 6 : 5}" class="empty">
+        Tidak ada data siswa yang ditemukan.
+      </td></tr>`;
     return;
   }
 
@@ -1135,38 +1136,47 @@ function renderStudents() {
     return `
       <tr>
         <td>
-          <td>
-  <div class="student-cell">
-    <img
-      class="student-avatar"
-      src="${s.photoUrl || 'https://placehold.co/100x100/e9dfcc/183c32?text=Foto'}"
-      alt="Foto ${escapeHTML(s.full_name)}"
-    >
-    <div>
-      <div class="student-name">${escapeHTML(s.full_name)}</div>
-      <div class="student-sub">
-        ${escapeHTML(s.place_of_birth || 'Tempat lahir belum diisi')}
-        ${s.birth_date ? ' · ' + formatDate(s.birth_date) : ''}
-      </div>
-    </div>
-  </div>
-          <div class="student-sub">
-            ${escapeHTML(s.place_of_birth || 'Tempat lahir belum diisi')}
-            ${s.birth_date ? ' · ' + formatDate(s.birth_date) : ''}
-          </div>
+          <button
+            type="button"
+            class="student-trigger"
+            data-preview-id="${s.id}"
+            aria-label="Lihat profil ${escapeHTML(s.full_name)}"
+          >
+            <img
+              class="student-avatar"
+              src="${s.photoUrl || 'https://placehold.co/100x100/e9dfcc/183c32?text=Foto'}"
+              alt="Foto siswa"
+            >
+            <div>
+              <div class="student-name">
+                ${escapeHTML(s.full_name)}
+              </div>
+              <div class="student-sub">
+                ${escapeHTML(s.place_of_birth || 'Tempat lahir belum diisi')}
+                ${s.birth_date ? ' · ' + formatDate(s.birth_date) : ''}
+              </div>
+            </div>
+          </button>
         </td>
+
         <td>${escapeHTML(s.gender || '—')}</td>
         <td>${escapeHTML(s.levels?.level_name || '—')}</td>
         <td>${escapeHTML(s.classes?.class_name || '—')}</td>
+
         <td>
           <span class="status ${active ? '' : 'off'}">
             ${active ? 'Aktif' : 'Nonaktif'}
           </span>
         </td>
+
         ${isMentor ? `
           <td>
             <div class="actions">
-              <button class="btn small gold" data-action="edit" data-id="${s.id}">Edit</button>
+              <button class="btn small gold"
+                data-action="edit" data-id="${s.id}">
+                Edit
+              </button>
+
               <button class="btn small ${active ? 'red' : 'light'}"
                 data-action="toggle" data-id="${s.id}">
                 ${active ? 'Arsipkan' : 'Aktifkan'}
@@ -1386,6 +1396,50 @@ $('studentList').addEventListener('click', event => {
     toggleStudent(id);
   }
 });
+  $('studentList').addEventListener('pointerover', event => {
+  if (isTouchDevice()) return;
+
+  const trigger = event.target.closest('[data-preview-id]');
+  if (!trigger) return;
+
+  const student = students.find(
+    s => String(s.id) === trigger.dataset.previewId
+  );
+
+  if (student) showStudentPreview(student, trigger);
+});
+
+$('studentList').addEventListener('pointerout', event => {
+  if (isTouchDevice()) return;
+
+  const trigger = event.target.closest('[data-preview-id]');
+
+  if (trigger && !trigger.contains(event.relatedTarget)) {
+    scheduleHidePreview();
+  }
+});
+
+$('studentList').addEventListener('click', event => {
+  const trigger = event.target.closest('[data-preview-id]');
+  if (!trigger || !isTouchDevice()) return;
+
+  const student = students.find(
+    s => String(s.id) === trigger.dataset.previewId
+  );
+
+  if (student) showStudentPreview(student, trigger);
+});
+
+$('profilePreview').addEventListener('pointerenter', () => {
+  if (!isTouchDevice()) clearTimeout(previewHideTimer);
+});
+
+$('profilePreview').addEventListener('pointerleave', () => {
+  if (!isTouchDevice()) scheduleHidePreview();
+});
+
+$('previewClose').addEventListener('click', hideStudentPreview);
+$('previewBackdrop').addEventListener('click', hideStudentPreview);
 
 initialize();
 </script>
