@@ -36,6 +36,55 @@
     </div>
     <div id="selectedStudent" class="selected-student hidden"><div><strong id="studentName">—</strong><span id="studentClass">—</span></div><span id="studentAccess">Data santri terpilih</span></div>
   </section>
+  <section id="mentorDashboard" class="hidden">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Tagihan & Pembayaran</h3>
+          <p>Kelola tagihan dan pantau pembayaran seluruh santri.</p>
+        </div>
+      </div>
+
+      <div id="mentorBillingCreate"></div>
+
+      <div id="mentorPaymentOverview">
+        <div class="loading">Memuat ringkasan pembayaran...</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Rekap Infaq Mingguan</h3>
+          <p>Pantau penerimaan infaq seluruh santri setiap minggu.</p>
+        </div>
+        <div class="year-row">
+          <label for="weeklyInfaqMonth">Bulan</label>
+          <select id="weeklyInfaqMonth">
+            <option value="0">Januari</option>
+            <option value="1">Februari</option>
+            <option value="2">Maret</option>
+            <option value="3">April</option>
+            <option value="4">Mei</option>
+            <option value="5">Juni</option>
+            <option value="6">Juli</option>
+            <option value="7">Agustus</option>
+            <option value="8">September</option>
+            <option value="9">Oktober</option>
+            <option value="10">November</option>
+            <option value="11">Desember</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap" id="mentorWeeklyInfaq">
+        <div class="loading">Memuat rekap infaq...</div>
+      </div>
+      <div class="hint">
+        Lingkaran hijau menandakan infaq sudah tercatat pada minggu tersebut.
+      </div>
+    </section>
+  </section>
   <div id="studentArea" class="hidden">
     <div class="stats">
       <div class="stat"><span>Total tagihan</span><strong id="statTotal">Rp0</strong></div>
@@ -108,18 +157,46 @@ async function init(){
   try{
     const {data:{session},error}=await supabase.auth.getSession();
     if(error) throw error;
-    if(!session){location.href='index.html';return;}
+
+    if(!session){
+      location.href='index.html';
+      return;
+    }
+
     currentUser=session.user;
-    const {data:mentor,error:mentorError}=await supabase.rpc('is_active_mentor');
+
+    const {data:mentor,error:mentorError}=
+      await supabase.rpc('is_active_mentor');
+
     if(mentorError) throw mentorError;
+
     isMentor=mentor===true;
-    $('roleBadge').textContent=isMentor?'AKSES PEMBIMBING':'AKSES WALI / SANTRI';
+
+    $('roleBadge').textContent=
+      isMentor?'AKSES PEMBIMBING':'AKSES WALI / SANTRI';
+
     $('mentorCreate').classList.toggle('hidden',!isMentor);
     $('mentorBatchCreate').classList.toggle('hidden',!isMentor);
+
     await loadStudents();
+
     setupYears();
     bindEvents();
-  }catch(err){showMessage('Halaman belum dapat dimuat: '+(err.message||'Terjadi kesalahan.'),'error');}
+
+    if(isMentor){
+      $('mentorDashboard').classList.remove('hidden');
+      $('mentorDashboard').prepend(
+        $('mentorDashboard').firstElementChild
+      );
+      await loadMentorDashboard();
+    }
+
+  }catch(err){
+    showMessage(
+      'Halaman belum dapat dimuat: '+(err.message||'Terjadi kesalahan.'),
+      'error'
+    );
+  }
 }
 
 async function loadStudents(){
@@ -206,6 +283,7 @@ function bindEvents(){
     hideMessage();await loadStudentData();
   });
   $('infaqYear').addEventListener('change',async e=>{activeYear=Number(e.target.value);await loadInfaq();});
+  $('weeklyInfaqMonth').addEventListener('change',loadWeeklyInfaq);
   document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
     $('infaqPanel').classList.toggle('hidden',btn.dataset.tab!=='infaq');
@@ -261,7 +339,8 @@ async function createBatch(e){
     $('createBatchForm').reset();
     document.querySelectorAll('input[name="batchStudent"]').forEach(x=>x.checked=false);
     updateBatchTargetFields();
-    if(selected)await loadPayments();
+   await loadMentorBillingOverview();
+if(selected)await loadPayments();
     showMessage(`Tagihan massal berhasil diterbitkan untuk ${recipients} santri. Nomor tagihan: ${data}.`,'success');
   }catch(err){showMessage('Tagihan massal gagal diterbitkan: '+err.message,'error');}
   finally{setBusy(false);}
@@ -388,6 +467,262 @@ async function recordPayment(itemId,remaining){
     await loadPayments();showMessage('Pembayaran berhasil dicatat.','success');
   }catch(err){showMessage('Pembayaran gagal disimpan: '+err.message,'error');}
   finally{setBusy(false);}
+}
+  async function loadMentorDashboard(){
+  if(!isMentor) return;
+
+  // Pindahkan formulir tagihan massal ke dashboard pembimbing.
+  $('mentorBillingCreate').appendChild($('mentorBatchCreate'));
+  $('mentorBatchCreate').classList.remove('hidden');
+
+  await Promise.all([
+    loadMentorBillingOverview(),
+    loadWeeklyInfaq()
+  ]);
+}
+
+async function loadMentorBillingOverview(){
+  const target=$('mentorPaymentOverview');
+
+  try{
+    const [itemsRes,txRes,batchRes]=await Promise.all([
+      supabase.from('student_payment_items')
+        .select('id,student_id,payment_type,description,total_amount,created_at,batch_id')
+        .order('created_at',{ascending:false}),
+      supabase.from('student_payment_transactions')
+        .select('id,payment_item_id,amount,payment_date'),
+      supabase.from('student_payment_batches')
+        .select('id,title,due_date')
+    ]);
+
+    if(itemsRes.error) throw itemsRes.error;
+    if(txRes.error) throw txRes.error;
+    if(batchRes.error) throw batchRes.error;
+
+    const items=itemsRes.data||[];
+    const tx=txRes.data||[];
+    const batches=Object.fromEntries(
+      (batchRes.data||[]).map(x=>[x.id,x])
+    );
+
+    const studentMap=Object.fromEntries(
+      students.map(s=>[String(s.id),s])
+    );
+
+    let total=0,paid=0;
+
+    const rows=items.map(item=>{
+      const student=studentMap[String(item.student_id)];
+      const amount=Number(item.total_amount);
+      const payment=tx
+        .filter(t=>t.payment_item_id===item.id)
+        .reduce((sum,t)=>sum+Number(t.amount),0);
+
+      total+=amount;
+      paid+=payment;
+
+      const remaining=Math.max(0,amount-payment);
+      const batch=batches[item.batch_id];
+
+      return {
+        item,
+        student,
+        amount,
+        payment,
+        remaining,
+        batch
+      };
+    });
+
+    const outstanding=total-paid;
+
+    target.innerHTML=`
+      <div class="stats">
+        <div class="stat">
+          <span>Total tagihan</span>
+          <strong>${rupiah(total)}</strong>
+        </div>
+        <div class="stat">
+          <span>Sudah dibayar</span>
+          <strong>${rupiah(paid)}</strong>
+        </div>
+        <div class="stat">
+          <span>Sisa pembayaran</span>
+          <strong>${rupiah(outstanding)}</strong>
+        </div>
+      </div>
+
+      <div class="panel-head">
+        <div>
+          <h3 style="font-size:21px">Daftar Tagihan Seluruh Santri</h3>
+          <p>${rows.length} catatan tagihan</p>
+        </div>
+      </div>
+
+      ${rows.length?`
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Santri</th>
+                <th>Tagihan</th>
+                <th>Total</th>
+                <th>Dibayar</th>
+                <th>Sisa</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r=>`
+                <tr>
+                  <td><strong>${escapeHtml(r.student?.full_name||'Santri tidak ditemukan')}</strong></td>
+                  <td>${escapeHtml(r.batch?.title||r.item.payment_type)}</td>
+                  <td>${rupiah(r.amount)}</td>
+                  <td>${rupiah(r.payment)}</td>
+                  <td>${rupiah(r.remaining)}</td>
+                  <td>
+                    <span class="status ${r.remaining===0?'paid':''}">
+                      ${r.remaining===0?'LUNAS':'BELUM LUNAS'}
+                    </span>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `:`
+        <div class="empty-state">
+          <strong>Belum ada tagihan</strong>
+          Tagihan yang diterbitkan akan muncul di sini.
+        </div>
+      `}
+    `;
+  }catch(err){
+    target.innerHTML='';
+    showMessage('Ringkasan tagihan gagal dimuat: '+err.message,'error');
+  }
+}
+
+async function loadWeeklyInfaq(){
+  if(!isMentor) return;
+
+  const month=Number($('weeklyInfaqMonth').value);
+  const year=new Date().getFullYear();
+
+  const start=new Date(year,month,1);
+  const end=new Date(year,month+1,0);
+
+  const dateStart=[
+    start.getFullYear(),
+    String(start.getMonth()+1).padStart(2,'0'),
+    '01'
+  ].join('-');
+
+  const dateEnd=[
+    end.getFullYear(),
+    String(end.getMonth()+1).padStart(2,'0'),
+    String(end.getDate()).padStart(2,'0')
+  ].join('-');
+
+  const target=$('mentorWeeklyInfaq');
+  target.innerHTML='<div class="loading">Memuat rekap infaq...</div>';
+
+  try{
+    const {data,error}=await supabase
+      .from('student_infaq_records')
+      .select('student_id,infaq_date')
+      .gte('infaq_date',dateStart)
+      .lte('infaq_date',dateEnd);
+
+    if(error) throw error;
+
+    const records=data||[];
+
+    // Kelompokkan tanggal berdasarkan minggu Senin-Minggu.
+    const weeks=[];
+    let cursor=new Date(start);
+
+    while(cursor<=end){
+      const monday=new Date(cursor);
+      const day=(monday.getDay()+6)%7;
+      monday.setDate(monday.getDate()-day);
+
+      const sunday=new Date(monday);
+      sunday.setDate(sunday.getDate()+6);
+
+      const key=monday.toISOString().slice(0,10);
+
+      if(!weeks.some(w=>w.key===key)){
+        weeks.push({
+          key,
+          start:new Date(Math.max(monday,start)),
+          end:new Date(Math.min(sunday,end))
+        });
+      }
+
+      cursor.setDate(cursor.getDate()+7);
+    }
+
+    const dateToWeek=date=>{
+      const d=new Date(date+'T00:00:00');
+      const monday=new Date(d);
+      monday.setDate(d.getDate()-((d.getDay()+6)%7));
+      return monday.toISOString().slice(0,10);
+    };
+
+    const received=new Set(
+      records.map(r=>String(r.student_id)+'_'+dateToWeek(r.infaq_date))
+    );
+
+    target.innerHTML=`
+      <table style="min-width:550px">
+        <thead>
+          <tr>
+            <th>Nama Santri</th>
+            ${weeks.map((w,i)=>`
+              <th style="text-align:center">
+                Minggu ${i+1}
+                <div class="hint">
+                  ${w.start.getDate()}–${w.end.getDate()}
+                </div>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${students.map(s=>`
+            <tr>
+              <td>
+                <strong>${escapeHtml(s.full_name)}</strong>
+                <div class="hint">${escapeHtml(className(s))}</div>
+              </td>
+              ${weeks.map(w=>{
+                const done=received.has(String(s.id)+'_'+w.key);
+                return `
+                  <td style="text-align:center">
+                    <span style="
+                      display:inline-flex;
+                      width:22px;
+                      height:22px;
+                      border-radius:50%;
+                      background:${done?'#21834b':'#eee8de'};
+                      color:white;
+                      align-items:center;
+                      justify-content:center;
+                      font-weight:bold;
+                    ">${done?'✓':''}</span>
+                  </td>
+                `;
+              }).join('')}
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }catch(err){
+    target.innerHTML='';
+    showMessage('Rekap infaq mingguan gagal dimuat: '+err.message,'error');
+  }
 }
 init();
 </script>
