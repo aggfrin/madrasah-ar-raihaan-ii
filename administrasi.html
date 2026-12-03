@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -435,8 +435,22 @@ async function deletePaymentItem(itemId,isBatch){
     if(error)throw error;
     await loadPayments();
     showMessage(data||'Tagihan berhasil dihapus.','success');
-  }catch(err){showMessage('Tagihan tidak dapat dihapus: '+err.message,'error');}
-  finally{setBusy(false);}
+ }catch(err){
+    target.innerHTML='';
+    showMessage('Ringkasan tagihan gagal dimuat: '+err.message,'error');
+    return;
+  }
+
+  target.querySelectorAll('[data-delete-payment]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const itemId=Number(btn.dataset.deletePayment);
+      const isBatch=Boolean(
+        rows.find(r=>Number(r.item.id)===itemId)?.item.batch_id
+      );
+
+      deletePaymentItem(itemId,isBatch);
+    });
+  });
 }
 async function createPayment(e){
   e.preventDefault();if(!isMentor||!selected||busy)return;
@@ -570,6 +584,7 @@ async function loadMentorBillingOverview(){
                 <th>Dibayar</th>
                 <th>Sisa</th>
                 <th>Status</th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody>
@@ -581,10 +596,18 @@ async function loadMentorBillingOverview(){
                   <td>${rupiah(r.payment)}</td>
                   <td>${rupiah(r.remaining)}</td>
                   <td>
-                    <span class="status ${r.remaining===0?'paid':''}">
-                      ${r.remaining===0?'LUNAS':'BELUM LUNAS'}
-                    </span>
-                  </td>
+  <span class="status ${r.remaining===0?'paid':''}">
+    ${r.remaining===0?'LUNAS':'BELUM LUNAS'}
+  </span>
+</td>
+<td>
+  <button
+    type="button"
+    data-delete-payment="${r.item.id}"
+    style="background:#a43d32;color:white;border:0;padding:8px 12px;border-radius:7px;cursor:pointer">
+    Hapus
+  </button>
+</td>
                 </tr>
               `).join('')}
             </tbody>
