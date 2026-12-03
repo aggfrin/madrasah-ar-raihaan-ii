@@ -164,7 +164,17 @@ async function loadStudents(){
 
   students=data||[];
 
-  renderStudentOptions();
+$('studentSelect').innerHTML =
+  '<option value="">Data diterima: ' +
+  students.length + ' santri</option>';
+
+showMessage(
+  'DIAGNOSTIK: ' + students.length +
+  ' santri diterima dari Supabase. Akun pembimbing: ' +
+  String(isMentor)
+);
+
+renderStudentOptions();
 
   if(isMentor) setupBatchTargets();
 
