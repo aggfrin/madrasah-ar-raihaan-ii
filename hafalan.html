@@ -22,11 +22,11 @@ button{cursor:pointer}
 /* Header & navigasi */
 .header{
   background:linear-gradient(135deg,#0b2f27,#1f7a63);color:#fff;
-  padding:24px 6% 72px;position:relative;overflow:hidden;
+  padding:18px 6% 22px;position:relative;overflow:hidden;
 }
 .header::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(224,194,126,.16)}
 .brand{color:#e4c68e;font-size:11px;letter-spacing:2px;font-weight:700}
-.header h1{font-family:'Cormorant Garamond',serif;font-size:36px;margin:8px 0 3px}
+.header h1{font-family:'Cormorant Garamond',serif;font-size:28px;margin:6px 0 2px}
 .header p{color:#d3e6de;font-size:12px}
 
 .nav{
@@ -38,7 +38,7 @@ button{cursor:pointer}
 .nav a:hover{background:#f1ece1}
 .nav a.active{color:#fff;background:var(--teal)}
 
-.container{width:min(100% - 28px,960px);margin:-46px auto 40px;position:relative;z-index:2}
+.container{width:min(100% - 28px,960px);margin:16px auto 40px;position:relative;z-index:2}
 
 .card{
   background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;
@@ -124,7 +124,6 @@ button{cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:10px;padding:20px;line-height:1.8}
 
 @media(max-width:620px){
-  .header h1{font-size:30px}
   .student-area,.category-grid{grid-template-columns:1fr}
   .summary-grid{gap:8px}
   .summary-box{padding:13px 10px}
