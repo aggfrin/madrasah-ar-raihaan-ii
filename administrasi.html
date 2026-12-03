@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183c32">
+<title>Administrasi | Madrasah Ar-Raihaan II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#183c32;--green2:#245344;--green3:#326b55;--gold:#b08a4b;--gold-light:#e8d5ad;--cream:#f5efe4;--paper:#fffdf9;--brown:#2c211b;--muted:#82786d;--border:#e8dfd1;--red:#a94438;--shadow:0 12px 35px rgba(44,33,27,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:Montserrat,Arial,sans-serif;font-size:13px}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:var(--green);color:#fff;padding:22px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.brand small{display:block;color:var(--gold-light);font-size:9px;letter-spacing:2px;text-transform:uppercase}.brand h1{font:600 29px 'Cormorant Garamond',serif;margin:3px 0 0}.top-right{font-size:11px;color:#e7e0d3;text-align:right}.nav-wrap{background:var(--paper);border-bottom:1px solid var(--border);padding:0 max(14px,calc((100% - 1180px)/2));overflow:auto}.navigation{display:flex;gap:5px;min-width:max-content}.navigation a{padding:15px 13px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;border-bottom:3px solid transparent}.navigation a.active,.navigation a:hover{color:var(--green);border-color:var(--gold)}main{max-width:1180px;margin:28px auto;padding:0 18px 50px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:20px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700;text-transform:uppercase}.intro h2{font:600 34px 'Cormorant Garamond',serif;margin:4px 0}.intro p{color:var(--muted);margin:0;line-height:1.7;font-size:11px}.role-pill{background:#e6eee8;color:var(--green);border-radius:30px;padding:9px 13px;font-size:10px;font-weight:700;white-space:nowrap}.notice{padding:13px 15px;background:#fff8e9;border:1px solid #ead8b5;border-radius:12px;color:#71552a;line-height:1.6;margin:15px 0}.notice.error{background:#fff0ed;border-color:#edc9c2;color:#8c342b}.notice.success{background:#edf6ef;border-color:#c9dfce;color:#285b38}.panel{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{font:600 23px 'Cormorant Garamond',serif;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:4px 0 0}.student-tools{display:grid;grid-template-columns:minmax(220px,1fr) 180px;gap:10px}.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);background:#fff;border-radius:9px;padding:12px;color:var(--brown);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,75,.12)}.selected-student{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#f4f6f1;border-radius:11px;margin-top:13px}.selected-student strong{display:block;font-size:14px}.selected-student span{font-size:10px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--paper);border:1px solid var(--border);border-radius:13px;padding:16px}.stat span{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font:600 25px 'Cormorant Garamond',serif;color:var(--green);margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:30px;padding:9px 14px;font-size:10px;font-weight:700}.tab.active{background:var(--green);border-color:var(--green);color:#fff}.year-row{display:flex;align-items:center;gap:10px}.year-row select{border:1px solid var(--border);border-radius:8px;padding:8px;background:white}.calendar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.month{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}.month h4{margin:0 0 10px;color:var(--green);font-size:11px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.day-name,.day{font-size:9px;text-align:center;padding:6px 0}.day-name{color:#a49a8d;font-weight:700}.day{border:0;background:#f6f2eb;border-radius:5px;color:var(--brown);min-height:25px}.day.empty{background:transparent}.day.received{background:var(--green);color:white;font-weight:700}.day.today{outline:1px solid var(--gold);outline-offset:1px}.day:disabled{cursor:default;opacity:.8}.legend{display:flex;gap:15px;align-items:center;color:var(--muted);font-size:9px;margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--green)}.dot.off{background:#f0ebe2;border:1px solid var(--border)}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:white;font-size:10px;font-weight:700}.btn:hover{background:var(--green2)}.btn.secondary{background:#eee7da;color:var(--brown)}.btn.gold{background:var(--gold);color:#fff}.btn.danger{background:#f8e9e6;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);font-size:10px}th{color:var(--muted);font-weight:700;background:#faf7f1}td strong{font-size:11px}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#fff0d8;color:#8a6327;font-size:9px;font-weight:700}.status.paid{background:#e6f2e8;color:#28613a}.empty-state{text-align:center;padding:28px 12px;color:var(--muted);line-height:1.7}.empty-state strong{display:block;color:var(--brown);margin-bottom:5px}.payment-card{border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:11px;background:white}.payment-top{display:flex;justify-content:space-between;gap:12px}.payment-top h4{margin:0 0 5px;font-size:12px}.payment-top p{margin:0;color:var(--muted);font-size:10px}.money-line{display:flex;gap:18px;flex-wrap:wrap;margin:13px 0;color:var(--muted);font-size:10px}.money-line b{color:var(--brown)}.progress{height:6px;background:#eee8de;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);border-radius:20px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.history{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:10px;color:var(--muted)}.hidden{display:none!important}.loading{text-align:center;padding:35px;color:var(--muted)}.footer{text-align:center;color:#9a8f82;font-size:9px;padding:20px}
+@media(max-width:800px){.calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar{padding:17px 18px}.intro h2{font-size:29px}}
+@media(max-width:560px){body{font-size:12px}.topbar{align-items:flex-start}.brand h1{font-size:25px}.top-right{font-size:9px}.intro{align-items:flex-start;flex-direction:column}.panel{padding:15px;border-radius:13px}.student-tools{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px 10px}.stat strong{font-size:21px}.stat span{font-size:9px}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.month{padding:9px}.day{min-height:23px;padding:5px 0;font-size:8px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.selected-student{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><small>Sistem Informasi Akademik</small><h1>Madrasah Ar-Raihaan II</h1></div>
+  <div class="top-right">Portal Administrasi<br>Desa Sukaraya · Karangbahagia</div>
+</header>
+<div class="nav-wrap"><nav class="navigation">
+  <a href="pembimbing.html">Dashboard</a><a href="data-siswa.html">Data Siswa</a><a href="absen.html">Absensi</a><a href="nilai.html">Nilai</a><a class="active" href="administrasi.html">Administrasi</a><a href="hafalan.html">Hafalan</a>
+</nav></div>
+<main>
+  <section class="intro">
+    <div><div class="eyebrow">Pengelolaan keuangan santri</div><h2>Administrasi Santri</h2><p>Catat infaq dan pembayaran dengan mudah, rapi, dan transparan.</p></div>
+    <div class="role-pill" id="roleBadge">Memeriksa akses…</div>
+  </section>
+  <div id="message" class="notice hidden" role="status"></div>
+  <section class="panel">
+    <div class="panel-head"><div><h3>Pilih Santri</h3><p>Cari nama santri atau pilih dari daftar di bawah.</p></div></div>
+    <div class="student-tools">
+      <div class="field"><label for="studentSearch">Cari nama santri</label><input id="studentSearch" type="search" placeholder="Ketik nama santri…"></div>
+      <div class="field"><label for="studentSelect">Daftar santri</label><select id="studentSelect"><option value="">Memuat data…</option></select></div>
+    </div>
+    <div id="selectedStudent" class="selected-student hidden"><div><strong id="studentName">—</strong><span id="studentClass">—</span></div><span id="studentAccess">Data santri terpilih</span></div>
+  </section>
+  <div id="studentArea" class="hidden">
+    <div class="stats">
+      <div class="stat"><span>Total tagihan</span><strong id="statTotal">Rp0</strong></div>
+      <div class="stat"><span>Sudah dibayar</span><strong id="statPaid">Rp0</strong></div>
+      <div class="stat"><span>Sisa pembayaran</span><strong id="statRemaining">Rp0</strong></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="infaq">Kalender Infaq</button>
+      <button class="tab" data-tab="payments">Tagihan & Pembayaran</button>
+    </div>
+    <section id="infaqPanel" class="panel">
+      <div class="panel-head"><div><h3>Kalender Infaq</h3><p>Tekan tanggal untuk menandai infaq diterima. Tekan lagi untuk membatalkan.</p></div><div class="year-row"><label for="infaqYear">Tahun</label><select id="infaqYear"></select></div></div>
+      <div class="legend"><span><i class="dot"></i>Sudah diterima</span><span><i class="dot off"></i>Belum ditandai</span></div>
+      <div id="calendar" class="calendar-grid"><div class="loading">Memuat kalender…</div></div>
+    </section>
+    <section id="paymentsPanel" class="panel hidden">
+      <div class="panel-head"><div><h3>Tagihan & Pembayaran</h3><p>Catat biaya kegiatan, daftar ulang, atau kebutuhan lainnya.</p></div></div>
+      <div id="mentorCreate" class="panel hidden" style="background:#f8f5ee;box-shadow:none">
+        <div class="panel-head"><div><h3 style="font-size:20px">Buat Tagihan Baru</h3><p>Isi nama tagihan dan jumlah yang harus dibayar.</p></div></div>
+        <form id="createPaymentForm">
+          <div class="form-grid">
+            <div class="field"><label for="paymentType">Jenis tagihan</label><select id="paymentType" required><option value="">Pilih jenis</option><option>Daftar Ulang</option><option>Kegiatan</option><option>Perlengkapan</option><option>Ujian</option><option>Lainnya</option></select></div>
+            <div class="field"><label for="totalAmount">Total tagihan (Rp)</label><input id="totalAmount" type="number" min="1" step="1" placeholder="Contoh: 150000" required></div>
+            <div class="field wide"><label for="paymentDescription">Keterangan (opsional)</label><input id="paymentDescription" maxlength="180" placeholder="Contoh: Biaya kegiatan akhir tahun"></div>
+          </div>
+          <div class="form-actions"><button class="btn" type="submit">Simpan Tagihan</button></div>
+        </form>
+      </div>
+      <div id="paymentList"><div class="empty-state">Pilih santri untuk melihat tagihan.</div></div>
+    </section>
+  </div>
+  <div class="footer">Madrasah Ar-Raihaan II · Administrasi yang tertib, amanah, dan transparan</div>
+</main>
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const $ = id => document.getElementById(id);
+const rupiah = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
+const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let currentUser=null, isMentor=false, students=[], selected=null, infaqRows=[], paymentItems=[], transactions=[], activeYear=new Date().getFullYear();
+let busy=false;
+
+function showMessage(text,type='info'){
+  const el=$('message'); el.textContent=text; el.className='notice'+(type==='error'?' error':type==='success'?' success':'');
+  el.classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'});
+}
+function hideMessage(){ $('message').classList.add('hidden'); }
+function setBusy(value){busy=value;document.querySelectorAll('button,input,select').forEach(el=>{if(el.dataset.keepEnabled!=='1')el.disabled=value;});}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function className(s){return s.classes?.class_name || s.class_name || 'Kelas belum diatur';}
+
+async function init(){
+  try{
+    const {data:{session},error}=await supabase.auth.getSession();
+    if(error) throw error;
+    if(!session){location.href='index.html';return;}
+    currentUser=session.user;
+    const {data:mentor,error:mentorError}=await supabase.rpc('is_active_mentor');
+    if(mentorError) throw mentorError;
+    isMentor=mentor===true;
+    $('roleBadge').textContent=isMentor?'AKSES PEMBIMBING':'AKSES WALI / SANTRI';
+    $('mentorCreate').classList.toggle('hidden',!isMentor);
+    await loadStudents();
+    setupYears();
+    bindEvents();
+  }catch(err){showMessage('Halaman belum dapat dimuat: '+(err.message||'Terjadi kesalahan.'),'error');}
+}
+
+async function loadStudents(){
+  let ids=null;
+  if(!isMentor){
+    const [parentRes,ownRes]=await Promise.all([
+      supabase.from('parent_student_links').select('student_id').eq('parent_user_id',currentUser.id),
+      supabase.from('student_accounts').select('student_id').eq('user_id',currentUser.id)
+    ]);
+    if(parentRes.error) throw parentRes.error;
+    if(ownRes.error) throw ownRes.error;
+    ids=[...new Set([...(parentRes.data||[]),...(ownRes.data||[])].map(x=>x.student_id))];
+    if(!ids.length){$('studentSelect').innerHTML='<option value="">Belum ada santri terhubung</option>';showMessage('Akun ini belum terhubung dengan data santri. Silakan hubungi pembimbing madrasah.');return;}
+  }
+  let query=supabase.from('students').select('id,full_name,class_id,classes(class_name)').order('full_name');
+  if(ids) query=query.in('id',ids);
+  const {data,error}=await query;
+  if(error) throw error;
+  students=data||[];
+  renderStudentOptions();
+}
+function renderStudentOptions(){
+  const search=$('studentSearch').value.trim().toLocaleLowerCase('id');
+  const filtered=students.filter(s=>(s.full_name||'').toLocaleLowerCase('id').includes(search)||className(s).toLocaleLowerCase('id').includes(search));
+  $('studentSelect').innerHTML='<option value="">Pilih santri…</option>'+filtered.map(s=>`<option value="${s.id}">${escapeHtml(s.full_name)} — ${escapeHtml(className(s))}</option>`).join('');
+  if(selected && filtered.some(s=>String(s.id)===String(selected.id))) $('studentSelect').value=selected.id;
+}
+function setupYears(){
+  const y=$('infaqYear');let opts='';
+  for(let n=activeYear-2;n<=activeYear+1;n++)opts+=`<option value="${n}">${n}</option>`;
+  y.innerHTML=opts;y.value=String(activeYear);
+}
+function bindEvents(){
+  $('studentSearch').addEventListener('input',renderStudentOptions);
+  $('studentSelect').addEventListener('change',async e=>{
+    const s=students.find(x=>String(x.id)===e.target.value);
+    if(!s)return;
+    selected=s;$('studentArea').classList.remove('hidden');$('selectedStudent').classList.remove('hidden');
+    $('studentName').textContent=s.full_name;$('studentClass').textContent=className(s);$('studentAccess').textContent=isMentor?'Pembimbing dapat mengelola data':'Hanya dapat melihat data';
+    hideMessage();await loadStudentData();
+  });
+  $('infaqYear').addEventListener('change',async e=>{activeYear=Number(e.target.value);await loadInfaq();});
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));
+    $('infaqPanel').classList.toggle('hidden',btn.dataset.tab!=='infaq');
+    $('paymentsPanel').classList.toggle('hidden',btn.dataset.tab!=='payments');
+  }));
+  $('createPaymentForm').addEventListener('submit',createPayment);
+}
+async function loadStudentData(){await Promise.all([loadInfaq(),loadPayments()]);}
+async function loadInfaq(){
+  if(!selected)return;
+  const start=`${activeYear}-01-01`,end=`${activeYear}-12-31`;
+  const {data,error}=await supabase.from('student_infaq_records').select('id,infaq_date').eq('student_id',selected.id).gte('infaq_date',start).lte('infaq_date',end).order('infaq_date');
+  if(error){showMessage('Data infaq tidak dapat dibaca: '+error.message,'error');return;}
+  infaqRows=data||[];renderCalendar();
+}
+function renderCalendar(){
+  const marked=new Set(infaqRows.map(x=>x.infaq_date));let html='';
+  monthNames.forEach((name,m)=>{
+    const first=new Date(activeYear,m,1).getDay(),days=new Date(activeYear,m+1,0).getDate();
+    html+=`<div class="month"><h4>${name}</h4><div class="days">${['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map((x,i)=>`<div class="day-name">${x}</div>`).join('')}`;
+    // JavaScript Sunday-first; calendar headings are also Sunday-first.
+    for(let i=0;i<first;i++)html+='<div class="day empty"></div>';
+    for(let d=1;d<=days;d++){
+      const date=`${activeYear}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const received=marked.has(date),today=date===new Date().toISOString().slice(0,10);
+      html+=`<button class="day ${received?'received':''} ${today?'today':''}" data-date="${date}" ${isMentor?'':'disabled'} title="${received?'Infaq diterima':'Belum ditandai'}">${d}</button>`;
+    }
+    html+='</div></div>';
+  });
+  $('calendar').innerHTML=html;
+  if(isMentor)$('calendar').querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>toggleInfaq(btn.dataset.date)));
+}
+async function toggleInfaq(date){
+  if(!isMentor||busy)return;setBusy(true);
+  try{
+    const existing=infaqRows.find(x=>x.infaq_date===date);
+    let result;
+    if(existing) result=await supabase.from('student_infaq_records').delete().eq('id',existing.id);
+    else result=await supabase.from('student_infaq_records').insert({student_id:selected.id,infaq_date:date,recorded_by:currentUser.id});
+    if(result.error)throw result.error;
+    await loadInfaq();showMessage(existing?'Penanda infaq berhasil dibatalkan.':'Infaq berhasil ditandai diterima.','success');
+  }catch(err){showMessage('Tidak dapat menyimpan perubahan infaq: '+err.message,'error');}
+  finally{setBusy(false);}
+}
+async function loadPayments(){
+  if(!selected)return;
+  const {data,error}=await supabase.from('student_payment_items').select('id,student_id,payment_type,description,total_amount,created_at').eq('student_id',selected.id).order('created_at',{ascending:false});
+  if(error){showMessage('Daftar tagihan tidak dapat dibaca: '+error.message,'error');return;}
+  paymentItems=data||[];
+  if(paymentItems.length){
+    const ids=paymentItems.map(x=>x.id);
+    const tx=await supabase.from('student_payment_transactions').select('id,payment_item_id,amount,payment_date,created_at').in('payment_item_id',ids).order('payment_date',{ascending:false});
+    if(tx.error){showMessage('Riwayat pembayaran tidak dapat dibaca: '+tx.error.message,'error');return;}
+    transactions=tx.data||[];
+  }else transactions=[];
+  renderPayments();
+}
+function totals(item){
+  const paid=transactions.filter(t=>t.payment_item_id===item.id).reduce((sum,t)=>sum+Number(t.amount),0);
+  const total=Number(item.total_amount),remaining=Math.max(0,total-paid);
+  return {paid,total,remaining,done:remaining<=0};
+}
+function renderPayments(){
+  let total=0,paid=0;
+  const html=paymentItems.map(item=>{
+    const t=totals(item);total+=t.total;paid+=t.paid;
+    const pct=Math.min(100,t.total?Math.round(t.paid/t.total*100):0);
+    const history=transactions.filter(x=>x.payment_item_id===item.id);
+    return `<article class="payment-card"><div class="payment-top"><div><h4>${escapeHtml(item.payment_type)}</h4><p>${escapeHtml(item.description||'Tidak ada keterangan')}</p></div><span class="status ${t.done?'paid':''}">${t.done?'LUNAS':'BELUM LUNAS'}</span></div><div class="money-line"><span>Total: <b>${rupiah(t.total)}</b></span><span>Dibayar: <b>${rupiah(t.paid)}</b></span><span>Sisa: <b>${rupiah(t.remaining)}</b></span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="history"><strong>Riwayat pembayaran (${history.length})</strong>${history.length?history.map(x=>`<div class="history-row"><span>${new Date(x.payment_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span><b>${rupiah(x.amount)}</b></div>`).join(''):'<div class="history-row">Belum ada pembayaran.</div>'}</div>${isMentor&&!t.done?`<div class="actions"><button class="btn gold" data-pay="${item.id}" data-left="${t.remaining}">＋ Catat Pembayaran</button></div>`:''}</article>`;
+  }).join('');
+  $('paymentList').innerHTML=html||'<div class="empty-state"><strong>Belum ada tagihan</strong>Jika ada biaya yang perlu dibayarkan, pembimbing dapat membuat tagihan baru.</div>';
+  $('statTotal').textContent=rupiah(total);$('statPaid').textContent=rupiah(paid);$('statRemaining').textContent=rupiah(Math.max(0,total-paid));
+  $('paymentList').querySelectorAll('[data-pay]').forEach(btn=>btn.addEventListener('click',()=>recordPayment(Number(btn.dataset.pay),Number(btn.dataset.left))));
+}
+async function createPayment(e){
+  e.preventDefault();if(!isMentor||!selected||busy)return;
+  const type=$('paymentType').value,amount=Number($('totalAmount').value),description=$('paymentDescription').value.trim();
+  if(!type||!Number.isFinite(amount)||amount<=0){showMessage('Lengkapi jenis dan nominal tagihan dengan benar.','error');return;}
+  setBusy(true);
+  try{
+    const {error}=await supabase.from('student_payment_items').insert({student_id:selected.id,payment_type:type,description:description||null,total_amount:amount,created_by:currentUser.id});
+    if(error)throw error;
+    $('createPaymentForm').reset();await loadPayments();showMessage('Tagihan berhasil dibuat.','success');
+  }catch(err){showMessage('Tagihan gagal disimpan: '+err.message,'error');}
+  finally{setBusy(false);}
+}
+async function recordPayment(itemId,remaining){
+  if(!isMentor||busy)return;
+  const amountText=prompt(`Sisa tagihan ${rupiah(remaining)}.\nMasukkan nominal pembayaran (Rp):`);
+  if(amountText===null)return;
+  const amount=Number(amountText.replace(/[^\d]/g,''));
+  if(!Number.isFinite(amount)||amount<=0){showMessage('Nominal pembayaran harus lebih dari nol.','error');return;}
+  if(amount>remaining){showMessage('Nominal melebihi sisa tagihan. Pembayaran tidak disimpan.','error');return;}
+  const date=prompt('Tanggal pembayaran (format YYYY-MM-DD):',new Date().toISOString().slice(0,10));
+  if(date===null)return;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(Date.parse(date))){showMessage('Format tanggal tidak valid. Gunakan YYYY-MM-DD.','error');return;}
+  setBusy(true);
+  try{
+    const {error}=await supabase.from('student_payment_transactions').insert({payment_item_id:itemId,amount,payment_date:date,recorded_by:currentUser.id});
+    if(error)throw error;
+    await loadPayments();showMessage('Pembayaran berhasil dicatat.','success');
+  }catch(err){showMessage('Pembayaran gagal disimpan: '+err.message,'error');}
+  finally{setBusy(false);}
+}
+init();
+</script>
+</body>
+</html>
