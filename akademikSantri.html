@@ -23,6 +23,572 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:5px 2px 17px}nav a{text-decorat
 footer{text-align:center;color:#8b8377;font-size:9px;padding:24px 15px;line-height:2;border-top:1px solid #b08a4b26;background:#fffdf973}
 @media(max-width:700px){header{padding:17px 5%}.brand h2{font-size:19px}.brand-icon{width:40px;height:40px}.brand small{font-size:8px}.head-tag{display:none}main{margin-top:21px;padding:0 13px 30px}.welcome{display:block}.welcome h1{font-size:30px}.student-switch{margin-top:12px}.student-switch select{flex:1;max-width:none}.grid{grid-template-columns:1fr;gap:14px}.card{padding:17px 15px;border-radius:16px}.barrow{grid-template-columns:105px 1fr 37px;gap:8px}.evalrow{grid-template-columns:125px 1fr 28px;gap:7px}.overall{gap:14px}.donut{width:105px;height:105px}.donut-inner{width:79px;height:79px}.donut-inner strong{font-size:27px}.overall-row{grid-template-columns:120px 1fr 28px}}
 @media(max-width:360px){.barrow{grid-template-columns:91px 1fr 33px}.evalrow{grid-template-columns:110px 1fr 26px}.overall-row{grid-template-columns:104px 1fr 26px}.donut{width:94px;height:94px}.donut-inner{width:70px;height:70px}}
+/* =========================================
+   REDESAIN VISUAL — MODERN ACADEMIC DASHBOARD
+   ========================================= */
+
+:root{
+  --g:#174b3b;
+  --g2:#23664e;
+  --gold:#bd9148;
+  --cream:#f3f5ef;
+  --paper:#ffffff;
+  --brown:#293a32;
+  --muted:#78877e;
+  --line:#e6ece5;
+  --shadow:0 14px 38px rgba(27,66,49,.075);
+}
+
+body{
+  background:
+    radial-gradient(circle at 0% 0%,rgba(189,145,72,.13),transparent 28%),
+    radial-gradient(circle at 100% 15%,rgba(49,126,102,.11),transparent 30%),
+    #f3f6f1;
+}
+
+header{
+  position:relative;
+  overflow:hidden;
+  padding:27px 6%;
+  background:linear-gradient(115deg,#102f26 0%,#174b3b 55%,#28745a 100%);
+  box-shadow:0 8px 28px rgba(17,55,40,.16);
+}
+
+header::before,
+header::after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:50%;
+  pointer-events:none;
+}
+
+header::before{
+  width:280px;
+  height:280px;
+  right:-70px;
+  top:-180px;
+}
+
+header::after{
+  width:190px;
+  height:190px;
+  right:95px;
+  top:-125px;
+}
+
+.brand-icon{
+  width:49px;
+  height:49px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#f0d69c,#b98b43);
+  color:#fff;
+  box-shadow:0 7px 18px rgba(0,0,0,.2);
+}
+
+.brand h2{
+  font-size:28px;
+  letter-spacing:1px;
+}
+
+.head-tag{
+  position:relative;
+  z-index:1;
+  background:rgba(255,255,255,.07);
+  backdrop-filter:blur(8px);
+}
+
+main{
+  margin-top:35px;
+}
+
+.welcome{
+  margin-bottom:23px;
+}
+
+.welcome h1{
+  font-size:43px;
+  letter-spacing:-.5px;
+  background:linear-gradient(100deg,#174b3b,#398064);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.welcome p{
+  font-size:12px;
+  color:#78877e;
+}
+
+.student-switch select,
+#semester{
+  border:1px solid #dce7dc;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(27,66,49,.04);
+  transition:.2s;
+}
+
+.student-switch select:focus,
+#semester:focus{
+  outline:none;
+  border-color:#398064;
+  box-shadow:0 0 0 3px rgba(57,128,100,.12);
+}
+
+nav{
+  gap:10px;
+  padding-bottom:20px;
+}
+
+nav a{
+  padding:11px 18px;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 3px 10px rgba(27,66,49,.035);
+  transition:.25s;
+}
+
+nav a.active{
+  background:linear-gradient(110deg,#174b3b,#28745a);
+  box-shadow:0 6px 16px rgba(23,75,59,.19);
+}
+
+nav a:hover{
+  transform:translateY(-2px);
+}
+
+.grid{
+  gap:21px;
+}
+
+.card{
+  position:relative;
+  border:1px solid #e7ece4;
+  border-radius:21px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(27,66,49,.055);
+  transition:transform .25s,box-shadow .25s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 17px 38px rgba(27,66,49,.09);
+}
+
+/* Aksen warna berbeda untuk empat kartu */
+
+.grid > .card:nth-child(1){
+  background:linear-gradient(145deg,#fff 0%,#f3f8f2 100%);
+  border-top:4px solid #398064;
+}
+
+.grid > .card:nth-child(2){
+  background:linear-gradient(145deg,#fff 0%,#fbf6eb 100%);
+  border-top:4px solid #bd9148;
+}
+
+.grid > .card:nth-child(3){
+  background:linear-gradient(145deg,#fff 0%,#f0f6f8 100%);
+  border-top:4px solid #5794a2;
+}
+
+.grid > .card:nth-child(4){
+  background:linear-gradient(145deg,#fff 0%,#f5f1f9 100%);
+  border-top:4px solid #9275ad;
+}
+
+.card-head{
+  margin-bottom:22px;
+}
+
+.title{
+  font-size:11px;
+  letter-spacing:1px;
+  color:#174b3b;
+}
+
+.title:before{
+  width:5px;
+  height:24px;
+  border-radius:8px;
+  background:linear-gradient(180deg,#d5b36d,#a97c36);
+  box-shadow:0 3px 8px rgba(189,145,72,.2);
+}
+
+.sub{
+  font-size:10px;
+  margin-top:6px;
+}
+
+/* Diagram nilai */
+
+.barrow{
+  grid-template-columns:115px 1fr 43px;
+  gap:11px;
+  margin-bottom:2px;
+}
+
+.barlabel{
+  color:#53665b;
+  font-size:10px;
+}
+
+.track{
+  height:11px;
+  background:#e8eee7;
+  border-radius:30px;
+}
+
+.fill{
+  background:linear-gradient(90deg,#28745a,#73b38a);
+  box-shadow:0 2px 7px rgba(40,116,90,.18);
+}
+
+.number{
+  font-size:11px;
+  color:#174b3b;
+  font-weight:700;
+}
+
+/* Statistik hafalan */
+
+.stats{
+  gap:10px;
+  margin-bottom:17px;
+}
+
+.stat{
+  position:relative;
+  overflow:hidden;
+  padding:13px 11px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid #e9e9df;
+  box-shadow:0 4px 12px rgba(27,66,49,.035);
+}
+
+.stat:nth-child(1){
+  background:linear-gradient(145deg,#edf7ef,#fff);
+  border-color:#d7e9d8;
+}
+
+.stat:nth-child(2){
+  background:linear-gradient(145deg,#fff4e8,#fff);
+  border-color:#f0dfc9;
+}
+
+.stat:nth-child(3){
+  background:linear-gradient(145deg,#edf4fa,#fff);
+  border-color:#dce8f0;
+}
+
+.stat span{
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.5px;
+}
+
+.stat strong{
+  font:700 25px 'Cormorant Garamond',serif;
+  margin-top:3px;
+}
+
+/* Kategori hafalan */
+
+.categories{
+  gap:11px;
+}
+
+.cat{
+  position:relative;
+  overflow:hidden;
+  padding:14px 12px;
+  border-radius:15px;
+  background:#fff;
+  border:1px solid #e7e9df;
+  transition:.25s;
+}
+
+.cat:hover,
+.cat.active{
+  transform:translateY(-2px);
+  border-color:#bd9148;
+  background:linear-gradient(145deg,#fffdf8,#f8f2e5);
+  box-shadow:0 7px 17px rgba(189,145,72,.10);
+}
+
+.cat-icon{
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:linear-gradient(145deg,#e5f0e6,#d4e6d7);
+  color:#23664e;
+  font-size:15px;
+}
+
+.cat h3{
+  font-size:11px;
+  margin-top:10px;
+}
+
+.cat p{
+  min-height:28px;
+  line-height:1.6;
+}
+
+.cat .track{
+  height:7px;
+  margin-top:11px;
+  background:#eee9df;
+}
+
+.cat .fill{
+  background:linear-gradient(90deg,#bd9148,#e2c47f);
+}
+
+.cat-state{
+  background:#edf5ed;
+  padding:4px 7px;
+  border-radius:20px;
+  color:#23664e;
+}
+
+.cat.locked{
+  background:#f5f4f1;
+}
+
+#lockInfo{
+  border-radius:12px;
+  background:linear-gradient(100deg,#fff5df,#fffaf0);
+  border-left:4px solid #bd9148;
+  line-height:1.8;
+}
+
+#materials{
+  border-radius:15px;
+  box-shadow:0 5px 15px rgba(27,66,49,.045);
+}
+
+.mat-head{
+  background:linear-gradient(100deg,#174b3b,#28745a);
+  color:#fff;
+  padding:13px 15px;
+}
+
+.mat-head button{
+  color:#fff;
+}
+
+.mat{
+  padding:12px 14px;
+}
+
+.mat:nth-child(even){
+  background:#fbfcf9;
+}
+
+.pill{
+  padding:5px 9px;
+}
+
+.done{
+  background:#e6f4e8;
+  color:#267047;
+}
+
+.pending{
+  background:#fff1dc;
+  color:#9b7135;
+}
+
+/* Perkembangan diri */
+
+.evalrow{
+  padding:9px 10px;
+  border-radius:12px;
+  background:rgba(255,255,255,.75);
+  grid-template-columns:145px 1fr 32px;
+}
+
+.evaltrack{
+  height:10px;
+  background:#e8eee7;
+}
+
+.evalgrade{
+  font-size:12px;
+}
+
+/* Ringkasan akademik */
+
+.overall{
+  padding:15px;
+  border-radius:17px;
+  background:linear-gradient(120deg,#f0f6f0,#f7f3fa);
+  border:1px solid #e6e8e4;
+}
+
+.donut{
+  box-shadow:0 6px 17px rgba(35,102,78,.12);
+}
+
+.donut-inner{
+  box-shadow:inset 0 0 0 1px #edf0e9;
+}
+
+.donut-inner strong{
+  font-size:34px;
+}
+
+.overall-info h3{
+  font-size:12px;
+}
+
+.overall-bars{
+  gap:13px;
+  margin-top:20px;
+}
+
+.overall-row{
+  padding:8px 9px;
+  border-radius:10px;
+  background:#ffffffb8;
+}
+
+.overall-row .track{
+  height:8px;
+}
+
+/* Pesan dan keadaan kosong */
+
+.empty{
+  padding:21px 14px;
+  border:1px dashed #d9e3d8;
+  background:linear-gradient(135deg,#f8faf6,#fff);
+  border-radius:14px;
+  color:#7b897f;
+}
+
+#message{
+  border-radius:13px;
+  padding:14px 16px;
+  box-shadow:0 4px 12px rgba(27,66,49,.04);
+}
+
+#message.info{
+  background:#eef6ed;
+  border:1px solid #d9e8d8;
+  color:#23664e;
+}
+
+#message.error{
+  background:#fff0ed;
+  border:1px solid #f0d4ce;
+  color:#a64d42;
+}
+
+.note{
+  font-size:9px;
+  line-height:1.9;
+  color:#879187;
+  border-top:1px solid #e9eee7;
+}
+
+/* Footer */
+
+footer{
+  margin-top:15px;
+  background:linear-gradient(110deg,#12352b,#1c4d3d);
+  color:#e4e9df;
+  border:0;
+  padding:28px 15px;
+}
+
+/* Responsif */
+
+@media(max-width:700px){
+  header{
+    padding:19px 5%;
+  }
+
+  .brand h2{
+    font-size:20px;
+  }
+
+  main{
+    margin-top:25px;
+  }
+
+  .welcome h1{
+    font-size:34px;
+  }
+
+  .card{
+    padding:19px 16px;
+    border-radius:18px;
+  }
+
+  .card-head{
+    margin-bottom:19px;
+  }
+
+  .stats{
+    gap:7px;
+  }
+
+  .stat{
+    padding:11px 8px;
+  }
+
+  .stat strong{
+    font-size:23px;
+  }
+
+  .categories{
+    gap:9px;
+  }
+
+  .cat{
+    padding:12px 10px;
+  }
+
+  .overall{
+    padding:12px;
+  }
+
+  .evalrow{
+    grid-template-columns:120px 1fr 28px;
+    padding:8px 7px;
+  }
+
+  .overall-row{
+    grid-template-columns:110px 1fr 28px;
+  }
+}
+
+@media(max-width:360px){
+  .welcome h1{
+    font-size:29px;
+  }
+
+  .stat span{
+    font-size:7px;
+  }
+
+  .stat strong{
+    font-size:21px;
+  }
+
+  .evalrow{
+    grid-template-columns:105px 1fr 25px;
+    gap:6px;
+  }
+
+  .overall-row{
+    grid-template-columns:98px 1fr 25px;
+    gap:6px;
+  }
+}
 </style>
 </head>
 <body>
