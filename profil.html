@@ -3,1078 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#183c32">
+<meta name="theme-color" content="#0f3d33">
 <title>Profil Santri | MADRASAH AR-RAIHAAN II</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --green:#183c32;
-  --green2:#245344;
-  --green3:#326b55;
-  --gold:#b08a4b;
-  --gold-light:#e8d5ad;
-  --cream:#f5efe4;
-  --paper:#fffdf9;
-  --brown:#2c211b;
-  --muted:#827c72;
-  --line:#ece5d9;
-  --white:#fff;
-  --soft-green:#edf4ee;
-  --soft-gold:#f7f0e2;
-  --shadow:0 12px 35px rgba(44,33,27,.055);
+  --green:#0f3d33;--green2:#1f7a63;--green3:#1fa07c;--gold:#b08a4b;--gold2:#e0b45d;
+  --blue:#2f86c8;--purple:#8a4f9e;--orange:#e07a2f;--rose:#c0475f;
+  --cream:#f4efe6;--paper:#fff;--brown:#2c211b;--muted:#7b7268;--line:#ece5d9;
+  --shadow:0 8px 26px rgba(15,61,51,.08);
 }
-
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
-  background:
-    radial-gradient(ellipse at 5% 5%,rgba(176,138,75,.09),transparent 28%),
-    radial-gradient(ellipse at 95% 25%,rgba(36,83,68,.07),transparent 30%),
-    var(--cream);
-  color:var(--brown);
-  font-family:'Montserrat',sans-serif;
-  font-size:14px;
-  line-height:1.7;
+  background:radial-gradient(ellipse at 0% 0%,rgba(31,160,124,.12),transparent 32%),
+             radial-gradient(ellipse at 100% 30%,rgba(224,180,93,.14),transparent 30%),var(--cream);
+  color:var(--brown);font-family:'Montserrat',sans-serif;font-size:14px;line-height:1.7;
+}
+button{font-family:inherit;cursor:pointer}
+
+/* Header */
+.header{background:linear-gradient(120deg,#0b2f27,#1f7a63);color:#fff;padding:18px 6%;position:relative;overflow:hidden}
+.header::after{content:"";position:absolute;right:-50px;top:-90px;width:230px;height:230px;border-radius:50%;background:rgba(224,194,126,.16)}
+.header-inner{position:relative;z-index:1;max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f0cd85,#b98a3e);display:grid;place-items:center;font-size:21px;box-shadow:0 5px 16px rgba(0,0,0,.2)}
+.brand h2{font-family:'Cormorant Garamond',serif;font-size:25px;letter-spacing:.8px;line-height:1.15}
+.brand small{display:block;color:#cfe5db;font-size:9px;letter-spacing:2px;margin-top:3px}
+.header-right{font-size:10px;color:#fff;letter-spacing:1.4px;background:rgba(255,255,255,.14);border-radius:30px;padding:8px 15px}
+
+/* Navigasi */
+.nav{background:#fff;padding:6px 6%;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(15,61,51,.06)}
+.nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:12px;font-weight:600;padding:10px 15px;border-radius:10px;transition:background .2s}
+.nav a:hover{background:#f1ece1}
+.nav a.active{color:#fff;background:var(--green2)}
+
+.container{max-width:1100px;margin:24px auto;padding:0 20px 40px}
+
+/* Sambutan */
+.welcome{margin-bottom:20px}
+.welcome h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:44px;line-height:1.1;color:var(--green)}
+.welcome p{color:var(--muted);font-size:12px;margin-top:6px;letter-spacing:.3px}
+
+#message{display:none;margin-bottom:16px;padding:13px 16px;border-radius:12px;background:#e5f4ec;border-left:4px solid var(--green3);color:#1b6a50;font-size:12px}
+
+/* Grid & kartu */
+.grid-top,.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lower-grid{margin-top:18px;align-items:start}
+.card{--c:var(--gold);background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:22px;box-shadow:var(--shadow);overflow:hidden}
+.card-title{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:18px}
+.card-title::before{content:"";width:5px;height:20px;border-radius:5px;background:var(--c);flex:none}
+.lower-grid > .card:nth-child(1){--c:var(--orange);grid-column:1/-1;background:linear-gradient(135deg,#fff 0%,#fff6e8 100%)}
+.lower-grid > .card:nth-child(2){--c:var(--blue)}
+.lower-grid > .card:nth-child(3){--c:var(--purple)}
+.grid-top > .card:nth-child(2){--c:var(--green3)}
+
+/* Kartu identitas */
+.identity-card{padding:0;background:linear-gradient(160deg,#fff,#fffaf0)}
+.identity-top{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:linear-gradient(115deg,#0f3d33,#1f7a63);color:#fff;position:relative;overflow:hidden}
+.identity-top::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(224,180,93,.18);right:-30px;top:-80px}
+.identity-eyebrow{color:#f0d79c;font-size:9px;font-weight:700;letter-spacing:2px}
+.identity-top h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:30px;line-height:1.15;margin-top:3px}
+.identity-top p{color:#d8ebe3;font-size:10px;margin-top:3px}
+.identity-star{position:relative;z-index:1;color:#f0d79c;font-size:32px}
+.identity-main{display:flex;align-items:center;gap:18px;padding:22px 24px 16px}
+.avatar-wrap{position:relative;flex:none}
+.avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(145deg,#f4e6c8,#e3cf9f);border:4px solid #fff;outline:3px solid var(--gold2);display:grid;place-items:center;overflow:hidden;color:var(--green);font-size:36px;box-shadow:0 6px 18px rgba(44,33,27,.15)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.photo-btn{position:absolute;bottom:0;right:0;width:32px;height:32px;border-radius:50%;border:3px solid #fff;background:var(--orange);color:#fff;font-size:13px}
+.identity-label{color:var(--orange);font-size:9px;font-weight:700;letter-spacing:1.6px}
+.profile-info h2{font-family:'Cormorant Garamond',serif;font-size:29px;line-height:1.2;color:var(--green);margin:4px 0;overflow-wrap:anywhere}
+.account-tag{display:inline-block;margin-top:4px;background:#e1f3ea;color:#1b6a50;border-radius:30px;padding:6px 12px;font-size:10px;font-weight:700}
+.identity-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 24px 18px}
+.identity-detail{display:flex;align-items:center;gap:10px;min-width:0;border-radius:12px;padding:11px}
+.identity-detail:nth-child(1){background:#e7f1fb;--ic:var(--blue)}
+.identity-detail:nth-child(2){background:#f3e9f7;--ic:var(--purple)}
+.detail-icon{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--ic);color:#fff;font-size:16px}
+.identity-detail small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}
+.identity-detail strong{display:block;color:var(--green);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.identity-footer{display:flex;gap:10px;margin:0 24px 22px;padding:12px 14px;border-radius:12px;background:#fff3dc;border-left:4px solid var(--gold2)}
+.footer-symbol{color:var(--rose);font-size:19px;line-height:1.3}
+.identity-footer p{color:#7a6a4d;font-size:11px;line-height:1.8;font-style:italic}
+
+/* Ringkasan akademik */
+.average{display:flex;align-items:center;gap:20px}
+.donut{width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--green3) 0deg 306deg,#eee8dd 306deg 360deg);display:grid;place-items:center;flex:none;box-shadow:0 5px 18px rgba(31,160,124,.2)}
+.donut-inner{width:98px;height:98px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-inner strong{font-family:'Cormorant Garamond',serif;font-size:36px;line-height:1;color:var(--green)}
+.donut-inner small{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:4px}
+.average-info h3{font-family:'Cormorant Garamond',serif;font-size:21px;color:var(--green);margin-bottom:4px;line-height:1.3}
+.average-info p{font-size:11px;color:var(--muted);line-height:1.8}
+.score-list{margin-top:22px;display:grid;gap:15px}
+.score-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px;font-size:12px;font-weight:500}
+.score-head strong{min-width:30px;text-align:center;color:var(--green);font-size:12px;background:#f1ece1;padding:3px 10px;border-radius:20px}
+.bar{height:10px;background:#eee9df;border-radius:20px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:20px;transition:width .7s ease}
+.score-item:nth-child(1) .bar span{background:linear-gradient(90deg,#1fa07c,#6fd1a8)}
+.score-item:nth-child(2) .bar span{background:linear-gradient(90deg,#e07a2f,#f4b36a)}
+.score-item:nth-child(3) .bar span{background:linear-gradient(90deg,#2f86c8,#7cbbe8)}
+.score-item:nth-child(4) .bar span{background:linear-gradient(90deg,#8a4f9e,#c08ad0)}
+
+/* Pengumuman */
+.announcement{display:flex;gap:14px;padding:15px;border-radius:14px;background:#fff;border:1px solid #f1dfc0;border-left:5px solid var(--orange);margin-bottom:11px}
+.announcement:last-child{margin-bottom:0}
+.announcement-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--gold2));color:#fff;font-size:18px;flex:none}
+.announcement h4{font-size:13px;margin-bottom:4px;color:var(--green);line-height:1.5}
+.announcement p{font-size:12px;color:#6f675b;line-height:1.8;white-space:pre-line}
+
+.empty{color:var(--muted);font-size:12px;padding:18px 14px;text-align:center;background:#f7f3eb;border:1px dashed #e0d6c4;border-radius:12px;line-height:1.8}
+
+/* Agenda */
+#scheduleList > div{border-bottom:1px solid var(--line)}
+#scheduleList > div:last-child{border-bottom:none !important}
+#scheduleList > div > div:first-child{font-size:13px;letter-spacing:.3px}
+#scheduleList > div > div:not(:first-child){padding:2px 0 2px 13px}
+
+/* Piket */
+.schedule-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.schedule-table th,.schedule-table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.schedule-table th{color:#fff;background:var(--purple);font-weight:700;letter-spacing:.5px}
+.schedule-table td{color:#6f675b;background:#fff}
+.schedule-table tr:nth-child(even) td{background:#faf5fc}
+.schedule-table td:first-child{font-weight:700;color:var(--purple);width:35%}
+.schedule-table tr:last-child td{border-bottom:none}
+
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 15px;line-height:1.9;font-style:italic;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
+
+@media(max-width:760px){
+  .header-right{display:none}
+  .brand h2{font-size:20px}
+  .container{padding:0 13px 30px;margin-top:18px}
+  .welcome h1{font-size:34px}
+  .grid-top,.lower-grid{grid-template-columns:1fr;gap:14px}
+  .lower-grid{margin-top:14px}
+  .card{padding:18px 16px}
+  .identity-card{padding:0}
+  .identity-top,.identity-main{padding-left:18px;padding-right:18px}
+  .identity-details{padding:0 18px 16px}
+  .identity-footer{margin:0 18px 18px}
+  .avatar{width:84px;height:84px;font-size:30px}
+  .profile-info h2{font-size:25px}
+  .donut{width:108px;height:108px}
+  .donut-inner{width:82px;height:82px}
+  .donut-inner strong{font-size:30px}
 }
-
-button{
-  font-family:inherit;
-  cursor:pointer;
-}
-
-/* HEADER */
-
-.header{
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(120deg,#142f28,#183c32 55%,#285541);
-  color:white;
-  padding:25px 6%;
-}
-
-.header::before,
-.header::after{
-  content:"";
-  position:absolute;
-  border:1px solid rgba(232,213,173,.14);
-  border-radius:50%;
-  pointer-events:none;
-}
-
-.header::before{
-  width:260px;
-  height:260px;
-  right:-65px;
-  top:-155px;
-}
-
-.header::after{
-  width:190px;
-  height:190px;
-  right:65px;
-  top:-125px;
-}
-
-.header-inner{
-  position:relative;
-  z-index:1;
-  max-width:1200px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-.brand-icon{
-  width:48px;
-  height:48px;
-  border-radius:15px;
-  background:linear-gradient(145deg,#d8b979,#a98142);
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  color:white;
-  box-shadow:0 5px 18px rgba(0,0,0,.15);
-}
-
-.brand h2{
-  font-family:'Cormorant Garamond',serif;
-  font-size:27px;
-  letter-spacing:.8px;
-  line-height:1.15;
-}
-
-.brand small{
-  display:block;
-  color:#e2d9c9;
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:5px;
-}
-
-.header-right{
-  font-size:10px;
-  color:#e8ddca;
-  letter-spacing:1.5px;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:30px;
-  padding:9px 15px;
-}
-
-/* MAIN CONTAINER */
-
-.container{
-  max-width:1200px;
-  margin:32px auto;
-  padding:0 22px 50px;
-}
-
-/* WELCOME */
-
-.welcome{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:24px;
-}
-
-.welcome h1{
-  font-family:'Cormorant Garamond',serif;
-  font-size:39px;
-  line-height:1.2;
-  color:var(--green);
-}
-
-.welcome p{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:6px;
-}
-
-/* NAVIGATION */
-
-.nav{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:5px 2px 18px;
-  margin-bottom:20px;
-  scrollbar-width:thin;
-}
-
-.nav a{
-  text-decoration:none;
-  white-space:nowrap;
-  padding:12px 19px;
-  border-radius:12px;
-  background:rgba(255,253,249,.85);
-  border:1px solid var(--line);
-  color:#71695e;
-  font-size:11px;
-  font-weight:600;
-  transition:.25s;
-}
-
-.nav a.active,
-.nav a:hover{
-  background:var(--green);
-  color:white;
-  border-color:var(--green);
-  box-shadow:0 5px 13px rgba(24,60,50,.15);
-}
-
-/* MESSAGE */
-
-#message{
-  margin-bottom:18px;
-  padding:14px 17px;
-  border-radius:12px;
-  background:var(--soft-green);
-  border:1px solid #d9e7d9;
-  color:var(--green);
-  display:none;
-  font-size:12px;
-  line-height:1.7;
-}
-
-/* GRID */
-
-.grid-top{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-}
-
-.lower-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:20px;
-  margin-top:20px;
-  align-items:start;
-}
-
-/* CARD */
-
-.card{
-  position:relative;
-  background:var(--paper);
-  border:1px solid rgba(176,138,75,.17);
-  border-radius:20px;
-  padding:25px;
-  box-shadow:var(--shadow);
-  overflow:hidden;
-  transition:transform .25s,box-shadow .25s;
-}
-
-.card:hover{
-  transform:translateY(-2px);
-  box-shadow:0 16px 38px rgba(44,33,27,.075);
-}
-
-.card-title{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:var(--green);
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:1px;
-  margin-bottom:21px;
-}
-
-.card-title::before{
-  content:"";
-  display:block;
-  width:4px;
-  height:21px;
-  border-radius:5px;
-  background:var(--gold);
-  flex-shrink:0;
-}
-
-/* STUDENT PROFILE */
-
-.profile-content{
-  display:flex;
-  align-items:center;
-  gap:20px;
-}
-
-.avatar-wrap{
-  position:relative;
-  flex-shrink:0;
-}
-
-.avatar{
-  width:108px;
-  height:108px;
-  border-radius:50%;
-  background:linear-gradient(145deg,#f0e5d0,#e3d4b9);
-  border:4px solid white;
-  outline:2px solid var(--gold-light);
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  color:var(--green);
-  font-size:38px;
-  box-shadow:0 6px 20px rgba(44,33,27,.1);
-}
-
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-
-.photo-btn{
-  position:absolute;
-  bottom:1px;
-  right:1px;
-  width:31px;
-  height:31px;
-  border-radius:50%;
-  border:3px solid var(--paper);
-  background:var(--gold);
-  color:white;
-  font-size:13px;
-}
-
-.profile-info h2{
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  line-height:1.2;
-  color:var(--green);
-  margin-bottom:9px;
-}
-
-.profile-info p{
-  font-size:11px;
-  color:var(--muted);
-  margin:5px 0;
-}
-
-.account-tag{
-  display:inline-block;
-  margin-top:10px;
-  background:var(--soft-green);
-  color:var(--green);
-  border:1px solid #dce9dc;
-  border-radius:30px;
-  padding:7px 12px;
-  font-size:9px;
-  font-weight:700;
-}
-
-.edit-note{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:22px;
-  padding-top:14px;
-  border-top:1px dashed var(--line);
-}
-
-/* ACADEMIC SUMMARY */
-
-.average{
-  display:flex;
-  align-items:center;
-  gap:22px;
-}
-
-.donut{
-  width:132px;
-  height:132px;
-  border-radius:50%;
-  background:conic-gradient(var(--gold) 0deg 306deg,#eee8dd 306deg 360deg);
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  box-shadow:0 5px 18px rgba(176,138,75,.12);
-}
-
-.donut-inner{
-  width:100px;
-  height:100px;
-  border-radius:50%;
-  background:var(--paper);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-}
-
-.donut-inner strong{
-  font-family:'Cormorant Garamond',serif;
-  font-size:35px;
-  line-height:1;
-  color:var(--green);
-}
-
-.donut-inner small{
-  font-size:9px;
-  color:var(--muted);
-  letter-spacing:1px;
-  margin-top:5px;
-}
-
-.average-info h3{
-  font-size:13px;
-  color:var(--green);
-  margin-bottom:8px;
-  line-height:1.5;
-}
-
-.average-info p{
-  font-size:10px;
-  color:var(--muted);
-  line-height:1.8;
-}
-
-.score-list{
-  margin-top:25px;
-  display:grid;
-  gap:17px;
-}
-
-.score-item .score-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:8px;
-  font-size:11px;
-}
-
-.score-head span{
-  color:#71695e;
-}
-
-.score-head strong{
-  color:var(--green);
-  font-size:12px;
-  background:var(--soft-gold);
-  padding:3px 10px;
-  border-radius:20px;
-}
-
-.bar{
-  height:9px;
-  background:#eee9df;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.bar span{
-  display:block;
-  height:100%;
-  width:0;
-  background:linear-gradient(90deg,#b08a4b,#d5b777);
-  border-radius:20px;
-  transition:width .7s ease;
-}
-
-/* ANNOUNCEMENTS */
-
-.announcement{
-  display:flex;
-  gap:14px;
-  padding:16px;
-  border-radius:14px;
-  background:#f8f3e9;
-  border:1px solid #eee4d1;
-  margin-bottom:12px;
-  transition:.2s;
-}
-
-.announcement:hover{
-  background:#f4eddf;
-}
-
-.announcement-icon{
-  width:40px;
-  height:40px;
-  border-radius:12px;
-  display:grid;
-  place-items:center;
-  background:#e9d9b9;
-  color:var(--green);
-  font-size:18px;
-  flex-shrink:0;
-}
-
-.announcement h4{
-  font-size:12px;
-  margin-bottom:6px;
-  color:var(--green);
-  line-height:1.5;
-}
-
-.announcement p{
-  font-size:11px;
-  color:#777064;
-  line-height:1.8;
-  white-space:pre-line;
-}
-
-/* EMPTY STATE */
-
-.empty{
-  color:var(--muted);
-  font-size:11px;
-  padding:19px 14px;
-  text-align:center;
-  background:#f7f3eb;
-  border:1px dashed #e5dccd;
-  border-radius:12px;
-  line-height:1.8;
-}
-
-/* WEEKLY SCHEDULE */
-
-#scheduleList > div{
-  border-bottom:1px solid var(--line);
-}
-
-#scheduleList > div:last-child{
-  border-bottom:none !important;
-}
-
-#scheduleList > div > div:first-child{
-  font-size:12px;
-  letter-spacing:.3px;
-}
-
-#scheduleList > div > div:not(:first-child){
-  padding:3px 0;
-}
-
-/* DUTY TABLE */
-
-.schedule-table{
-  width:100%;
-  border-collapse:separate;
-  border-spacing:0;
-  overflow:hidden;
-  border-radius:12px;
-}
-
-.schedule-table th,
-.schedule-table td{
-  text-align:left;
-  padding:13px 12px;
-  border-bottom:1px solid var(--line);
-  font-size:11px;
-}
-
-.schedule-table th{
-  color:var(--green);
-  font-weight:700;
-  background:#f3eee4;
-  letter-spacing:.5px;
-}
-
-.schedule-table td{
-  color:#71695e;
-  background:#fffdf9;
-}
-
-.schedule-table td:first-child{
-  font-weight:700;
-  color:var(--green);
-}
-
-.schedule-table tr:last-child td{
-  border-bottom:none;
-}
-
-/* FOOTER */
-
-footer{
-  text-align:center;
-  color:#8b8377;
-  font-size:10px;
-  padding:28px 15px;
-  line-height:2;
-  border-top:1px solid rgba(176,138,75,.15);
-  background:rgba(255,253,249,.45);
-}
-
-/* TABLET */
-
-@media(max-width:900px){
-  .grid-top,
-  .lower-grid{
-    grid-template-columns:1fr 1fr;
-  }
-
-  .card{
-    padding:21px;
-  }
-
-  .average{
-    gap:15px;
-  }
-
-  .donut{
-    width:112px;
-    height:112px;
-  }
-
-  .donut-inner{
-    width:85px;
-    height:85px;
-  }
-}
-
-/* MOBILE */
-
-@media(max-width:700px){
-  body{
-    font-size:13px;
-  }
-
-  .header{
-    padding:19px 5%;
-  }
-
-  .brand{
-    gap:11px;
-  }
-
-  .brand-icon{
-    width:41px;
-    height:41px;
-    border-radius:13px;
-    font-size:19px;
-  }
-
-  .brand h2{
-    font-size:20px;
-  }
-
-  .brand small{
-    font-size:8px;
-    letter-spacing:1.4px;
-  }
-
-  .header-right{
-    display:none;
-  }
-
-  .container{
-    padding:0 14px 35px;
-    margin-top:23px;
-  }
-
-  .welcome{
-    margin-bottom:19px;
-  }
-
-  .welcome h1{
-    font-size:31px;
-  }
-
-  .welcome p{
-    font-size:11px;
-    max-width:290px;
-  }
-
-  .nav{
-    gap:7px;
-    margin-bottom:15px;
-    padding-bottom:14px;
-  }
-
-  .nav a{
-    padding:11px 14px;
-    font-size:10px;
-  }
-
-  .grid-top,
-  .lower-grid{
-    grid-template-columns:1fr;
-    gap:15px;
-  }
-
-  .lower-grid{
-    margin-top:15px;
-  }
-
-  .card{
-    padding:19px 17px;
-    border-radius:17px;
-  }
-
-  .card-title{
-    font-size:11px;
-    margin-bottom:19px;
-  }
-
-  .profile-content{
-    gap:16px;
-  }
-
-  .avatar{
-    width:88px;
-    height:88px;
-    font-size:30px;
-  }
-
-  .profile-info h2{
-    font-size:23px;
-  }
-
-  .profile-info p{
-    font-size:10px;
-  }
-
-  .account-tag{
-    font-size:9px;
-    padding:6px 10px;
-  }
-
-  .edit-note{
-    font-size:10px;
-    line-height:1.8;
-  }
-
-  .average{
-    gap:17px;
-  }
-
-  .donut{
-    width:112px;
-    height:112px;
-  }
-
-  .donut-inner{
-    width:85px;
-    height:85px;
-  }
-
-  .donut-inner strong{
-    font-size:30px;
-  }
-
-  .average-info h3{
-    font-size:12px;
-  }
-
-  .average-info p{
-    font-size:10px;
-  }
-
-  .score-list{
-    margin-top:23px;
-    gap:16px;
-  }
-
-  .score-item .score-head{
-    font-size:10px;
-  }
-
-  .announcement{
-    padding:13px;
-    gap:11px;
-  }
-
-  .announcement-icon{
-    width:36px;
-    height:36px;
-  }
-
-  .announcement h4{
-    font-size:11px;
-  }
-
-  .announcement p{
-    font-size:10px;
-  }
-
-  .schedule-table th,
-  .schedule-table td{
-    padding:12px 9px;
-    font-size:10px;
-  }
-
-  footer{
-    padding:23px 15px;
-    font-size:9px;
-  }
-}
-
-/* SMALL MOBILE */
-
 @media(max-width:360px){
-  .brand h2{
-    font-size:17px;
-  }
-
-  .welcome h1{
-    font-size:27px;
-  }
-
-  .profile-content{
-    gap:12px;
-  }
-
-  .avatar{
-    width:76px;
-    height:76px;
-  }
-
-  .profile-info h2{
-    font-size:20px;
-  }
-
-  .average{
-    gap:12px;
-  }
-
-  .donut{
-    width:98px;
-    height:98px;
-  }
-
-  .donut-inner{
-    width:74px;
-    height:74px;
-  }
+  .identity-details{grid-template-columns:1fr}
+  .average{gap:12px}
 }
-/* KARTU IDENTITAS SANTRI */
-
-.identity-card{
-  background:linear-gradient(155deg,#fffdf9 0%,#fffaf0 100%);
-  padding:0;
-  border:1px solid #e8ddc8;
-  overflow:hidden;
-}
-
-.identity-top{
-  position:relative;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:22px 25px 19px;
-  background:linear-gradient(115deg,#183c32,#245344);
-  color:white;
-  overflow:hidden;
-}
-
-.identity-top::after{
-  content:"";
-  position:absolute;
-  width:150px;
-  height:150px;
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:50%;
-  right:10px;
-  top:-100px;
-}
-
-.identity-eyebrow{
-  color:#e5c991;
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:2px;
-}
-
-.identity-top h3{
-  font-family:'Cormorant Garamond',serif;
-  font-size:27px;
-  line-height:1.2;
-  margin-top:5px;
-}
-
-.identity-top p{
-  color:#e3e8df;
-  font-size:10px;
-  margin-top:5px;
-  line-height:1.7;
-}
-
-.identity-star{
-  position:relative;
-  z-index:1;
-  color:#e4c58b;
-  font-size:35px;
-  padding-right:5px;
-}
-
-.identity-main{
-  display:flex;
-  align-items:center;
-  gap:20px;
-  padding:25px 25px 20px;
-}
-
-.identity-main .avatar{
-  width:105px;
-  height:105px;
-  border:4px solid white;
-  outline:2px solid #d7bd87;
-  background:linear-gradient(145deg,#f1e7d5,#e4d4b7);
-}
-
-.identity-label{
-  color:#a27d40;
-  font-size:9px;
-  font-weight:700;
-  letter-spacing:1.5px;
-}
-
-.identity-main .profile-info h2{
-  font-family:'Cormorant Garamond',serif;
-  font-size:27px;
-  line-height:1.25;
-  margin:6px 0 4px;
-  overflow-wrap:anywhere;
-}
-
-.identity-main .account-tag{
-  margin-top:7px;
-}
-
-.identity-details{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
-  padding:0 25px 20px;
-}
-
-.identity-detail{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-width:0;
-  background:#f5f1e8;
-  border:1px solid #eee5d5;
-  border-radius:12px;
-  padding:12px;
-}
-
-.detail-icon{
-  width:34px;
-  height:34px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  border-radius:10px;
-  background:#e5eadf;
-  color:#245344;
-  font-size:17px;
-}
-
-.identity-detail small{
-  display:block;
-  font-size:8px;
-  letter-spacing:1px;
-  color:#8b8171;
-  margin-bottom:3px;
-}
-
-.identity-detail strong{
-  display:block;
-  color:#183c32;
-  font-size:11px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-}
-
-.identity-footer{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
-  margin:0 25px 22px;
-  padding:13px 15px;
-  border-radius:12px;
-  background:#f7f0e2;
-  border-left:3px solid #b08a4b;
-}
-
-.footer-symbol{
-  color:#b08a4b;
-  font-size:19px;
-  line-height:1.3;
-}
-
-.identity-footer p{
-  color:#756b5c;
-  font-size:10px;
-  line-height:1.8;
-}
-
-@media(max-width:700px){
-  .identity-top{
-    padding:19px 19px 17px;
-  }
-
-  .identity-main{
-    padding:22px 19px 17px;
-    gap:16px;
-  }
-
-  .identity-main .avatar{
-    width:86px;
-    height:86px;
-  }
-
-  .identity-main .profile-info h2{
-    font-size:23px;
-  }
-
-  .identity-details{
-    padding:0 19px 17px;
-    gap:8px;
-  }
-
-  .identity-detail{
-    padding:10px 8px;
-    gap:8px;
-  }
-
-  .detail-icon{
-    width:29px;
-    height:29px;
-    font-size:14px;
-  }
-
-  .identity-detail strong{
-    font-size:10px;
-  }
-
-  .identity-footer{
-    margin:0 19px 19px;
-  }
-}
-
-@media(max-width:360px){
-  .identity-main{
-    gap:12px;
-  }
-
-  .identity-main .avatar{
-    width:76px;
-    height:76px;
-  }
-
-  .identity-main .profile-info h2{
-    font-size:20px;
-  }
-
-  .identity-details{
-    grid-template-columns:1fr;
-  }
-}
-/* Pengumuman tampil penuh di tengah */
-.lower-grid > .card:first-child {
-  grid-column: 1 / -1;
-  background: linear-gradient(135deg, #fffdf9 0%, #f7f0e2 100%);
-  border-color: #dfcda8;
-}
-
-.lower-grid > .card:first-child .card-title {
-  color: var(--green);
-}
-
-.lower-grid > .card:first-child .card-title::before {
-  background: var(--green3);
-}
-/* Warna diagram perkembangan akademik */
-.score-item:nth-child(1) .bar span {
-  background: linear-gradient(90deg, #326b55, #6b9a78);
-}
-
-.score-item:nth-child(2) .bar span {
-  background: linear-gradient(90deg, #b08a4b, #dfc17d);
-}
-
-.score-item:nth-child(3) .bar span {
-  background: linear-gradient(90deg, #4d8290, #83b2b4);
-}
-
-.score-item:nth-child(4) .bar span {
-  background: linear-gradient(90deg, #9b7650, #c6a477);
-}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 
@@ -1093,82 +173,68 @@ footer{
   </div>
 </header>
 
+<nav class="nav">
+  <a href="profil.html" class="active">⌂ Profil</a>
+  <a href="akademikSantri.html">◈ Nilai & Hafalan</a>
+  <a href="adminAbsen.html">▣ Administrasi & Absensi</a>
+</nav>
+
 <main class="container">
 
   <div class="welcome">
-    <div>
-      <h1>Assalamu'alaikum 👋</h1>
-      <p>Selamat datang di ruang informasi akademik santri.</p>
-    </div>
+    <h1>Assalamu'alaikum 👋</h1>
+    <p>Selamat datang di ruang informasi akademik santri.</p>
   </div>
-
- <div class="nav">
-  <a href="profil.html" class="active">⌂ Profil</a>
-  <a href="akademikSantri.html">◈ Nilai & Hafalan</a>
-  <a href="administrasi.html">▣ Administrasi</a>
-  <a href="absen.html">◷ Absensi</a>
-</div>
 
   <div id="message"></div>
 
   <section class="grid-top">
 
     <div class="card identity-card">
-
-  <div class="identity-top">
-    <div>
-      <span class="identity-eyebrow">MADRASAH AR-RAIHAAN II</span>
-      <h3>Profil Santri</h3>
-      <p>Setiap anak memiliki perjalanan belajar yang istimewa.</p>
-    </div>
-    <div class="identity-star">✦</div>
-  </div>
-
-  <div class="identity-main">
-
-    <div class="avatar-wrap">
-      <div class="avatar" id="avatar">👤</div>
-      <button class="photo-btn" id="photoButton" title="Ubah foto">✎</button>
-      <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
-    </div>
-
-    <div class="profile-info">
-      <span class="identity-label">SANTRI MADRASAH</span>
-      <h2 id="studentName">Memuat nama...</h2>
-      <span class="account-tag" id="linkedAccount">Memeriksa akun...</span>
-    </div>
-
-  </div>
-
-  <div class="identity-details">
-
-    <div class="identity-detail">
-      <span class="detail-icon">▤</span>
-      <div>
-        <small>KELAS</small>
-        <strong id="studentClass">Memuat kelas...</strong>
+      <div class="identity-top">
+        <div>
+          <span class="identity-eyebrow">MADRASAH AR-RAIHAAN II</span>
+          <h3>Profil Santri</h3>
+          <p>Setiap anak memiliki perjalanan belajar yang istimewa.</p>
+        </div>
+        <div class="identity-star">✦</div>
       </div>
-    </div>
 
-    <div class="identity-detail">
-      <span class="detail-icon">✧</span>
-      <div>
-        <small>TINGKATAN</small>
-        <strong id="studentLevel">Tingkatan: -</strong>
+      <div class="identity-main">
+        <div class="avatar-wrap">
+          <div class="avatar" id="avatar">👤</div>
+          <button class="photo-btn" id="photoButton" title="Ubah foto">✎</button>
+          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+
+        <div class="profile-info">
+          <span class="identity-label">SANTRI MADRASAH</span>
+          <h2 id="studentName">Memuat nama...</h2>
+          <span class="account-tag" id="linkedAccount">Memeriksa akun...</span>
+        </div>
       </div>
-    </div>
 
-  </div>
+      <div class="identity-details">
+        <div class="identity-detail">
+          <span class="detail-icon">▤</span>
+          <div>
+            <small>KELAS</small>
+            <strong id="studentClass">Memuat kelas...</strong>
+          </div>
+        </div>
+        <div class="identity-detail">
+          <span class="detail-icon">✧</span>
+          <div>
+            <small>TINGKATAN</small>
+            <strong id="studentLevel">Tingkatan: -</strong>
+          </div>
+        </div>
+      </div>
 
-  <div class="identity-footer">
-    <span class="footer-symbol">♡</span>
-    <p>
-      Teruslah belajar, bertumbuh, dan berakhlak mulia.
-      Setiap langkah kecil adalah bagian dari masa depan yang baik.
-    </p>
-  </div>
-
-</div>
+      <div class="identity-footer">
+        <span class="footer-symbol">♡</span>
+        <p>Teruslah belajar, bertumbuh, dan berakhlak mulia. Setiap langkah kecil adalah bagian dari masa depan yang baik.</p>
+      </div>
     </div>
 
     <div class="card">
@@ -1181,7 +247,6 @@ footer{
             <small>RATA-RATA</small>
           </div>
         </div>
-
         <div class="average-info">
           <h3 id="averageLabel">Belum ada penilaian</h3>
           <p>Ringkasan perkembangan akademik santri berdasarkan penilaian pembimbing.</p>
@@ -1220,16 +285,14 @@ footer{
     </div>
 
     <div class="card">
-  <div class="card-title">📚 AGENDA KEGIATAN MINGGUAN</div>
-
-  <p style="font-size:10px;color:var(--muted);line-height:1.7;margin:-8px 0 12px">
-    Jadwal kegiatan rutin santri Madrasah Ar-Raihaan II.
-  </p>
-
-  <div id="scheduleList">
-    <div class="empty">Memuat jadwal kegiatan...</div>
-  </div>
-</div>
+      <div class="card-title">📚 AGENDA KEGIATAN MINGGUAN</div>
+      <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:-6px 0 10px">
+        Jadwal kegiatan rutin santri Madrasah Ar-Raihaan II.
+      </p>
+      <div id="scheduleList">
+        <div class="empty">Memuat jadwal kegiatan...</div>
+      </div>
+    </div>
 
     <div class="card">
       <div class="card-title">✦ JADWAL PIKET MINGGUAN</div>
@@ -1255,7 +318,7 @@ footer{
 
 <footer>
   MADRASAH AR-RAIHAAN II · Portal Informasi Akademik Santri
-  <br><br>
+  <br>
   Mengaji dengan cinta, belajar tentang kehidupan.
 </footer>
 
@@ -1264,6 +327,12 @@ import { supabase } from './js/supabase.js';
 
 const el = id => document.getElementById(id);
 let activeStudentId = null;
+
+const GRADE_COLORS = {A:'#1f9d6b',B:'#2f86c8',C:'#e0a21b',D:'#e07a2f',E:'#d4493f'};
+const DAY_COLORS = {
+  Senin:'#2f86c8',Selasa:'#1fa07c',Rabu:'#e07a2f',Kamis:'#8a4f9e',
+  Jumat:'#0f7a6b',Sabtu:'#c0475f',Minggu:'#b08a4b'
+};
 
 function showMessage(text){
   el('message').textContent = text;
@@ -1281,7 +350,10 @@ function gradeLetter(value){
 function setScore(name, bar, value){
   if(value === null || value === undefined || value === '') return;
   const number = Math.max(0, Math.min(100, Number(value)));
-  el(name).textContent = gradeLetter(number);
+  const letter = gradeLetter(number);
+  el(name).textContent = letter;
+  el(name).style.background = GRADE_COLORS[letter];
+  el(name).style.color = '#fff';
   el(bar).style.width = number + '%';
 }
 
@@ -1345,7 +417,8 @@ async function loadProfile(){
     showMessage('Belum ada santri yang terhubung dengan akun ini.');
     return;
   }
-activeStudentId = studentId;
+  activeStudentId = studentId;
+
   const {data:studentData,error:studentError} = await supabase
     .from('students')
     .select('id,full_name,gender,place_of_birth,birth_date,profile_photo_path,class_id,level_id,classes(class_name),levels(level_name)')
@@ -1364,24 +437,26 @@ activeStudentId = studentId;
   el('studentClass').textContent = student.classes?.class_name || 'Kelas belum ditentukan';
   el('studentLevel').textContent = 'Tingkatan: ' + (student.levels?.level_name || '-');
   el('linkedAccount').textContent = accountLabel;
-if(student.profile_photo_path){
-  const {data:imageData,error:imageError} = await supabase.storage
-    .from('student-photos')
-    .createSignedUrl(student.profile_photo_path,3600);
 
-  if(!imageError && imageData?.signedUrl){
-    el('avatar').innerHTML = '';
-    const img = document.createElement('img');
-    img.src = imageData.signedUrl;
-    img.alt = 'Foto profil santri';
-    el('avatar').appendChild(img);
+  if(student.profile_photo_path){
+    const {data:imageData,error:imageError} = await supabase.storage
+      .from('student-photos')
+      .createSignedUrl(student.profile_photo_path,3600);
+
+    if(!imageError && imageData?.signedUrl){
+      el('avatar').innerHTML = '';
+      const img = document.createElement('img');
+      img.src = imageData.signedUrl;
+      img.alt = 'Foto profil santri';
+      el('avatar').appendChild(img);
+    }
   }
-}
 
   await loadEvaluations(studentId);
   await loadAnnouncements();
   await loadSchedule();
 }
+
 async function loadSchedule() {
   const container = el('scheduleList');
 
@@ -1422,7 +497,8 @@ async function loadSchedule() {
     const heading = document.createElement('div');
     heading.textContent = day;
     heading.style.cssText =
-      'font-weight:700;color:var(--green);margin-bottom:7px;';
+      'font-weight:700;margin-bottom:7px;padding-left:10px;' +
+      'border-left:4px solid ' + DAY_COLORS[day] + ';color:' + DAY_COLORS[day] + ';';
 
     section.appendChild(heading);
 
@@ -1449,7 +525,7 @@ async function loadSchedule() {
         const time = document.createElement('span');
         time.textContent = ' • ' + item.schedule_time;
         time.style.cssText =
-          'color:var(--muted);font-size:10px;';
+          'color:' + DAY_COLORS[day] + ';font-size:10px;font-weight:600;';
         activity.appendChild(time);
       }
 
@@ -1459,6 +535,7 @@ async function loadSchedule() {
     container.appendChild(section);
   });
 }
+
 function letterToScore(value){
   if(value === null || value === undefined || value === '') return null;
 
