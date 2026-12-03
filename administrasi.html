@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--green:#183c32;--green2:#245344;--green3:#326b55;--gold:#b08a4b;--gold-light:#e8d5ad;--cream:#f5efe4;--paper:#fffdf9;--brown:#2c211b;--muted:#82786d;--border:#e8dfd1;--red:#a94438;--shadow:0 12px 35px rgba(44,33,27,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:Montserrat,Arial,sans-serif;font-size:13px}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:var(--green);color:#fff;padding:22px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.brand small{display:block;color:var(--gold-light);font-size:9px;letter-spacing:2px;text-transform:uppercase}.brand h1{font:600 29px 'Cormorant Garamond',serif;margin:3px 0 0}.top-right{font-size:11px;color:#e7e0d3;text-align:right}.nav-wrap{background:var(--paper);border-bottom:1px solid var(--border);padding:0 max(14px,calc((100% - 1180px)/2));overflow:auto}.navigation{display:flex;gap:5px;min-width:max-content}.navigation a{padding:15px 13px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;border-bottom:3px solid transparent}.navigation a.active,.navigation a:hover{color:var(--green);border-color:var(--gold)}main{max-width:1180px;margin:28px auto;padding:0 18px 50px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:20px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700;text-transform:uppercase}.intro h2{font:600 34px 'Cormorant Garamond',serif;margin:4px 0}.intro p{color:var(--muted);margin:0;line-height:1.7;font-size:11px}.role-pill{background:#e6eee8;color:var(--green);border-radius:30px;padding:9px 13px;font-size:10px;font-weight:700;white-space:nowrap}.notice{padding:13px 15px;background:#fff8e9;border:1px solid #ead8b5;border-radius:12px;color:#71552a;line-height:1.6;margin:15px 0}.notice.error{background:#fff0ed;border-color:#edc9c2;color:#8c342b}.notice.success{background:#edf6ef;border-color:#c9dfce;color:#285b38}.panel{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{font:600 23px 'Cormorant Garamond',serif;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:4px 0 0}.student-tools{display:grid;grid-template-columns:minmax(220px,1fr) 180px;gap:10px}.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);background:#fff;border-radius:9px;padding:12px;color:var(--brown);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,75,.12)}.selected-student{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#f4f6f1;border-radius:11px;margin-top:13px}.selected-student strong{display:block;font-size:14px}.selected-student span{font-size:10px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--paper);border:1px solid var(--border);border-radius:13px;padding:16px}.stat span{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font:600 25px 'Cormorant Garamond',serif;color:var(--green);margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:30px;padding:9px 14px;font-size:10px;font-weight:700}.tab.active{background:var(--green);border-color:var(--green);color:#fff}.year-row{display:flex;align-items:center;gap:10px}.year-row select{border:1px solid var(--border);border-radius:8px;padding:8px;background:white}.calendar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.month{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}.month h4{margin:0 0 10px;color:var(--green);font-size:11px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.day-name,.day{font-size:9px;text-align:center;padding:6px 0}.day-name{color:#a49a8d;font-weight:700}.day{border:0;background:#f6f2eb;border-radius:5px;color:var(--brown);min-height:25px}.day.empty{background:transparent}.day.received{background:var(--green);color:white;font-weight:700}.day.today{outline:1px solid var(--gold);outline-offset:1px}.day:disabled{cursor:default;opacity:.8}.legend{display:flex;gap:15px;align-items:center;color:var(--muted);font-size:9px;margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--green)}.dot.off{background:#f0ebe2;border:1px solid var(--border)}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:white;font-size:10px;font-weight:700}.btn:hover{background:var(--green2)}.btn.secondary{background:#eee7da;color:var(--brown)}.btn.gold{background:var(--gold);color:#fff}.btn.danger{background:#f8e9e6;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);font-size:10px}th{color:var(--muted);font-weight:700;background:#faf7f1}td strong{font-size:11px}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#fff0d8;color:#8a6327;font-size:9px;font-weight:700}.status.paid{background:#e6f2e8;color:#28613a}.empty-state{text-align:center;padding:28px 12px;color:var(--muted);line-height:1.7}.empty-state strong{display:block;color:var(--brown);margin-bottom:5px}.payment-card{border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:11px;background:white}.payment-top{display:flex;justify-content:space-between;gap:12px}.payment-top h4{margin:0 0 5px;font-size:12px}.payment-top p{margin:0;color:var(--muted);font-size:10px}.money-line{display:flex;gap:18px;flex-wrap:wrap;margin:13px 0;color:var(--muted);font-size:10px}.money-line b{color:var(--brown)}.progress{height:6px;background:#eee8de;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);border-radius:20px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.history{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:10px;color:var(--muted)}.hidden{display:none!important}.loading{text-align:center;padding:35px;color:var(--muted)}.footer{text-align:center;color:#9a8f82;font-size:9px;padding:20px}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--brown);font-family:Montserrat,Arial,sans-serif;font-size:13px}button,input,select,textarea{font:inherit}button{cursor:pointer}.topbar{background:var(--green);color:#fff;padding:22px max(20px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.brand small{display:block;color:var(--gold-light);font-size:9px;letter-spacing:2px;text-transform:uppercase}.brand h1{font:600 29px 'Cormorant Garamond',serif;margin:3px 0 0}.top-right{font-size:11px;color:#e7e0d3;text-align:right}.nav-wrap{background:var(--paper);border-bottom:1px solid var(--border);padding:0 max(14px,calc((100% - 1180px)/2));overflow:auto}.navigation{display:flex;gap:5px;min-width:max-content}.navigation a{padding:15px 13px;color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;border-bottom:3px solid transparent}.navigation a.active,.navigation a:hover{color:var(--green);border-color:var(--gold)}main{max-width:1180px;margin:28px auto;padding:0 18px 50px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:20px}.eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700;text-transform:uppercase}.intro h2{font:600 34px 'Cormorant Garamond',serif;margin:4px 0}.intro p{color:var(--muted);margin:0;line-height:1.7;font-size:11px}.role-pill{background:#e6eee8;color:var(--green);border-radius:30px;padding:9px 13px;font-size:10px;font-weight:700;white-space:nowrap}.notice{padding:13px 15px;background:#fff8e9;border:1px solid #ead8b5;border-radius:12px;color:#71552a;line-height:1.6;margin:15px 0}.notice.error{background:#fff0ed;border-color:#edc9c2;color:#8c342b}.notice.success{background:#edf6ef;border-color:#c9dfce;color:#285b38}.panel{background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h3{font:600 23px 'Cormorant Garamond',serif;margin:0}.panel-head p{font-size:10px;color:var(--muted);margin:4px 0 0}.student-tools{display:grid;grid-template-columns:minmax(220px,1fr) 180px;gap:10px}.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);background:#fff;border-radius:9px;padding:12px;color:var(--brown);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,138,75,.12)}.selected-student{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:#f4f6f1;border-radius:11px;margin-top:13px}.selected-student strong{display:block;font-size:14px}.selected-student span{font-size:10px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--paper);border:1px solid var(--border);border-radius:13px;padding:16px}.stat span{display:block;color:var(--muted);font-size:10px}.stat strong{display:block;font:600 25px 'Cormorant Garamond',serif;color:var(--green);margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:30px;padding:9px 14px;font-size:10px;font-weight:700}.tab.active{background:var(--green);border-color:var(--green);color:#fff}.year-row{display:flex;align-items:center;gap:10px}.year-row select{border:1px solid var(--border);border-radius:8px;padding:8px;background:white}.calendar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.month{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}.month h4{margin:0 0 10px;color:var(--green);font-size:11px}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.day-name,.day{font-size:9px;text-align:center;padding:6px 0}.day-name{color:#a49a8d;font-weight:700}.day{border:0;background:#f6f2eb;border-radius:5px;color:var(--brown);min-height:25px}.day.empty{background:transparent}.day.received{background:var(--green);color:white;font-weight:700}.day.today{outline:1px solid var(--gold);outline-offset:1px}.day:disabled{cursor:default;opacity:.8}.legend{display:flex;gap:15px;align-items:center;color:var(--muted);font-size:9px;margin:12px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--green)}.dot.off{background:#f0ebe2;border:1px solid var(--border)}.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--green);color:white;font-size:10px;font-weight:700}.btn:hover{background:var(--green2)}.btn.secondary{background:#eee7da;color:var(--brown)}.btn.gold{background:var(--gold);color:#fff}.btn.danger{background:#f8e9e6;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);font-size:10px}th{color:var(--muted);font-weight:700;background:#faf7f1}td strong{font-size:11px}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#fff0d8;color:#8a6327;font-size:9px;font-weight:700}.status.paid{background:#e6f2e8;color:#28613a}.empty-state{text-align:center;padding:28px 12px;color:var(--muted);line-height:1.7}.empty-state strong{display:block;color:var(--brown);margin-bottom:5px}.payment-card{border:1px solid var(--border);border-radius:12px;padding:15px;margin-bottom:11px;background:white}.payment-top{display:flex;justify-content:space-between;gap:12px}.payment-top h4{margin:0 0 5px;font-size:12px}.payment-top p{margin:0;color:var(--muted);font-size:10px}.money-line{display:flex;gap:18px;flex-wrap:wrap;margin:13px 0;color:var(--muted);font-size:10px}.money-line b{color:var(--brown)}.progress{height:6px;background:#eee8de;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);border-radius:20px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.target-students{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:190px;overflow:auto;padding:10px;border:1px solid var(--border);border-radius:9px;background:#fff}.target-student{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--brown)}.target-student input{accent-color:var(--green)}.hint{font-size:9px;color:var(--muted);line-height:1.6;margin-top:6px}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.history{margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}.history-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:10px;color:var(--muted)}.hidden{display:none!important}.loading{text-align:center;padding:35px;color:var(--muted)}.footer{text-align:center;color:#9a8f82;font-size:9px;padding:20px}
 @media(max-width:800px){.calendar-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar{padding:17px 18px}.intro h2{font-size:29px}}
 @media(max-width:560px){body{font-size:12px}.topbar{align-items:flex-start}.brand h1{font-size:25px}.top-right{font-size:9px}.intro{align-items:flex-start;flex-direction:column}.panel{padding:15px;border-radius:13px}.student-tools{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:12px 10px}.stat strong{font-size:21px}.stat span{font-size:9px}.calendar-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.month{padding:9px}.day{min-height:23px;padding:5px 0;font-size:8px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.selected-student{align-items:flex-start;flex-direction:column}}
 </style>
@@ -53,6 +53,23 @@
     </section>
     <section id="paymentsPanel" class="panel hidden">
       <div class="panel-head"><div><h3>Tagihan & Pembayaran</h3><p>Catat biaya kegiatan, daftar ulang, atau kebutuhan lainnya.</p></div></div>
+      <div id="mentorBatchCreate" class="panel hidden" style="background:#f2f5ef;box-shadow:none">
+        <div class="panel-head"><div><h3 style="font-size:20px">Buat Tagihan Massal</h3><p>Satu kali pengisian untuk banyak santri aktif.</p></div></div>
+        <form id="createBatchForm">
+          <div class="form-grid">
+            <div class="field"><label for="batchTitle">Nama tagihan</label><input id="batchTitle" maxlength="120" placeholder="Contoh: Iuran Kegiatan Semester" required></div>
+            <div class="field"><label for="batchType">Jenis tagihan</label><select id="batchType" required><option value="">Pilih jenis</option><option>Daftar Ulang</option><option>Kegiatan</option><option>Perlengkapan</option><option>Ujian</option><option>Infaq</option><option>Lainnya</option></select></div>
+            <div class="field"><label for="batchAmount">Nominal per santri (Rp)</label><input id="batchAmount" type="number" min="1" step="1" placeholder="Contoh: 150000" required></div>
+            <div class="field"><label for="batchDueDate">Batas pembayaran (opsional)</label><input id="batchDueDate" type="date"></div>
+            <div class="field wide"><label for="batchDescription">Keterangan (opsional)</label><textarea id="batchDescription" rows="2" maxlength="300" placeholder="Jelaskan tujuan atau rincian tagihan"></textarea></div>
+            <div class="field wide"><label for="batchTargetType">Tagihkan kepada</label><select id="batchTargetType"><option value="all">Seluruh santri aktif</option><option value="class">Kelas tertentu</option><option value="selected">Santri pilihan</option></select></div>
+            <div id="batchClassWrap" class="field wide hidden"><label for="batchClass">Pilih kelas</label><select id="batchClass"><option value="">Pilih kelas tujuan</option></select></div>
+            <div id="batchStudentWrap" class="field wide hidden"><label>Pilih santri</label><div id="batchStudentChoices" class="target-students"></div><div class="hint">Hanya santri berstatus Aktif yang dapat dipilih.</div></div>
+          </div>
+          <div class="hint" id="batchTargetHint">Tagihan akan dibuat sebagai catatan masing-masing santri aktif.</div>
+          <div class="form-actions"><button class="btn" type="submit">Terbitkan Tagihan Massal</button></div>
+        </form>
+      </div>
       <div id="mentorCreate" class="panel hidden" style="background:#f8f5ee;box-shadow:none">
         <div class="panel-head"><div><h3 style="font-size:20px">Buat Tagihan Baru</h3><p>Isi nama tagihan dan jumlah yang harus dibayar.</p></div></div>
         <form id="createPaymentForm">
@@ -75,7 +92,7 @@ import { supabase } from './js/supabase.js';
 const $ = id => document.getElementById(id);
 const rupiah = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
 const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-let currentUser=null, isMentor=false, students=[], selected=null, infaqRows=[], paymentItems=[], transactions=[], activeYear=new Date().getFullYear();
+let currentUser=null, isMentor=false, students=[], selected=null, infaqRows=[], paymentItems=[], transactions=[], batchDetails={}, activeYear=new Date().getFullYear();
 let busy=false;
 
 function showMessage(text,type='info'){
@@ -98,6 +115,7 @@ async function init(){
     isMentor=mentor===true;
     $('roleBadge').textContent=isMentor?'AKSES PEMBIMBING':'AKSES WALI / SANTRI';
     $('mentorCreate').classList.toggle('hidden',!isMentor);
+    $('mentorBatchCreate').classList.toggle('hidden',!isMentor);
     await loadStudents();
     setupYears();
     bindEvents();
@@ -116,12 +134,13 @@ async function loadStudents(){
     ids=[...new Set([...(parentRes.data||[]),...(ownRes.data||[])].map(x=>x.student_id))];
     if(!ids.length){$('studentSelect').innerHTML='<option value="">Belum ada santri terhubung</option>';showMessage('Akun ini belum terhubung dengan data santri. Silakan hubungi pembimbing madrasah.');return;}
   }
-  let query=supabase.from('students').select('id,full_name,class_id,classes(class_name)').order('full_name');
+  let query=supabase.from('students').select('id,full_name,class_id,status,classes(class_name)').order('full_name');
   if(ids) query=query.in('id',ids);
   const {data,error}=await query;
   if(error) throw error;
   students=data||[];
   renderStudentOptions();
+  if(isMentor) setupBatchTargets();
 }
 function renderStudentOptions(){
   const search=$('studentSearch').value.trim().toLocaleLowerCase('id');
@@ -150,6 +169,59 @@ function bindEvents(){
     $('paymentsPanel').classList.toggle('hidden',btn.dataset.tab!=='payments');
   }));
   $('createPaymentForm').addEventListener('submit',createPayment);
+  $('createBatchForm').addEventListener('submit',createBatch);
+  $('batchTargetType').addEventListener('change',updateBatchTargetFields);
+}
+function setupBatchTargets(){
+  const active=students.filter(s=>s.status==='Aktif');
+  const classes=[...new Map(active.filter(s=>s.class_id!=null).map(s=>[String(s.class_id),{id:s.class_id,name:className(s)}])).values()].sort((a,b)=>a.name.localeCompare(b.name,'id'));
+  $('batchClass').innerHTML='<option value="">Pilih kelas tujuan</option>'+classes.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+  $('batchStudentChoices').innerHTML=active.map(s=>`<label class="target-student"><input type="checkbox" name="batchStudent" value="${s.id}"><span>${escapeHtml(s.full_name)} <small>· ${escapeHtml(className(s))}</small></span></label>`).join('')||'<span class="hint">Belum ada santri aktif.</span>';
+  updateBatchTargetFields();
+}
+function updateBatchTargetFields(){
+  const type=$('batchTargetType').value;
+  $('batchClassWrap').classList.toggle('hidden',type!=='class');
+  $('batchStudentWrap').classList.toggle('hidden',type!=='selected');
+  $('batchTargetHint').textContent=type==='all'?'Tagihan akan dibuat untuk seluruh santri berstatus Aktif.':type==='class'?'Tagihan hanya diberikan kepada santri Aktif di kelas yang dipilih.':'Pilih satu atau beberapa santri Aktif sebagai penerima tagihan.';
+}
+async function createBatch(e){
+  e.preventDefault();
+  if(!isMentor||busy)return;
+  const target=$('batchTargetType').value;
+  const title=$('batchTitle').value.trim();
+  const type=$('batchType').value;
+  const amount=Number($('batchAmount').value);
+  const description=$('batchDescription').value.trim();
+  const dueDate=$('batchDueDate').value||null;
+  const classId=target==='class'?Number($('batchClass').value)||null:null;
+  const selectedIds=target==='selected'?[...document.querySelectorAll('input[name="batchStudent"]:checked')].map(x=>Number(x.value)):null;
+  if(!title||!type||!Number.isFinite(amount)||amount<=0){showMessage('Lengkapi nama, jenis, dan nominal tagihan dengan benar.','error');return;}
+  if(target==='class'&&!classId){showMessage('Pilih kelas tujuan terlebih dahulu.','error');return;}
+  if(target==='selected'&&!selectedIds.length){showMessage('Pilih minimal satu santri.','error');return;}
+  const recipients=target==='all'?students.filter(s=>s.status==='Aktif').length:target==='class'?students.filter(s=>s.status==='Aktif'&&String(s.class_id)===String(classId)).length:selectedIds.length;
+  if(!recipients){showMessage('Tidak ada santri aktif dalam sasaran tersebut.','error');return;}
+  if(!confirm(`Terbitkan tagihan “${title}” sebesar ${rupiah(amount)} untuk ${recipients} santri?`))return;
+  setBusy(true);
+  try{
+    const {data,error}=await supabase.rpc('publish_student_payment_batch',{
+      p_title:title,
+      p_payment_type:type,
+      p_description:description||null,
+      p_total_amount:amount,
+      p_due_date:dueDate,
+      p_target_type:target,
+      p_target_class_id:classId,
+      p_selected_student_ids:selectedIds
+    });
+    if(error)throw error;
+    $('createBatchForm').reset();
+    document.querySelectorAll('input[name="batchStudent"]').forEach(x=>x.checked=false);
+    updateBatchTargetFields();
+    if(selected)await loadPayments();
+    showMessage(`Tagihan massal berhasil diterbitkan untuk ${recipients} santri. Nomor tagihan: ${data}.`,'success');
+  }catch(err){showMessage('Tagihan massal gagal diterbitkan: '+err.message,'error');}
+  finally{setBusy(false);}
 }
 async function loadStudentData(){await Promise.all([loadInfaq(),loadPayments()]);}
 async function loadInfaq(){
@@ -190,9 +262,16 @@ async function toggleInfaq(date){
 }
 async function loadPayments(){
   if(!selected)return;
-  const {data,error}=await supabase.from('student_payment_items').select('id,student_id,payment_type,description,total_amount,created_at').eq('student_id',selected.id).order('created_at',{ascending:false});
+  const {data,error}=await supabase.from('student_payment_items').select('id,student_id,payment_type,description,total_amount,created_at,batch_id').eq('student_id',selected.id).order('created_at',{ascending:false});
   if(error){showMessage('Daftar tagihan tidak dapat dibaca: '+error.message,'error');return;}
   paymentItems=data||[];
+  batchDetails={};
+  const batchIds=[...new Set(paymentItems.map(x=>x.batch_id).filter(Boolean))];
+  if(batchIds.length){
+    const batches=await supabase.from('student_payment_batches').select('id,title,due_date').in('id',batchIds);
+    if(batches.error){showMessage('Informasi tagihan massal tidak dapat dibaca: '+batches.error.message,'error');return;}
+    batchDetails=Object.fromEntries((batches.data||[]).map(x=>[x.id,x]));
+  }
   if(paymentItems.length){
     const ids=paymentItems.map(x=>x.id);
     const tx=await supabase.from('student_payment_transactions').select('id,payment_item_id,amount,payment_date,created_at').in('payment_item_id',ids).order('payment_date',{ascending:false});
@@ -212,7 +291,9 @@ function renderPayments(){
     const t=totals(item);total+=t.total;paid+=t.paid;
     const pct=Math.min(100,t.total?Math.round(t.paid/t.total*100):0);
     const history=transactions.filter(x=>x.payment_item_id===item.id);
-    return `<article class="payment-card"><div class="payment-top"><div><h4>${escapeHtml(item.payment_type)}</h4><p>${escapeHtml(item.description||'Tidak ada keterangan')}</p></div><span class="status ${t.done?'paid':''}">${t.done?'LUNAS':'BELUM LUNAS'}</span></div><div class="money-line"><span>Total: <b>${rupiah(t.total)}</b></span><span>Dibayar: <b>${rupiah(t.paid)}</b></span><span>Sisa: <b>${rupiah(t.remaining)}</b></span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="history"><strong>Riwayat pembayaran (${history.length})</strong>${history.length?history.map(x=>`<div class="history-row"><span>${new Date(x.payment_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span><b>${rupiah(x.amount)}</b></div>`).join(''):'<div class="history-row">Belum ada pembayaran.</div>'}</div>${isMentor&&!t.done?`<div class="actions"><button class="btn gold" data-pay="${item.id}" data-left="${t.remaining}">＋ Catat Pembayaran</button></div>`:''}</article>`;
+    const batch=item.batch_id?batchDetails[item.batch_id]:null;
+    const due=batch?.due_date?` · Batas: ${new Date(batch.due_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}`:'';
+    return `<article class="payment-card"><div class="payment-top"><div><h4>${escapeHtml(item.payment_type)}${batch?' · Tagihan massal':''}</h4><p>${escapeHtml(batch?.title||item.description||'Tidak ada keterangan')}${due}</p></div><span class="status ${t.done?'paid':''}">${t.done?'LUNAS':'BELUM LUNAS'}</span></div><div class="money-line"><span>Total: <b>${rupiah(t.total)}</b></span><span>Dibayar: <b>${rupiah(t.paid)}</b></span><span>Sisa: <b>${rupiah(t.remaining)}</b></span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="history"><strong>Riwayat pembayaran (${history.length})</strong>${history.length?history.map(x=>`<div class="history-row"><span>${new Date(x.payment_date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span><b>${rupiah(x.amount)}</b></div>`).join(''):'<div class="history-row">Belum ada pembayaran.</div>'}</div>${isMentor&&!t.done?`<div class="actions"><button class="btn gold" data-pay="${item.id}" data-left="${t.remaining}">＋ Catat Pembayaran</button></div>`:''}</article>`;
   }).join('');
   $('paymentList').innerHTML=html||'<div class="empty-state"><strong>Belum ada tagihan</strong>Jika ada biaya yang perlu dibayarkan, pembimbing dapat membuat tagihan baru.</div>';
   $('statTotal').textContent=rupiah(total);$('statPaid').textContent=rupiah(paid);$('statRemaining').textContent=rupiah(Math.max(0,total-paid));
