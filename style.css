@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap');
+
+:root {
+  --green: #183c32;
+  --green-light: #285547;
+  --gold: #b08a4b;
+  --cream: #f5efe4;
+  --paper: #fbf8f2;
+  --brown: #2c211b;
+  --muted: #81776b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--brown);
+  background: var(--cream);
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 16px;
+  background:
+    radial-gradient(circle at top left, #e6d9c2, transparent 40%),
+    var(--cream);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+}
+
+.brand {
+  margin-bottom: 27px;
+}
+
+.brand-logo {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 15px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.brand-subtitle {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 9px;
+}
+
+.brand h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 8vw, 43px);
+  line-height: 1;
+  color: var(--green);
+  letter-spacing: 1px;
+}
+
+.gold-line {
+  width: 55px;
+  height: 2px;
+  background: var(--gold);
+  margin: 17px auto;
+}
+
+.brand-description {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.login-card {
+  background: var(--paper);
+  padding: 30px 25px;
+  border: 1px solid #e8dece;
+  border-radius: 17px;
+  box-shadow: 0 12px 35px rgba(44, 33, 27, 0.08);
+  text-align: left;
+}
+
+.login-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: var(--green);
+  text-align: center;
+}
+
+.muted {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 5px 0 25px;
+}
+
+.login-card label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ded5c7;
+  background: white;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.login-card input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(176, 138, 75, 0.12);
+}
+
+.role-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin: 25px 0 12px;
+  color: var(--green);
+}
+
+.role-options {
+  display: grid;
+  gap: 11px;
+}
+
+.role-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid #ded5c7;
+  border-radius: 9px;
+  background: white;
+  text-align: left;
+  color: var(--green);
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: inherit;
+}
+
+.role-button:hover {
+  border-color: var(--gold);
+  background: #f8f3e9;
+  transform: translateY(-1px);
+}
+
+.role-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.role-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: #e5c78f;
+  font-size: 20px;
+}
+
+.role-button strong,
+.role-button small {
+  display: block;
+}
+
+.role-button strong {
+  font-size: 12px;
+}
+
+.role-button small {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.message {
+  color: #a33434;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+footer {
+  font-size: 9px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin-top: 24px;
+}
+
+@media (max-width: 380px) {
+  .login-card {
+    padding: 24px 18px;
+  }
+}
