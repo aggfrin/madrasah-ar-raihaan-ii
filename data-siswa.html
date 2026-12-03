@@ -783,6 +783,56 @@ tbody tr:last-child td {
     <div class="message" id="pageMessage"></div>
   </section>
 </main>
+  <div class="profile-preview" id="profilePreview">
+  <div class="preview-top">
+    <img class="preview-photo" id="previewPhoto" src="" alt="Foto siswa">
+    <div style="flex:1">
+      <div class="preview-name" id="previewName">Nama Siswa</div>
+      <div class="preview-meta" id="previewMeta">Informasi siswa</div>
+    </div>
+    <button class="preview-close" id="previewClose" type="button">×</button>
+  </div>
+
+  <div class="preview-section-title">Identitas Santri</div>
+  <div class="preview-info">
+    <div class="preview-info-item">
+      <span>Jenis Kelamin</span>
+      <strong id="previewGender">—</strong>
+    </div>
+    <div class="preview-info-item">
+      <span>Tempat Lahir</span>
+      <strong id="previewBirthPlace">—</strong>
+    </div>
+    <div class="preview-info-item">
+      <span>Tanggal Lahir</span>
+      <strong id="previewBirthDate">—</strong>
+    </div>
+    <div class="preview-info-item">
+      <span>Status</span>
+      <strong id="previewStatus">—</strong>
+    </div>
+  </div>
+
+  <div class="preview-section-title">Diagram Nilai Akademik</div>
+  <div id="previewGradeChart" class="grade-chart">
+    <div class="preview-empty">Memuat nilai akademik...</div>
+  </div>
+
+  <div class="preview-average">
+    <span>Rata-rata seluruh mata pelajaran</span>
+    <strong id="previewAverage">—</strong>
+  </div>
+</div>
+
+<div id="previewBackdrop" style="
+  position:fixed;
+  inset:0;
+  z-index:999;
+  background:#14251f55;
+  opacity:0;
+  visibility:hidden;
+  transition:.2s;
+"></div>
 
 <script type="module">
 import { supabase } from './js/supabase.js';
@@ -793,6 +843,148 @@ let isMentor = false;
 let students = [];
 let levels = [];
 let classes = [];
+  let previewHideTimer = null;
+let gradeCache = {};
+
+const isTouchDevice = () =>
+  window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+function hideStudentPreview() {
+  clearTimeout(previewHideTimer);
+  $('profilePreview').classList.remove('show');
+  $('previewBackdrop').style.opacity = '0';
+  $('previewBackdrop').style.visibility = 'hidden';
+}
+
+function scheduleHidePreview() {
+  clearTimeout(previewHideTimer);
+  previewHideTimer = setTimeout(hideStudentPreview, 180);
+}
+
+async function showStudentPreview(student, trigger) {
+  clearTimeout(previewHideTimer);
+
+  $('previewPhoto').src = student.photoUrl ||
+    'https://placehold.co/100x100/e9dfcc/183c32?text=Foto';
+
+  $('previewName').textContent = student.full_name;
+  $('previewMeta').textContent =
+    `${student.levels?.level_name || 'Jenjang belum diisi'} · ${student.classes?.class_name || 'Kelas belum diisi'}`;
+
+  $('previewGender').textContent = student.gender || '—';
+  $('previewBirthPlace').textContent = student.place_of_birth || '—';
+  $('previewBirthDate').textContent =
+    student.birth_date ? formatDate(student.birth_date) : '—';
+  $('previewStatus').textContent = student.status || 'Aktif';
+
+  $('previewGradeChart').innerHTML =
+    '<div class="preview-empty">Memuat nilai akademik...</div>';
+  $('previewAverage').textContent = '...';
+
+  const panel = $('profilePreview');
+  const backdrop = $('previewBackdrop');
+
+  panel.classList.add('show');
+
+  if (isTouchDevice()) {
+    backdrop.style.opacity = '1';
+    backdrop.style.visibility = 'visible';
+  } else {
+    const rect = trigger.getBoundingClientRect();
+    const panelWidth = Math.min(390, window.innerWidth - 28);
+
+    panel.style.left = Math.max(
+      14,
+      Math.min(rect.left, window.innerWidth - panelWidth - 14)
+    ) + 'px';
+
+    panel.style.width = panelWidth + 'px';
+
+    requestAnimationFrame(() => {
+      const panelHeight = panel.offsetHeight;
+      let top = rect.bottom + 10;
+
+      if (top + panelHeight > window.innerHeight - 12) {
+        top = rect.top - panelHeight - 10;
+      }
+
+      panel.style.top = Math.max(12, top) + 'px';
+    });
+  }
+
+  await loadPreviewGrades(student.id);
+}
+
+async function loadPreviewGrades(studentId) {
+  const chart = $('previewGradeChart');
+
+  if (gradeCache[studentId]) {
+    displayPreviewGrades(gradeCache[studentId]);
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('grades')
+    .select('score, subjects(subject_name)')
+    .eq('student_id', studentId);
+
+  if (error) {
+    chart.innerHTML =
+      '<div class="preview-empty">Nilai belum dapat dimuat.</div>';
+    $('previewAverage').textContent = '—';
+    console.error('Gagal memuat nilai:', error);
+    return;
+  }
+
+  const grouped = {};
+
+  (data || []).forEach(row => {
+    const subject = row.subjects?.subject_name;
+
+    if (!subject || row.score === null || row.score === undefined) return;
+
+    if (!grouped[subject]) grouped[subject] = [];
+    grouped[subject].push(Number(row.score));
+  });
+
+  const results = Object.entries(grouped).map(([subject, scores]) => ({
+    subject,
+    score: scores.reduce((a, b) => a + b, 0) / scores.length
+  }));
+
+  gradeCache[studentId] = results;
+  displayPreviewGrades(results);
+}
+
+function displayPreviewGrades(results) {
+  const chart = $('previewGradeChart');
+
+  if (!results.length) {
+    chart.innerHTML =
+      '<div class="preview-empty">Belum ada nilai akademik yang dimasukkan oleh pembimbing.</div>';
+    $('previewAverage').textContent = '—';
+    return;
+  }
+
+  const average = results.reduce((sum, item) => sum + item.score, 0)
+    / results.length;
+
+  chart.innerHTML = results.map(item => {
+    const score = Math.max(0, Math.min(100, item.score));
+
+    return `
+      <div class="grade-row">
+        <div class="grade-subject">${escapeHTML(item.subject)}</div>
+        <div class="grade-track">
+          <div class="grade-fill" style="width:${score}%"></div>
+        </div>
+        <div class="grade-value">${item.score.toFixed(1)}</div>
+      </div>
+    `;
+  }).join('');
+
+  $('previewAverage').textContent = average.toFixed(1);
+}
 
 async function initialize() {
   const { data: sessionData, error: sessionError } =
