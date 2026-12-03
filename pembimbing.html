@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183c32">
+<title>Dashboard Pembimbing | Madrasah Ar-Raihaan II</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#183c32;
+  --green2:#245344;
+  --green3:#326b55;
+  --gold:#b08a4b;
+  --gold-light:#e8d5ad;
+  --cream:#f5efe4;
+  --paper:#fffdf9;
+  --brown:#2c211b;
+  --muted:#82786d;
+  --border:#e8dfd1;
+  --white:#fff;
+  --shadow:0 8px 28px rgba(44,33,27,.055);
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:#f3f0e9;
+  color:var(--brown);
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+}
+
+button,input,select,textarea { font:inherit; }
+
+button { transition:.2s ease; }
+
+.top-header {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 90% 10%,rgba(176,138,75,.2),transparent 28%),
+    linear-gradient(120deg,#142f28,#245344);
+  color:white;
+  padding:32px max(5%,calc((100% - 1120px)/2)) 38px;
+}
+
+.top-header::after {
+  content:"۞";
+  position:absolute;
+  right:8%;
+  top:-42px;
+  color:rgba(232,213,173,.07);
+  font-size:210px;
+  pointer-events:none;
+}
+
+.brand {
+  color:var(--gold-light);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.top-header h1 {
+  position:relative;
+  z-index:1;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,5vw,48px);
+  margin:9px 0 3px;
+  font-weight:700;
+}
+
+.top-header p {
+  color:#d6ded9;
+  font-size:11px;
+  line-height:1.7;
+  margin:0;
+}
+
+.nav-wrap {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,253,249,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+
+.navigation {
+  max-width:1120px;
+  margin:auto;
+  padding:0 18px;
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+
+.navigation::-webkit-scrollbar { display:none; }
+
+.navigation a {
+  position:relative;
+  text-decoration:none;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  padding:17px 15px;
+  border-bottom:3px solid transparent;
+  transition:.2s;
+}
+
+.navigation a.active,
+.navigation a:hover {
+  color:var(--green);
+  border-bottom-color:var(--gold);
+}
+
+main {
+  width:min(100% - 36px,1080px);
+  margin:32px auto 60px;
+}
+
+.welcome {
+  position:relative;
+  padding:23px 25px;
+  margin-bottom:23px;
+  border:1px solid #e4d7bd;
+  border-radius:16px;
+  background:linear-gradient(110deg,#fffdf9,#f3ead9);
+  box-shadow:var(--shadow);
+}
+
+.welcome h2 {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--green);
+  font-size:31px;
+  margin:0 0 5px;
+}
+
+.welcome p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin:0;
+}
+
+.card {
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+
+.section-title {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+  margin:0 0 18px;
+}
+
+.section-title::before {
+  content:"";
+  display:block;
+  width:4px;
+  height:19px;
+  flex-shrink:0;
+  border-radius:5px;
+  background:var(--gold);
+}
+
+.profile-card {
+  display:flex;
+  align-items:center;
+  gap:23px;
+  padding:23px;
+  border:1px solid #e8dfd1;
+  border-radius:13px;
+  background:linear-gradient(120deg,#fffdf9,#f6f0e5);
+}
+
+.photo-area {
+  width:112px;
+  height:112px;
+  position:relative;
+  flex-shrink:0;
+}
+
+.profile-photo {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  background:#e9dfcc;
+  border:4px solid white;
+  outline:2px solid #d9c49d;
+  box-shadow:0 5px 18px rgba(44,33,27,.12);
+}
+
+.photo-button {
+  position:absolute;
+  bottom:0;
+  right:-4px;
+  width:35px;
+  height:35px;
+  border:3px solid var(--paper);
+  border-radius:50%;
+  background:var(--green);
+  color:white;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.photo-button:hover { background:var(--gold); }
+
+.profile-info { flex:1; min-width:0; }
+
+.profile-info h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  color:var(--green);
+  margin:0 0 7px;
+  overflow-wrap:anywhere;
+}
+
+.profile-info p {
+  color:var(--muted);
+  font-size:11px;
+  margin:6px 0;
+}
+
+.profile-actions {
+  margin-top:15px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.btn {
+  border:1px solid var(--green);
+  border-radius:8px;
+  background:var(--green);
+  color:white;
+  padding:11px 16px;
+  font-size:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.btn:hover {
+  background:var(--green2);
+  transform:translateY(-1px);
+}
+
+.btn.secondary {
+  background:#f0e9dc;
+  color:var(--green);
+  border-color:#e3d7c3;
+}
+
+.btn.secondary:hover { background:#e7dcc8; }
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.profile-form {
+  display:none;
+  margin-top:20px;
+  padding:20px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#faf7f0;
+}
+
+.profile-form.show { display:block; }
+
+.form-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
+
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+.field input,
+.field select {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid var(--border);
+  background:white;
+  border-radius:8px;
+  outline:none;
+  color:var(--brown);
+  transition:.2s;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(176,138,75,.12);
+}
+
+.form-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:15px;
+}
+
+.quick-title {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--green);
+  font-size:29px;
+  margin:32px 0 15px;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:14px;
+}
+
+.menu-card {
+  position:relative;
+  overflow:hidden;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:21px 12px;
+  text-decoration:none;
+  text-align:center;
+  color:var(--green);
+  box-shadow:0 4px 15px rgba(44,33,27,.035);
+  transition:.22s ease;
+}
+
+.menu-card:hover {
+  border-color:#c9ad78;
+  box-shadow:0 10px 24px rgba(44,33,27,.09);
+  transform:translateY(-4px);
+}
+
+.menu-icon {
+  width:49px;
+  height:49px;
+  border-radius:15px;
+  background:linear-gradient(145deg,#eee8da,#e2eadf);
+  display:grid;
+  place-items:center;
+  margin:0 auto 13px;
+  font-size:22px;
+  color:var(--green);
+}
+
+.menu-card strong {
+  display:block;
+  font-size:11px;
+}
+
+.menu-card small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  line-height:1.6;
+  margin-top:6px;
+}
+
+.announcement {
+  border:1px solid #e9dfcf;
+  border-left:4px solid var(--gold);
+  padding:16px 17px;
+  background:white;
+  border-radius:5px 12px 12px 5px;
+  margin-bottom:12px;
+}
+
+.announcement:last-child { margin-bottom:0; }
+
+.announcement-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:13px;
+}
+
+.btn-small {
+  border:0;
+  border-radius:6px;
+  padding:8px 12px;
+  font-size:9px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.btn-edit {
+  background:#eee8dc;
+  color:var(--green);
+}
+
+.btn-edit:hover { background:#e3d8c4; }
+
+.btn-delete {
+  background:#f5e4df;
+  color:#9a382c;
+}
+
+.btn-delete:hover { background:#ecd1c9; }
+
+.announcement-form {
+  background:#faf8f2;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+}
+
+.announcement-form input,
+.announcement-form textarea {
+  width:100%;
+  padding:12px 13px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  margin-bottom:12px;
+  font:inherit;
+  font-size:11px;
+  color:var(--brown);
+  outline:none;
+  background:white;
+}
+
+.announcement-form input:focus,
+.announcement-form textarea:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(176,138,75,.1);
+}
+
+.announcement-form textarea {
+  min-height:115px;
+  resize:vertical;
+  line-height:1.8;
+}
+
+.announcement-form label {
+  display:block;
+  font-size:10px;
+  font-weight:700;
+  color:var(--muted);
+  margin-bottom:7px;
+}
+
+.announcement h4 {
+  color:var(--green);
+  font-size:13px;
+  margin:0 0 8px;
+}
+
+.announcement p {
+  color:#665f55;
+  font-size:11px;
+  line-height:1.85;
+  white-space:pre-wrap;
+  margin:0;
+}
+
+.announcement time {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:10px;
+}
+
+.schedule-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+
+.schedule-grid .card { min-width:0; }
+
+.schedule-day {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  margin-bottom:11px;
+}
+
+.day-title {
+  color:var(--green);
+  font-weight:700;
+  font-size:11px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:9px;
+}
+
+.schedule-entry {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  padding:9px 0;
+  border-bottom:1px dashed #eee7db;
+  font-size:10px;
+  line-height:1.7;
+}
+
+.schedule-entry:last-child { border-bottom:0; }
+
+.schedule-entry strong { color:var(--brown); }
+
+.schedule-entry span {
+  color:var(--muted);
+  text-align:right;
+  flex-shrink:0;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  text-align:center;
+  padding:25px 10px;
+  background:#faf8f2;
+  border:1px dashed var(--border);
+  border-radius:10px;
+}
+
+.loading {
+  color:var(--muted);
+  font-size:11px;
+  padding:15px 0;
+}
+
+.status {
+  font-size:11px;
+  line-height:1.7;
+  margin-top:11px;
+}
+
+footer {
+  background:linear-gradient(120deg,#142f28,#245344);
+  color:#d6ded9;
+  text-align:center;
+  padding:25px 15px;
+  font-size:10px;
+  line-height:1.9;
+  border-top:3px solid var(--gold);
+}
+
+@media(max-width:800px) {
+  .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+@media(max-width:650px) {
+  .top-header { padding:25px 22px 30px; }
+  .top-header::after { right:-20px; font-size:150px; }
+  main { width:calc(100% - 26px); margin:22px auto 40px; }
+  .welcome { padding:19px; }
+  .card { padding:17px; }
+  .menu-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+  .schedule-grid { grid-template-columns:1fr; gap:0; }
+  .profile-card { gap:15px; padding:16px; }
+  .photo-area { width:84px; height:84px; }
+  .profile-info h2 { font-size:24px; }
+  .quick-title { font-size:26px; margin-top:27px; }
+}
+
+@media(max-width:430px) {
+  .menu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .form-grid { grid-template-columns:1fr; }
+  .profile-card { align-items:flex-start; }
+  .profile-info h2 { font-size:22px; }
+  .navigation a { padding:15px 12px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+  <div class="brand">MADRASAH AR-RAIHAAN II</div>
+  <h1>Dashboard Pembimbing</h1>
+  <p>Panel pengelolaan akademik dan kegiatan madrasah</p>
+</header>
+
+<div class="nav-wrap">
+  <nav class="navigation">
+    <a href="pembimbing.html" class="active">Dashboard</a>
+    <a href="data-siswa.html">Data Siswa</a>
+    <a href="absen.html">Absensi</a>
+    <a href="nilai.html">Nilai</a>
+    <a href="administrasi.html">Administrasi</a>
+    <a href="hafalan.html">Hafalan</a>
+  </nav>
+</div>
+
+<main>
+
+  <section class="welcome">
+    <h2>Selamat Datang</h2>
+    <p>Semoga Allah memberikan kemudahan dalam mendidik dan membimbing generasi penerus.</p>
+  </section>
+
+  <!-- PROFIL PEMBIMBING -->
+<section class="card">
+  <h3 class="section-title">Profil Pembimbing</h3>
+
+  <div class="profile-card">
+    <div class="photo-area">
+      <img id="profilePhoto" class="profile-photo"
+           src="https://placehold.co/200x200/e9dfcc/183c32?text=Profil"
+           alt="Foto profil pembimbing">
+
+      <button class="photo-button" id="photoButton"
+              type="button" title="Ganti foto">✎</button>
+
+      <input type="file" id="photoInput"
+             accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+
+    <div class="profile-info">
+      <h2 id="mentorName">Memuat profil...</h2>
+      <p id="mentorGender">Jenis kelamin: —</p>
+      <p id="mentorAge">Umur: —</p>
+
+      <div class="profile-actions">
+        <button class="btn secondary" id="editProfileButton" type="button">
+          Edit Profil
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-form" id="profileForm">
+    <div class="form-grid">
+      <div class="field" style="grid-column:1/-1">
+        <label>Nama Lengkap Pembimbing</label>
+        <input type="text" id="nameInput"
+               placeholder="Masukkan nama lengkap"
+               maxlength="100">
+      </div>
+
+      <div class="field">
+        <label>Jenis Kelamin</label>
+        <select id="genderInput">
+          <option value="">Pilih jenis kelamin</option>
+          <option value="Laki-laki">Laki-laki</option>
+          <option value="Perempuan">Perempuan</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Tanggal Lahir</label>
+        <input type="date" id="birthDateInput">
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" id="saveProfileButton" type="button">
+        Simpan Perubahan
+      </button>
+      <button class="btn secondary" id="cancelProfileButton" type="button">
+        Batal
+      </button>
+    </div>
+
+    <div class="status" id="profileStatus"></div>
+  </div>
+</section>
+  <!-- MENU PENGELOLAAN -->
+  <h2 class="quick-title">Menu Pengelolaan</h2>
+
+  <section class="menu-grid">
+    <a href="data-siswa.html" class="menu-card">
+      <div class="menu-icon">♙</div>
+      <strong>Data Siswa</strong>
+      <small>Data dan identitas santri</small>
+    </a>
+
+    <a href="absen.html" class="menu-card">
+      <div class="menu-icon">✓</div>
+      <strong>Absensi</strong>
+      <small>Kehadiran santri</small>
+    </a>
+
+    <a href="nilai.html" class="menu-card">
+      <div class="menu-icon">▤</div>
+      <strong>Nilai</strong>
+      <small>Penilaian akademik</small>
+    </a>
+
+    <a href="administrasi.html" class="menu-card">
+      <div class="menu-icon">▣</div>
+      <strong>Administrasi</strong>
+      <small>Catatan administrasi</small>
+    </a>
+
+    <a href="hafalan.html" class="menu-card">
+      <div class="menu-icon">۞</div>
+      <strong>Hafalan</strong>
+      <small>Perkembangan hafalan</small>
+    </a>
+  </section>
+
+  <!-- PENGUMUMAN -->
+<h2 class="quick-title">Informasi & Pengumuman</h2>
+
+<section class="card">
+  <h3 class="section-title" id="announcementFormTitle">
+    Buat Pengumuman
+  </h3>
+
+  <div class="announcement-form">
+    <input type="hidden" id="announcementId">
+
+    <div class="field">
+      <label for="announcementTitle">Judul Pengumuman</label>
+      <input
+        type="text"
+        id="announcementTitle"
+        placeholder="Masukkan judul pengumuman"
+        maxlength="150"
+      >
+    </div>
+
+    <div class="field">
+      <label for="announcementContent">Isi Pengumuman</label>
+      <textarea
+        id="announcementContent"
+        rows="4"
+        placeholder="Tuliskan isi pengumuman..."
+      ></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" id="saveAnnouncementButton" type="button">
+        Terbitkan Pengumuman
+      </button>
+      <button class="btn secondary" id="cancelAnnouncementButton"
+        type="button">
+        Batal
+      </button>
+    </div>
+
+    <div class="status" id="announcementStatus"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h3 class="section-title">Daftar Pengumuman</h3>
+  <div id="announcementList">
+    <div class="loading">Memuat pengumuman...</div>
+  </div>
+</section>
+
+  <!-- JADWAL -->
+  <h2 class="quick-title">Agenda Mingguan Santri</h2>
+  <section class="card">
+  <h3 class="section-title" id="scheduleFormTitle">
+    Tambah Jadwal Mengaji
+  </h3>
+
+  <div class="announcement-form">
+    <input type="hidden" id="scheduleId">
+
+    <div class="field">
+      <label for="scheduleDay">Hari</label>
+      <select id="scheduleDay">
+        <option value="">Pilih hari</option>
+        <option value="Senin">Senin</option>
+        <option value="Selasa">Selasa</option>
+        <option value="Rabu">Rabu</option>
+        <option value="Kamis">Kamis</option>
+        <option value="Jumat">Jumat</option>
+        <option value="Sabtu">Sabtu</option>
+        <option value="Minggu">Minggu</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="scheduleDescription">Nama Kegiatan</label>
+      <input
+        type="text"
+        id="scheduleDescription"
+        placeholder="Contoh: Tajwid (Malam Selasa)"
+        maxlength="200"
+      >
+    </div>
+
+    <div class="field">
+      <label for="scheduleSubject">Mata Pelajaran (Opsional)</label>
+      <select id="scheduleSubject">
+        <option value="">Tidak terikat mata pelajaran</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="scheduleTime">Waktu (Opsional)</label>
+      <input type="time" id="scheduleTime">
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" id="saveScheduleButton" type="button">
+        Simpan Jadwal
+      </button>
+      <button class="btn secondary" id="cancelScheduleButton"
+        type="button" style="display:none">
+        Batal
+      </button>
+    </div>
+
+    <div class="status" id="scheduleStatus"></div>
+  </div>
+</section>
+
+  <section class="schedule-grid">
+
+    <div class="card">
+      <h3 class="section-title">Jadwal Mata Pelajaran</h3>
+      <div id="lessonSchedule">
+        <div class="loading">Memuat jadwal pelajaran...</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">Jadwal Piket Santri</h3>
+      <div id="dutySchedule">
+        <div class="loading">Memuat jadwal piket...</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  MADRASAH AR-RAIHAAN II<br>
+  Mendidik dengan ilmu, membimbing dengan cinta.
+</footer>
+
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let currentProfile = null;
+
+const days = [
+  'Senin','Selasa','Rabu','Kamis',
+  'Jumat','Sabtu','Minggu'
+];
+async function loadScheduleSubjects() {
+  const select = $('scheduleSubject');
+
+  const { data, error } = await supabase
+    .from('subjects')
+    .select('id, subject_name')
+    .order('subject_name');
+
+  if (error) {
+    console.error('Gagal memuat mata pelajaran:', error);
+    return;
+  }
+
+  select.innerHTML =
+    '<option value="">Tidak terikat mata pelajaran</option>';
+
+  (data || []).forEach(subject => {
+    const option = document.createElement('option');
+    option.value = subject.id;
+    option.textContent = subject.subject_name;
+    select.appendChild(option);
+  });
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+function calculateAge(date) {
+  if (!date) return null;
+
+  const birth = new Date(date + 'T00:00:00');
+  const today = new Date();
+
+  let age = today.getFullYear() - birth.getFullYear();
+
+  const beforeBirthday =
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+     today.getDate() < birth.getDate());
+
+  if (beforeBirthday) age--;
+
+  return age >= 0 ? age : null;
+}
+
+function displayProfile(profile) {
+  currentProfile = profile;
+
+  const gender = profile.gender || '';
+  const name = profile.full_name || 'Nama belum tersedia';
+
+  let prefix = '';
+
+  if (gender === 'Laki-laki') prefix = 'Ustadz ';
+  if (gender === 'Perempuan') prefix = 'Ustadzah ';
+
+  $('mentorName').textContent = prefix + name;
+
+  $('mentorGender').textContent =
+    'Jenis kelamin: ' + (gender || 'Belum diisi');
+
+  const age = calculateAge(profile.birth_date);
+
+  $('mentorAge').textContent =
+    'Umur: ' + (age !== null ? age + ' tahun' : 'Belum diisi');
+
+ $('nameInput').value =
+  profile.full_name === 'Pembimbing'
+    ? ''
+    : (profile.full_name || '');
+ $('genderInput').value = gender;
+
+  $('birthDateInput').value = profile.birth_date || '';
+
+  if (profile.profile_photo_path) {
+    const { data } = supabase.storage
+      .from('mentor-photos')
+      .getPublicUrl(profile.profile_photo_path);
+
+    $('profilePhoto').src = data.publicUrl;
+  }
+}
+
+async function loadProfile() {
+  const { data, error } = await supabase
+    .from('user_profiles')
+    .select('user_id, full_name, gender, birth_date, profile_photo_path')
+    .eq('user_id', currentUser.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  let profile = data;
+
+  if (!profile) {
+    const { data: created, error: createError } = await supabase
+      .from('user_profiles')
+      .insert({
+        user_id: currentUser.id,
+        full_name:
+          currentUser.user_metadata?.full_name || 'Pembimbing'
+      })
+      .select('user_id, full_name, gender, birth_date, profile_photo_path')
+      .single();
+
+    if (createError) throw createError;
+
+    profile = created;
+  }
+
+  displayProfile(profile);
+}
+
+async function saveProfile() {
+  const fullName = $('nameInput').value.trim();
+  const gender = $('genderInput').value;
+  const birthDate = $('birthDateInput').value;
+
+  if (!fullName || !gender || !birthDate) {
+    $('profileStatus').textContent =
+      'Nama lengkap, jenis kelamin, dan tanggal lahir wajib diisi.';
+    return;
+  }
+
+  if (new Date(birthDate + 'T00:00:00') > new Date()) {
+    $('profileStatus').textContent =
+      'Tanggal lahir tidak boleh melebihi hari ini.';
+    return;
+  }
+
+  const button = $('saveProfileButton');
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+
+  const { error } = await supabase
+    .from('user_profiles')
+    .update({
+      full_name: fullName,
+      gender: gender,
+      birth_date: birthDate
+    })
+    .eq('user_id', currentUser.id);
+
+  button.disabled = false;
+  button.textContent = 'Simpan Perubahan';
+
+  if (error) {
+    $('profileStatus').textContent =
+      'Gagal menyimpan: ' + error.message;
+    return;
+  }
+
+  $('profileStatus').textContent =
+    'Profil berhasil diperbarui.';
+
+  await loadProfile();
+}
+
+async function uploadPhoto(file) {
+  if (!file) return;
+
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    alert('Gunakan foto JPG, PNG, atau WEBP.');
+    return;
+  }
+
+  if (file.size > 3 * 1024 * 1024) {
+    alert('Ukuran foto maksimal 3 MB.');
+    return;
+  }
+
+  const button = $('photoButton');
+  button.disabled = true;
+  button.textContent = '...';
+
+  try {
+    const extension = file.type.split('/')[1].replace('jpeg','jpg');
+    const path = currentUser.id + '/' + Date.now() + '.' + extension;
+
+    const { error: uploadError } = await supabase.storage
+      .from('mentor-photos')
+      .upload(path, file, {
+        cacheControl:'3600',
+        upsert:false
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { error: updateError } = await supabase
+      .from('user_profiles')
+      .update({ profile_photo_path:path })
+      .eq('user_id', currentUser.id);
+
+    if (updateError) throw updateError;
+
+    const { data } = supabase.storage
+      .from('mentor-photos')
+      .getPublicUrl(path);
+
+    $('profilePhoto').src = data.publicUrl;
+    currentProfile.profile_photo_path = path;
+
+    alert('Foto profil berhasil diperbarui.');
+
+  } catch (error) {
+    alert('Gagal mengganti foto: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = '✎';
+    $('photoInput').value = '';
+  }
+}
+
+async function loadAnnouncements() {
+  const container = $('announcementList');
+
+  const { data, error } = await supabase
+    .from('announcements')
+    .select('id, title, content, created_at')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    container.innerHTML =
+      '<div class="empty">Pengumuman belum dapat dimuat.</div>';
+    return;
+  }
+
+  if (!data?.length) {
+    container.innerHTML =
+      '<div class="empty">Belum ada pengumuman madrasah.</div>';
+    return;
+  }
+
+  container.innerHTML = data.map(item => {
+    const date = item.created_at
+      ? new Date(item.created_at).toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        })
+      : '';
+
+    return `
+      <article class="announcement">
+        <h4>${escapeHTML(item.title)}</h4>
+        <p>${escapeHTML(item.content)}</p>
+        <time>${date}</time>
+
+        <div class="announcement-actions">
+          <button
+            class="btn-small btn-edit"
+            data-action="edit"
+            data-id="${escapeHTML(item.id)}"
+            type="button">
+            Edit
+          </button>
+
+          <button
+            class="btn-small btn-delete"
+            data-action="delete"
+            data-id="${escapeHTML(item.id)}"
+            type="button">
+            Hapus
+          </button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+function resetAnnouncementForm() {
+  $('announcementId').value = '';
+  $('announcementTitle').value = '';
+  $('announcementContent').value = '';
+  $('announcementFormTitle').textContent = 'Buat Pengumuman Baru';
+  $('saveAnnouncementButton').textContent = 'Terbitkan Pengumuman';
+  $('cancelAnnouncementButton').style.display = 'none';
+  $('announcementStatus').textContent = '';
+}
+
+async function saveAnnouncement() {
+  const id = $('announcementId').value;
+  const title = $('announcementTitle').value.trim();
+  const content = $('announcementContent').value.trim();
+  const button = $('saveAnnouncementButton');
+
+  if (!title || !content) {
+    $('announcementStatus').textContent =
+      'Judul dan isi pengumuman wajib diisi.';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+
+  try {
+    let result;
+
+    if (id) {
+      result = await supabase
+        .from('announcements')
+        .update({ title, content })
+        .eq('id', id);
+    } else {
+      result = await supabase
+        .from('announcements')
+        .insert({ title, content });
+    }
+
+    if (result.error) throw result.error;
+
+    $('announcementStatus').textContent =
+      id ? 'Pengumuman berhasil diperbarui.' :
+           'Pengumuman berhasil diterbitkan.';
+
+    resetAnnouncementForm();
+    await loadAnnouncements();
+
+  } catch (error) {
+    $('announcementStatus').textContent =
+      'Gagal menyimpan: ' + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Terbitkan Pengumuman';
+  }
+}
+function resetScheduleForm() {
+  $('scheduleId').value = '';
+  $('scheduleDay').value = '';
+  $('scheduleDescription').value = '';
+  $('scheduleSubject').value = '';
+  $('scheduleTime').value = '';
+
+  $('scheduleFormTitle').textContent = 'Tambah Jadwal Mengaji';
+  $('saveScheduleButton').textContent = 'Simpan Jadwal';
+  $('cancelScheduleButton').style.display = 'none';
+  $('scheduleStatus').textContent = '';
+}
+
+async function saveSchedule() {
+  const id = $('scheduleId').value;
+  const day = $('scheduleDay').value;
+  const description = $('scheduleDescription').value.trim();
+  const subject = $('scheduleSubject').value;
+  const time = $('scheduleTime').value;
+
+  if (!day || !description) {
+    $('scheduleStatus').textContent =
+      'Hari dan nama kegiatan wajib diisi.';
+    return;
+  }
+
+  const payload = {
+    day_name: day,
+    schedule_type: 'Mengaji',
+    schedule_time: time || null,
+    description,
+    subject_id: subject ? Number(subject) : null,
+    class_id: null
+  };
+
+  const button = $('saveScheduleButton');
+  button.disabled = true;
+  button.textContent = 'Menyimpan...';
+  $('scheduleStatus').textContent = '';
+
+  try {
+    let result;
+
+    if (id) {
+      result = await supabase
+        .from('schedules')
+        .update(payload)
+        .eq('id', id);
+    } else {
+      result = await supabase
+        .from('schedules')
+        .insert(payload);
+    }
+
+    if (result.error) throw result.error;
+
+    resetScheduleForm();
+    $('scheduleStatus').textContent =
+      'Jadwal berhasil disimpan.';
+
+    await loadLessonSchedule();
+
+  } catch (error) {
+    $('scheduleStatus').textContent =
+      'Gagal menyimpan jadwal: ' + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Simpan Jadwal';
+  }
+}
+
+async function loadLessonSchedule() {
+  const container = $('lessonSchedule');
+
+  const { data, error } = await supabase
+    .from('schedules')
+    .select(`
+      id,
+      day_name,
+      schedule_type,
+      schedule_time,
+      description,
+      subject_id,
+      classes(class_name),
+      subjects(subject_name)
+    `);
+
+  if (error) {
+    console.error(error);
+    container.innerHTML =
+      '<div class="empty">Jadwal belum dapat dimuat.</div>';
+    return;
+  }
+
+  if (!data?.length) {
+    container.innerHTML =
+      '<div class="empty">Belum ada jadwal mengaji.</div>';
+    return;
+  }
+
+  container.innerHTML = days.map(day => {
+    const entries = data.filter(item => item.day_name === day);
+
+    if (!entries.length) return '';
+
+    return `
+      <div class="schedule-day">
+        <div class="day-title">${day}</div>
+
+        ${entries.map(item => `
+          <div class="schedule-entry">
+            <div>
+              <strong>${escapeHTML(
+                item.description ||
+                item.subjects?.subject_name ||
+                item.schedule_type ||
+                'Kegiatan'
+              )}</strong>
+
+              <div style="color:#82786d">
+                ${escapeHTML(item.subjects?.subject_name || 'Kegiatan umum')}
+                · ${escapeHTML(item.classes?.class_name || 'Semua kelas')}
+              </div>
+
+              <div class="announcement-actions">
+                <button
+                  class="btn-small btn-edit"
+                  data-schedule-action="edit"
+                  data-id="${item.id}"
+                  type="button">
+                  Edit
+                </button>
+
+                <button
+                  class="btn-small btn-delete"
+                  data-schedule-action="delete"
+                  data-id="${item.id}"
+                  type="button">
+                  Hapus
+                </button>
+              </div>
+            </div>
+
+            <span>${escapeHTML(item.schedule_time || '')}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('') ||
+  '<div class="empty">Belum ada jadwal untuk hari yang tersedia.</div>';
+}
+async function editSchedule(id) {
+  const { data, error } = await supabase
+    .from('schedules')
+    .select('id, day_name, description, subject_id, schedule_time')
+    .eq('id', id)
+    .single();
+
+  if (error) {
+    alert('Gagal mengambil jadwal: ' + error.message);
+    return;
+  }
+
+  $('scheduleId').value = data.id;
+  $('scheduleDay').value = data.day_name;
+  $('scheduleDescription').value = data.description || '';
+  $('scheduleSubject').value = data.subject_id || '';
+  $('scheduleTime').value = data.schedule_time || '';
+
+  $('scheduleFormTitle').textContent = 'Edit Jadwal Mengaji';
+  $('saveScheduleButton').textContent = 'Simpan Perubahan';
+  $('cancelScheduleButton').style.display = 'inline-block';
+
+  $('scheduleFormTitle').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+async function deleteSchedule(id) {
+  if (!confirm('Yakin ingin menghapus jadwal ini?')) return;
+
+  const { error } = await supabase
+    .from('schedules')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    alert('Gagal menghapus jadwal: ' + error.message);
+    return;
+  }
+
+  resetScheduleForm();
+  await loadLessonSchedule();
+
+  alert('Jadwal berhasil dihapus.');
+}
+async function loadDutySchedule() {
+  const container = $('dutySchedule');
+
+  const { data, error } = await supabase
+    .from('student_duty_schedules')
+    .select(`
+      id,
+      day_name,
+      description,
+      classes(class_name),
+      students(full_name)
+    `);
+
+  if (error) {
+    container.innerHTML =
+      '<div class="empty">Jadwal piket belum dapat dimuat.</div>';
+    return;
+  }
+
+  if (!data?.length) {
+    container.innerHTML =
+      '<div class="empty">Belum ada jadwal piket santri.</div>';
+    return;
+  }
+
+  container.innerHTML = days.map(day => {
+    const entries = data.filter(item => item.day_name === day);
+
+    if (!entries.length) return '';
+
+    return `
+      <div class="schedule-day">
+        <div class="day-title">${day}</div>
+        ${entries.map(item => `
+          <div class="schedule-entry">
+            <div>
+              <strong>${escapeHTML(item.students?.full_name || 'Santri')}</strong>
+              <div style="color:#82786d">
+                ${escapeHTML(item.classes?.class_name || '')}
+              </div>
+              ${item.description ? `
+                <div style="color:#82786d">
+                  ${escapeHTML(item.description)}
+                </div>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('') || '<div class="empty">Belum ada jadwal piket.</div>';
+}
+
+async function initialize() {
+  const { data: { session }, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  if (!session) {
+    location.href = 'index.html';
+    return;
+  }
+
+  currentUser = session.user;
+
+  const { data: mentor, error: mentorError } =
+    await supabase.rpc('is_active_mentor');
+
+  if (mentorError) throw mentorError;
+
+  if (mentor !== true) {
+    alert('Halaman ini khusus untuk akun pembimbing aktif.');
+    location.href = 'index.html';
+    return;
+  }
+
+  await loadProfile();
+
+  await Promise.all([
+    loadAnnouncements(),
+    loadScheduleSubjects(),
+    loadLessonSchedule(),
+    loadDutySchedule()
+  ]);
+}
+async function editAnnouncement(id) {
+  const { data, error } = await supabase
+    .from('announcements')
+    .select('id, title, content')
+    .eq('id', id)
+    .single();
+
+  if (error) {
+    alert('Gagal mengambil pengumuman: ' + error.message);
+    return;
+  }
+
+  $('announcementId').value = data.id;
+  $('announcementTitle').value = data.title;
+  $('announcementContent').value = data.content;
+
+  $('announcementFormTitle').textContent = 'Edit Pengumuman';
+  $('saveAnnouncementButton').textContent = 'Simpan Perubahan';
+  $('cancelAnnouncementButton').style.display = 'inline-block';
+
+  $('announcementFormTitle').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+}
+
+async function deleteAnnouncement(id) {
+  if (!confirm('Yakin ingin menghapus pengumuman ini?')) return;
+
+  const { error } = await supabase
+    .from('announcements')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    alert('Gagal menghapus: ' + error.message);
+    return;
+  }
+
+  resetAnnouncementForm();
+  await loadAnnouncements();
+
+  alert('Pengumuman berhasil dihapus.');
+}
+
+$('announcementList').addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+
+  const id = button.dataset.id;
+
+  if (button.dataset.action === 'edit') {
+    editAnnouncement(id);
+  }
+
+  if (button.dataset.action === 'delete') {
+    deleteAnnouncement(id);
+  }
+});
+$('lessonSchedule').addEventListener('click', event => {
+  const button = event.target.closest('button[data-schedule-action]');
+  if (!button) return;
+
+  const id = button.dataset.id;
+
+  if (button.dataset.scheduleAction === 'edit') {
+    editSchedule(id);
+  }
+
+  if (button.dataset.scheduleAction === 'delete') {
+    deleteSchedule(id);
+  }
+});
+$('saveAnnouncementButton').addEventListener(
+  'click',
+  saveAnnouncement
+);
+
+$('cancelAnnouncementButton').addEventListener('click', () => {
+  resetAnnouncementForm();
+});
+
+$('editProfileButton').addEventListener('click', () => {
+  $('profileForm').classList.toggle('show');
+});
+
+$('cancelProfileButton').addEventListener('click', () => {
+  $('profileForm').classList.remove('show');
+  if (currentProfile) displayProfile(currentProfile);
+  $('profileStatus').textContent = '';
+});
+
+$('saveProfileButton').addEventListener('click', saveProfile);
+
+$('photoButton').addEventListener('click', () => {
+  $('photoInput').click();
+});
+
+$('photoInput').addEventListener('change', event => {
+  uploadPhoto(event.target.files[0]);
+});
+$('saveScheduleButton').addEventListener(
+  'click',
+  saveSchedule
+);
+
+$('cancelScheduleButton').addEventListener(
+  'click',
+  resetScheduleForm
+);
+
+initialize().catch(error => {
+  console.error(error);
+  alert('Gagal membuka dashboard: ' + error.message);
+});
+</script>
+
+</body>
+</html>

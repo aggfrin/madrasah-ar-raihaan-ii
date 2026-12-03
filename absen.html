@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183c32">
+<title>Absensi | MADRASAH AR-RAIHAAN II</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green:#183c32;
+  --gold:#b08a4b;
+  --cream:#f5efe4;
+  --paper:#fbf8f2;
+  --brown:#2c211b;
+  --line:#e7ddcd;
+  --muted:#82796e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--brown);
+  font-family:Montserrat,sans-serif;font-size:13px;
+}
+header{
+  background:var(--green);color:white;padding:20px 5%;
+}
+.header-inner{max-width:1150px;margin:auto}
+.brand{font:700 27px 'Cormorant Garamond',serif}
+.subtitle{font-size:10px;letter-spacing:2px;color:#d8c49c;margin-top:4px}
+main{max-width:1150px;margin:28px auto;padding:0 18px 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+h1{font:700 32px 'Cormorant Garamond',serif;margin:0;color:var(--green)}
+.desc{color:var(--muted);font-size:11px;margin-top:4px}
+.back{
+  text-decoration:none;color:var(--green);font-weight:700;
+  border:1px solid var(--line);padding:10px 14px;border-radius:8px;background:var(--paper)
+}
+.card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:13px;padding:20px;margin-bottom:18px;
+}
+.card-title{font-weight:700;color:var(--green);margin-bottom:16px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+label{display:block;font-size:10px;font-weight:700;margin-bottom:7px;color:var(--muted)}
+input,select,textarea{
+  width:100%;padding:11px;border:1px solid var(--line);
+  border-radius:7px;background:white;color:var(--brown);
+  font:inherit;outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+button{
+  border:0;border-radius:7px;padding:11px 15px;
+  font:600 11px Montserrat;cursor:pointer;
+}
+.primary{background:var(--green);color:white}
+.secondary{background:#eee5d6;color:var(--green)}
+.danger{background:#f8e5e2;color:#9d3930}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--paper);border:1px solid var(--line);padding:15px;border-radius:10px}
+.stat span{font-size:10px;color:var(--muted)}
+.stat strong{display:block;font:700 25px 'Cormorant Garamond',serif;color:var(--green);margin-top:4px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);font-size:11px}
+th{color:var(--muted);font-size:10px;background:#f6f0e6}
+td select{min-width:110px;padding:8px}
+td input{min-width:130px;padding:8px}
+.student-name{font-weight:700}
+.student-sub{font-size:10px;color:var(--muted);margin-top:4px}
+.status-msg{font-size:11px;margin-top:12px;color:var(--green);min-height:15px}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+.history-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.history-row strong{color:var(--green)}
+.readonly{background:#eee8dc;padding:12px;border-radius:8px;color:var(--muted);font-size:11px}
+@media(max-width:650px){
+  .filters{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .topbar{align-items:flex-start}
+  h1{font-size:27px}
+  .card{padding:14px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">MADRASAH AR-RAIHAAN II</div>
+    <div class="subtitle">SISTEM INFORMASI AKADEMIK</div>
+  </div>
+</header>
+
+<main>
+  <div class="topbar">
+    <div>
+      <h1>Absensi Siswa</h1>
+      <div class="desc">Pengelolaan dan pemantauan kehadiran santri</div>
+    </div>
+    <a href="pembimbing.html" class="back">← Dashboard</a>
+  </div>
+
+  <section class="stats">
+    <div class="stat"><span>Total Siswa</span><strong id="totalStudents">0</strong></div>
+    <div class="stat"><span>Hadir</span><strong id="totalHadir">0</strong></div>
+    <div class="stat"><span>Izin</span><strong id="totalIzin">0</strong></div>
+    <div class="stat"><span>Sakit / Alpa</span><strong id="totalOther">0</strong></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">Pilih Tanggal dan Kelas</div>
+    <div class="filters">
+      <div>
+        <label for="attendanceDate">Tanggal Absensi</label>
+        <input type="date" id="attendanceDate">
+      </div>
+      <div>
+        <label for="levelFilter">Tingkat</label>
+        <select id="levelFilter"><option value="">Semua Tingkat</option></select>
+      </div>
+      <div>
+        <label for="classFilter">Kelas</label>
+        <select id="classFilter"><option value="">Semua Kelas</option></select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="loadButton">Tampilkan Siswa</button>
+    </div>
+    <div class="status-msg" id="filterMessage"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">Daftar Kehadiran</div>
+    <div id="readonlyNotice" class="readonly" hidden>
+      Akun Anda hanya dapat melihat data absensi.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Siswa</th>
+            <th>Status Kehadiran</th>
+            <th>Catatan</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceList">
+          <tr><td colspan="4" class="empty">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="actions" id="saveArea">
+      <button class="primary" id="saveButton">Simpan Absensi</button>
+      <button class="secondary" id="markPresentButton">Tandai Semua Hadir</button>
+    </div>
+    <div class="status-msg" id="saveMessage"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">Riwayat Absensi</div>
+    <div id="historyList"><div class="empty">Memuat riwayat...</div></div>
+  </section>
+</main>
+
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const $ = id => document.getElementById(id);
+const today = new Date();
+$('attendanceDate').value =
+  `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+
+let students = [];
+let attendance = [];
+let isMentor = false;
+let accountType = '';
+
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'
+}[char]));
+
+function message(id,text,isError=false){
+  $(id).textContent=text;
+  $(id).style.color=isError?'#a33b32':'#183c32';
+}
+
+async function initialize(){
+  const {data:{session},error:sessionError}=await supabase.auth.getSession();
+  if(sessionError || !session){
+    location.href='index.html';
+    return;
+  }
+
+  const {data:mentorData,error:mentorError}=await supabase.rpc('is_active_mentor');
+  if(mentorError) throw mentorError;
+  isMentor=mentorData===true;
+
+  if(!isMentor){
+    const {data:profile,error}=await supabase
+      .from('user_profiles')
+      .select('account_type')
+      .eq('user_id',session.user.id)
+      .maybeSingle();
+    if(error) throw error;
+    accountType=profile?.account_type || '';
+    if(!['parent','student'].includes(accountType)){
+      throw new Error('Jenis akun tidak dikenali.');
+    }
+  }
+
+  $('readonlyNotice').hidden=isMentor;
+  $('saveArea').hidden=!isMentor;
+  $('loadButton').addEventListener('click',loadAttendance);
+  $('saveButton').addEventListener('click',saveAttendance);
+  $('markPresentButton').addEventListener('click',markAllPresent);
+  $('levelFilter').addEventListener('change',loadClassesForLevel);
+  $('classFilter').addEventListener('change',loadAttendance);
+
+  await loadLevels();
+  await loadClassesForLevel();
+  await loadAttendance();
+  await loadHistory();
+}
+
+async function loadLevels(){
+  const {data,error}=await supabase.from('levels')
+    .select('id,level_name').order('id');
+  if(error) throw error;
+  $('levelFilter').innerHTML='<option value="">Semua Tingkat</option>';
+  (data||[]).forEach(level=>{
+    $('levelFilter').insertAdjacentHTML('beforeend',
+      `<option value="${level.id}">${escapeHTML(level.level_name)}</option>`);
+  });
+}
+
+async function loadClassesForLevel(){
+  let query=supabase.from('classes').select('id,class_name,level_id').order('id');
+  const levelId=$('levelFilter').value;
+  if(levelId) query=query.eq('level_id',levelId);
+  const {data,error}=await query;
+  if(error) throw error;
+
+  const previous=$('classFilter').value;
+  $('classFilter').innerHTML='<option value="">Semua Kelas</option>';
+  (data||[]).forEach(item=>{
+    $('classFilter').insertAdjacentHTML('beforeend',
+      `<option value="${item.id}">${escapeHTML(item.class_name)}</option>`);
+  });
+  if((data||[]).some(item=>String(item.id)===previous)){
+    $('classFilter').value=previous;
+  }
+  await loadAttendance();
+}
+
+async function loadAttendance(){
+  const body=$('attendanceList');
+  body.innerHTML='<tr><td colspan="4" class="empty">Memuat siswa...</td></tr>';
+  $('saveMessage').textContent='';
+
+  try{
+    const classId=$('classFilter').value;
+    let query=supabase.from('students')
+      .select('id,full_name,class_id,classes(class_name)')
+      .eq('status','Aktif')
+      .order('full_name');
+
+    if(classId) query=query.eq('class_id',classId);
+
+    const {data:studentData,error:studentError}=await query;
+    if(studentError) throw studentError;
+
+    students=studentData||[];
+
+    if(!isMentor){
+      const {data:{session}}=await supabase.auth.getSession();
+      if(accountType==='student'){
+        const {data:link,error}=await supabase.from('student_accounts')
+          .select('student_id').eq('user_id',session.user.id);
+        if(error) throw error;
+        const ids=(link||[]).map(item=>item.student_id);
+        students=students.filter(item=>ids.includes(item.id));
+      }else{
+        const {data:links,error}=await supabase.from('parent_student_links')
+          .select('student_id').eq('parent_user_id',session.user.id);
+        if(error) throw error;
+        const ids=(links||[]).map(item=>item.student_id);
+        students=students.filter(item=>ids.includes(item.id));
+      }
+    }
+
+    const date=$('attendanceDate').value;
+    const {data:records,error:recordError}=await supabase
+      .from('attendance_records')
+      .select('id,student_id,status,notes')
+      .eq('attendance_date',date);
+    if(recordError) throw recordError;
+
+    attendance=records||[];
+    renderAttendance();
+    updateStats();
+    message('filterMessage',`${students.length} siswa ditemukan.`);
+  }catch(error){
+    body.innerHTML=`<tr><td colspan="4" class="empty">${escapeHTML(error.message)}</td></tr>`;
+    message('filterMessage',error.message,true);
+  }
+}
+
+function renderAttendance(){
+  const body=$('attendanceList');
+  if(!students.length){
+    body.innerHTML='<tr><td colspan="4" class="empty">Tidak ada siswa aktif pada pilihan ini.</td></tr>';
+    return;
+  }
+
+  body.innerHTML=students.map((student,index)=>{
+    const record=attendance.find(item=>item.student_id===student.id);
+    const status=record?.status||'Hadir';
+    const notes=record?.notes||'';
+    const disabled=!isMentor?'disabled':'';
+    return `<tr data-student-id="${student.id}">
+      <td>${index+1}</td>
+      <td><div class="student-name">${escapeHTML(student.full_name)}</div>
+      <div class="student-sub">${escapeHTML(student.classes?.class_name||'Belum ada kelas')}</div></td>
+      <td><select class="status-input" ${disabled}>
+        ${['Hadir','Izin','Sakit','Alpa'].map(value=>
+          `<option value="${value}" ${status===value?'selected':''}>${value}</option>`
+        ).join('')}
+      </select></td>
+      <td><input class="notes-input" value="${escapeHTML(notes)}" placeholder="Catatan..." ${disabled}></td>
+    </tr>`;
+  }).join('');
+
+  body.querySelectorAll('select,input').forEach(input=>{
+    input.addEventListener('change',updateStats);
+  });
+}
+
+function getCurrentRows(){
+  return [...$('attendanceList').querySelectorAll('tr[data-student-id]')];
+}
+
+function updateStats(){
+  const rows=getCurrentRows();
+  const counts={Hadir:0,Izin:0,Sakit:0,Alpa:0};
+  rows.forEach(row=>{
+    const status=row.querySelector('.status-input')?.value;
+    if(counts[status]!==undefined) counts[status]++;
+  });
+  $('totalStudents').textContent=rows.length;
+  $('totalHadir').textContent=counts.Hadir;
+  $('totalIzin').textContent=counts.Izin;
+  $('totalOther').textContent=counts.Sakit+counts.Alpa;
+}
+
+function markAllPresent(){
+  getCurrentRows().forEach(row=>{
+    row.querySelector('.status-input').value='Hadir';
+  });
+  updateStats();
+}
+
+async function saveAttendance(){
+  if(!isMentor) return;
+  const date=$('attendanceDate').value;
+  if(!date){message('saveMessage','Pilih tanggal absensi.',true);return;}
+
+  const button=$('saveButton');
+  button.disabled=true;
+  message('saveMessage','Menyimpan absensi...');
+
+  try{
+    for(const row of getCurrentRows()){
+      const studentId=Number(row.dataset.studentId);
+      const status=row.querySelector('.status-input').value;
+      const notes=row.querySelector('.notes-input').value.trim();
+
+      const existing=attendance.find(item=>item.student_id===studentId);
+      const payload={
+        student_id:studentId,
+        attendance_date:date,
+        status,
+        notes:notes||null
+      };
+
+      let result;
+      if(existing){
+        result=await supabase.from('attendance_records')
+          .update(payload).eq('id',existing.id);
+      }else{
+        result=await supabase.from('attendance_records').insert(payload);
+      }
+      if(result.error) throw result.error;
+    }
+
+    message('saveMessage','Absensi berhasil disimpan.');
+    await loadAttendance();
+    await loadHistory();
+  }catch(error){
+    message('saveMessage',error.message,true);
+  }finally{
+    button.disabled=false;
+  }
+}
+
+async function loadHistory(){
+  const container=$('historyList');
+  try{
+    let query=supabase.from('attendance_records')
+      .select('attendance_date,status')
+      .order('attendance_date',{ascending:false})
+      .limit(100);
+
+    const {data,error}=await query;
+    if(error) throw error;
+
+    const grouped={};
+    (data||[]).forEach(item=>{
+      grouped[item.attendance_date]=(grouped[item.attendance_date]||0)+1;
+    });
+
+    const dates=Object.entries(grouped);
+    if(!dates.length){
+      container.innerHTML='<div class="empty">Belum ada riwayat absensi.</div>';
+      return;
+    }
+
+    container.innerHTML=dates.map(([date,count])=>
+      `<div class="history-row">
+        <div><strong>${escapeHTML(date)}</strong>
+        <div class="student-sub">Jumlah catatan absensi</div></div>
+        <span>${count} siswa</span>
+      </div>`
+    ).join('');
+  }catch(error){
+    container.innerHTML=`<div class="empty">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+initialize().catch(error=>{
+  console.error(error);
+  message('filterMessage',error.message||'Gagal memuat halaman.',true);
+  $('attendanceList').innerHTML=
+    `<tr><td colspan="4" class="empty">${escapeHTML(error.message)}</td></tr>`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183c32">
+  <title>Data Santri | MADRASAH AR-RAIHAAN II</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .form-page { min-height:100vh; padding:35px 16px; }
+    .form-container { max-width:700px; margin:auto; }
+    .form-card {
+      background:var(--paper); padding:28px;
+      border:1px solid #e8dece; border-radius:15px;
+      box-shadow:0 10px 30px rgba(44,33,27,.07);
+    }
+    .form-card h1 {
+      font:700 32px 'Cormorant Garamond',serif;
+      color:var(--green); margin-bottom:5px;
+    }
+    .intro {
+      color:var(--muted); font-size:12px;
+      line-height:1.7; margin-bottom:25px;
+    }
+    .form-section {
+      color:var(--green); font-size:12px;
+      font-weight:700; letter-spacing:1px;
+      margin:25px 0 12px;
+      padding-bottom:9px; border-bottom:1px solid #e8dece;
+    }
+    .form-card label {
+      display:block; font-size:11px;
+      font-weight:600; margin:15px 0 7px;
+    }
+    .form-card input,.form-card select,.form-card textarea {
+      width:100%; padding:13px;
+      border:1px solid #ded5c7; border-radius:8px;
+      background:white; font:12px 'Montserrat',sans-serif;
+      color:var(--brown);
+    }
+    .form-card textarea { min-height:85px; resize:vertical; }
+    .child-card {
+      border:1px solid #e8dece;
+      border-radius:10px;
+      padding:18px;
+      margin-top:16px;
+      background:#fffdf9;
+    }
+    .child-title {
+      color:var(--green);
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    .form-card button {
+      width:100%; margin-top:20px; padding:15px;
+      border:0; border-radius:8px;
+      background:var(--green); color:white;
+      font:600 12px 'Montserrat',sans-serif;
+      cursor:pointer;
+    }
+    .form-card button:disabled { opacity:.6; cursor:not-allowed; }
+    .form-card .secondary {
+      background:#eee5d6;
+      color:var(--brown);
+      border:1px solid #ded5c7;
+    }
+    .form-message { font-size:12px; margin-top:13px; line-height:1.6; }
+    .form-message.error { color:#a33434; }
+    .form-message.success { color:#236b45; }
+    @media(max-width:450px) {
+      .form-card { padding:22px 17px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="form-page">
+    <div class="form-container">
+      <div class="brand">
+        <div class="brand-logo">AR</div>
+        <p class="brand-subtitle">SISTEM INFORMASI AKADEMIK</p>
+        <h1>MADRASAH AR-RAIHAAN II</h1>
+        <div class="gold-line"></div>
+      </div>
+
+      <section class="form-card">
+        <h1>Formulir Data Santri</h1>
+        <p class="intro">
+          Lengkapi data orang tua dan seluruh santri
+          yang ingin didaftarkan.
+        </p>
+
+        <form id="studentForm">
+          <div class="form-section">DATA ORANG TUA / WALI</div>
+
+          <label for="parentName">Nama Orang Tua / Wali</label>
+          <input id="parentName" required>
+
+          <label for="whatsapp">Nomor WhatsApp</label>
+          <input id="whatsapp" type="tel" required>
+
+          <label for="address">Alamat</label>
+          <textarea id="address" required></textarea>
+
+          <div class="form-section">JUMLAH SANTRI</div>
+
+          <label for="childCount">Berapa anak yang ingin didaftarkan?</label>
+          <select id="childCount" required>
+            <option value="1">1 anak</option>
+            <option value="2">2 anak</option>
+            <option value="3">3 anak</option>
+            <option value="4">4 anak</option>
+            <option value="5">5 anak</option>
+            <option value="6">6 anak</option>
+            <option value="7">7 anak</option>
+            <option value="8">8 anak</option>
+            <option value="9">9 anak</option>
+            <option value="10">10 anak</option>
+          </select>
+
+          <div id="childrenContainer"></div>
+
+          <p id="message" class="form-message" role="alert"></p>
+
+          <button type="submit" id="submitButton">
+            SIMPAN SELURUH DATA SANTRI
+          </button>
+        </form>
+      </section>
+
+      <footer>© 2026 MADRASAH AR-RAIHAAN II</footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const form = document.getElementById('studentForm');
+    const message = document.getElementById('message');
+    const button = document.getElementById('submitButton');
+    const childCount = document.getElementById('childCount');
+    const childrenContainer = document.getElementById('childrenContainer');
+
+    let levels = [];
+    let classes = [];
+
+    function showMessage(text, type = 'error') {
+      message.textContent = text;
+      message.className = `form-message ${type}`;
+    }
+
+    function createChildForm(number) {
+      return `
+        <div class="child-card">
+          <div class="child-title">DATA SANTRI ${number}</div>
+
+          <label>Nama Lengkap Santri</label>
+          <input name="studentName" required>
+
+          <label>Jenis Kelamin</label>
+          <select name="gender" required>
+            <option value="">Pilih jenis kelamin</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+
+          <label>Hubungan dengan Santri</label>
+          <select name="relationship" required>
+            <option value="">Pilih hubungan</option>
+            <option value="Ayah">Ayah</option>
+            <option value="Ibu">Ibu</option>
+            <option value="Wali">Wali</option>
+          </select>
+
+          <label>Tempat Lahir</label>
+          <input name="birthPlace" required>
+
+          <label>Tanggal Lahir</label>
+          <input name="birthDate" type="date" required>
+
+          <label>Tingkatan</label>
+          <select name="level" required>
+            <option value="">Pilih tingkatan</option>
+            ${levels.map(item =>
+              `<option value="${item.id}">${item.level_name}</option>`
+            ).join('')}
+          </select>
+
+          <label>Kelas Pembelajaran</label>
+          <select name="classId" required>
+            <option value="">Pilih kelas</option>
+            ${classes.map(item =>
+              `<option value="${item.id}">${item.class_name}</option>`
+            ).join('')}
+          </select>
+        </div>
+      `;
+    }
+
+    function renderChildren() {
+      const count = Number(childCount.value);
+      childrenContainer.innerHTML = '';
+
+      for (let i = 1; i <= count; i++) {
+        childrenContainer.insertAdjacentHTML(
+          'beforeend',
+          createChildForm(i)
+        );
+      }
+    }
+
+    async function initialize() {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError) throw sessionError;
+
+      if (!sessionData.session) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('user_profiles')
+        .select('account_type, full_name, whatsapp, address')
+        .eq('user_id', sessionData.session.user.id)
+        .single();
+
+      if (profileError) throw profileError;
+
+      if (profile.account_type !== 'parent') {
+        throw new Error('Halaman ini hanya untuk akun orang tua/wali.');
+      }
+
+      const [levelResult, classResult, linksResult] =
+        await Promise.all([
+          supabase.from('levels')
+            .select('id, level_name').order('id'),
+          supabase.from('classes')
+            .select('id, class_name').order('id'),
+          supabase.from('parent_student_links')
+            .select('student_id')
+            .eq('parent_user_id', sessionData.session.user.id)
+            .limit(1)
+        ]);
+
+      if (levelResult.error) throw levelResult.error;
+      if (classResult.error) throw classResult.error;
+      if (linksResult.error) throw linksResult.error;
+
+      if (linksResult.data.length > 0) {
+        window.location.href = 'profil.html';
+        return;
+      }
+
+      levels = levelResult.data;
+      classes = classResult.data;
+
+      document.getElementById('parentName').value =
+        profile.full_name || '';
+      document.getElementById('whatsapp').value =
+        profile.whatsapp || '';
+      document.getElementById('address').value =
+        profile.address || '';
+
+      renderChildren();
+    }
+
+    childCount.addEventListener('change', renderChildren);
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      showMessage('');
+      button.disabled = true;
+      button.textContent = 'MENYIMPAN DATA...';
+
+      try {
+        const children = [
+          ...childrenContainer.querySelectorAll('.child-card')
+        ].map(card => ({
+          student_name: card.querySelector('[name="studentName"]').value.trim(),
+          gender: card.querySelector('[name="gender"]').value,
+          relationship: card.querySelector('[name="relationship"]').value,
+          place_of_birth: card.querySelector('[name="birthPlace"]').value.trim(),
+          birth_date: card.querySelector('[name="birthDate"]').value,
+          level_id: Number(card.querySelector('[name="level"]').value),
+          class_id: Number(card.querySelector('[name="classId"]').value)
+        }));
+
+        const { data, error } = await supabase.rpc(
+          'register_students_batch',
+          {
+            p_parent_name: document.getElementById('parentName').value.trim(),
+            p_whatsapp: document.getElementById('whatsapp').value.trim(),
+            p_address: document.getElementById('address').value.trim(),
+            p_students: children
+          }
+        );
+
+        if (error) throw error;
+
+        showMessage('Seluruh data santri berhasil disimpan.', 'success');
+
+        window.location.href = 'profil.html';
+
+      } catch (error) {
+        showMessage(error.message || 'Gagal menyimpan data.');
+
+        button.disabled = false;
+        button.textContent = 'SIMPAN SELURUH DATA SANTRI';
+      }
+    });
+
+    initialize().catch(error => {
+      showMessage(error.message || 'Gagal memuat formulir.');
+    });
+  </script>
+</body>
+</html>

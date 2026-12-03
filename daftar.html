@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183c32">
+  <title>Daftar Akun | MADRASAH AR-RAIHAAN II</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .register-page {
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:30px 16px;
+    }
+    .register-container { width:100%; max-width:460px; }
+    .register-card {
+      background:var(--paper);
+      padding:28px;
+      border:1px solid #e8dece;
+      border-radius:15px;
+      box-shadow:0 12px 35px rgba(44,33,27,.08);
+    }
+    .register-card h2 {
+      font:700 30px 'Cormorant Garamond',serif;
+      color:var(--green);
+      text-align:center;
+    }
+    .register-card .intro {
+      font-size:11px;
+      color:var(--muted);
+      text-align:center;
+      margin:7px 0 22px;
+    }
+    .register-card label {
+      display:block;
+      font-size:11px;
+      font-weight:600;
+      margin:16px 0 8px;
+    }
+    .register-card input,
+    .register-card select {
+      width:100%;
+      padding:13px;
+      border:1px solid #ded5c7;
+      border-radius:8px;
+      background:white;
+      font:12px 'Montserrat',sans-serif;
+    }
+    .register-card button {
+      width:100%;
+      padding:14px;
+      margin-top:22px;
+      border:0;
+      border-radius:8px;
+      background:var(--green);
+      color:white;
+      font:600 12px 'Montserrat',sans-serif;
+      cursor:pointer;
+    }
+    .register-card button:disabled { opacity:.6; }
+    .register-message {
+      font-size:11px;
+      line-height:1.7;
+      margin-top:14px;
+    }
+    .register-message.error { color:#a33434; }
+    .register-message.success { color:#236b45; }
+    .login-link {
+      text-align:center;
+      font-size:11px;
+      margin-top:20px;
+      color:var(--muted);
+    }
+    .login-link a { color:var(--green); font-weight:700; }
+    @media(max-width:380px) {
+      .register-card { padding:23px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="register-page">
+    <div class="register-container">
+      <div class="brand">
+        <div class="brand-logo">AR</div>
+        <p class="brand-subtitle">SISTEM INFORMASI AKADEMIK</p>
+        <h1>MADRASAH<br>AR-RAIHAAN II</h1>
+        <div class="gold-line"></div>
+      </div>
+
+      <section class="register-card">
+        <h2>Buat Akun Baru</h2>
+        <p class="intro">Silakan lengkapi informasi akun Anda.</p>
+
+        <form id="registerForm">
+          <label for="accountType">Daftar sebagai</label>
+          <select id="accountType" required>
+            <option value="">Pilih jenis akun</option>
+            <option value="student">Murid</option>
+            <option value="parent">Orang Tua / Wali Murid</option>
+          </select>
+
+          <label for="fullName">Nama Lengkap</label>
+          <input id="fullName" type="text"
+            placeholder="Masukkan nama lengkap" required>
+
+          <label for="email">Alamat Email</label>
+          <input id="email" type="email"
+            placeholder="Masukkan email aktif"
+            autocomplete="email" required>
+
+          <label for="password">Password</label>
+          <input id="password" type="password"
+            placeholder="Minimal 8 karakter"
+            autocomplete="new-password" minlength="8" required>
+
+          <label for="confirmPassword">Konfirmasi Password</label>
+          <input id="confirmPassword" type="password"
+            placeholder="Ulangi password"
+            autocomplete="new-password" minlength="8" required>
+
+          <p id="message" class="register-message" role="alert"></p>
+
+          <button type="submit" id="registerButton">
+            DAFTAR SEKARANG
+          </button>
+        </form>
+
+        <p class="login-link">
+          Sudah memiliki akun?
+          <a href="index.html">Masuk di sini</a>
+        </p>
+      </section>
+
+      <footer>© 2026 MADRASAH AR-RAIHAAN II</footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const form = document.getElementById('registerForm');
+    const message = document.getElementById('message');
+    const button = document.getElementById('registerButton');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      message.textContent = '';
+      message.className = 'register-message';
+
+      const accountType = document.getElementById('accountType').value;
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      if (!accountType) {
+        message.textContent = 'Silakan pilih jenis akun.';
+        message.classList.add('error');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        message.textContent = 'Konfirmasi password tidak cocok.';
+        message.classList.add('error');
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'MEMBUAT AKUN...';
+
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: fullName,
+              account_type: accountType
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          message.textContent = 'Akun berhasil dibuat. Mengalihkan...';
+          message.classList.add('success');
+
+          if (accountType === 'parent') {
+            window.location.href = 'isiData.html';
+          } else {
+            window.location.href = 'hubungkan.html';
+          }
+          return;
+        }
+
+        message.textContent =
+          'Pendaftaran berhasil. Silakan periksa email untuk verifikasi, kemudian login.';
+        message.classList.add('success');
+
+        button.textContent = 'PENDAFTARAN BERHASIL';
+
+      } catch (error) {
+        message.textContent =
+          error.message || 'Pendaftaran akun gagal.';
+        message.classList.add('error');
+
+        button.disabled = false;
+        button.textContent = 'DAFTAR SEKARANG';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183c32">
+<title>Data Siswa | Madrasah Ar-Raihaan II</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+.student-avatar {
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#eee7db;
+  border:1px solid var(--line);
+}
+
+.student-cell {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+:root {
+  --green:#183c32;
+  --gold:#b08a4b;
+  --cream:#f5efe4;
+  --paper:#fbf8f2;
+  --brown:#2c211b;
+  --muted:#81786c;
+  --line:#e8dfd1;
+  --red:#a94438;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:Montserrat,sans-serif;
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:22px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.brand {
+  font-family:"Cormorant Garamond",serif;
+  font-size:25px;
+  font-weight:700;
+}
+header a {
+  color:white;
+  text-decoration:none;
+  font-size:12px;
+}
+main {
+  max-width:1200px;
+  margin:30px auto;
+  padding:0 18px 50px;
+}
+.page-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:22px;
+}
+h1,h2,h3 {
+  font-family:"Cormorant Garamond",serif;
+}
+h1 {font-size:34px;margin:0;color:var(--green)}
+.subtitle {font-size:12px;color:var(--muted);margin-top:5px}
+.card {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:20px;
+  box-shadow:0 5px 20px #2c211b08;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+.stat {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:17px;
+}
+.stat span {font-size:11px;color:var(--muted)}
+.stat strong {
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:30px;
+  color:var(--green);
+  margin-top:5px;
+}
+.toolbar {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:10px;
+  margin:18px 0;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:white;
+  font:12px Montserrat,sans-serif;
+  color:var(--brown);
+  outline:none;
+}
+input:focus,select:focus,textarea:focus {
+  border-color:var(--gold);
+}
+label {
+  display:block;
+  font-size:11px;
+  font-weight:600;
+  margin-bottom:7px;
+}
+.field {margin-bottom:15px}
+.btn {
+  border:0;
+  background:var(--green);
+  color:white;
+  border-radius:9px;
+  padding:12px 17px;
+  font:600 11px Montserrat,sans-serif;
+  cursor:pointer;
+}
+.btn:hover {opacity:.9}
+.btn.gold {background:var(--gold)}
+.btn.light {
+  background:#eee7db;
+  color:var(--brown);
+}
+.btn.red {background:var(--red)}
+.btn.small {padding:8px 10px;font-size:10px}
+.table-wrap {overflow-x:auto}
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:720px;
+}
+th,td {
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+}
+th {
+  color:var(--muted);
+  font-weight:700;
+  background:#f6f0e6;
+}
+.student-name {font-weight:700;color:var(--green)}
+.student-sub {font-size:10px;color:var(--muted);margin-top:4px}
+.status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:9px;
+  font-weight:700;
+  background:#e3eee7;
+  color:#286143;
+}
+.status.off {
+  background:#f5e4df;
+  color:#984638;
+}
+.actions {display:flex;gap:6px;flex-wrap:wrap}
+.empty,.loading {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px;
+  font-size:12px;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 15px;
+}
+.form-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+#studentFormCard {display:none}
+.message {
+  font-size:11px;
+  margin-top:12px;
+  color:var(--green);
+}
+.message.error {color:var(--red)}
+.access-note {
+  padding:13px;
+  background:#f1eadc;
+  border-radius:9px;
+  font-size:11px;
+  margin-bottom:16px;
+}
+@media(max-width:650px) {
+  header {padding:18px}
+  .brand {font-size:21px}
+  main {margin:22px auto}
+  h1 {font-size:29px}
+  .stats {gap:7px}
+  .stat {padding:12px}
+  .stat strong {font-size:25px}
+  .toolbar {grid-template-columns:1fr}
+  .form-grid {grid-template-columns:1fr}
+  .card {padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">MADRASAH AR-RAIHAAN II</div>
+  <a href="pembimbing.html">← Kembali ke Dashboard</a>
+</header>
+
+<main>
+  <div class="page-heading">
+    <div>
+      <h1>Data Siswa</h1>
+      <div class="subtitle">Pengelolaan data santri Madrasah Ar-Raihaan II</div>
+    </div>
+    <button class="btn gold" id="addButton" hidden>+ Tambah Siswa</button>
+  </div>
+
+  <div class="access-note" id="accessNote">
+    Memeriksa hak akses akun...
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <span>Seluruh Siswa</span>
+      <strong id="totalCount">0</strong>
+    </div>
+    <div class="stat">
+      <span>Siswa Aktif</span>
+      <strong id="activeCount">0</strong>
+    </div>
+    <div class="stat">
+      <span>Siswa Nonaktif</span>
+      <strong id="inactiveCount">0</strong>
+    </div>
+  </section>
+
+  <section class="card" id="studentFormCard">
+    <h2 id="formTitle">Tambah Siswa</h2>
+
+    <form id="studentForm">
+      <input type="hidden" id="studentId">
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="fullName">Nama Lengkap *</label>
+          <input id="fullName" maxlength="150" required placeholder="Nama lengkap siswa">
+        </div>
+
+        <div class="field">
+          <label for="gender">Jenis Kelamin</label>
+          <select id="gender">
+            <option value="">Pilih jenis kelamin</option>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="placeOfBirth">Tempat Lahir</label>
+          <input id="placeOfBirth" placeholder="Kota tempat lahir">
+        </div>
+
+        <div class="field">
+          <label for="birthDate">Tanggal Lahir</label>
+          <input type="date" id="birthDate">
+        </div>
+
+        <div class="field">
+          <label for="level">Jenjang Pendidikan</label>
+          <select id="level" required>
+            <option value="">Memuat jenjang...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="class">Kelas</label>
+          <select id="class" required>
+            <option value="">Pilih kelas</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="studentStatus">Status Siswa</label>
+          <select id="studentStatus">
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+  <label for="studentPhoto">Foto Profil Siswa</label>
+  <input
+    type="file"
+    id="studentPhoto"
+    accept="image/jpeg,image/png,image/webp"
+  >
+  <small style="color:#81786c">
+    Format JPG, PNG, atau WEBP. Foto dapat diganti kapan saja.
+  </small>
+</div>
+
+      <div class="form-actions">
+        <button class="btn" type="submit" id="saveButton">Simpan Data</button>
+        <button class="btn light" type="button" id="cancelButton">Batal</button>
+      </div>
+      <div class="message" id="formMessage"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Daftar Siswa</h2>
+
+    <div class="toolbar">
+      <input id="searchInput" placeholder="Cari nama siswa...">
+      <select id="filterLevel">
+        <option value="">Semua Jenjang</option>
+      </select>
+      <select id="filterClass">
+        <option value="">Semua Kelas</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+  <tr>
+    <th>Foto</th>
+    <th>Nama Siswa</th>
+    <th>Jenis Kelamin</th>
+    <th>Jenjang</th>
+    <th>Kelas</th>
+    <th>Status</th>
+    <th id="actionHeader" hidden>Aksi</th>
+  </tr>
+</thead>
+        <tbody id="studentList">
+          <tr><td colspan="6" class="loading">Memuat data siswa...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="message" id="pageMessage"></div>
+  </section>
+</main>
+
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const $ = id => document.getElementById(id);
+
+let isMentor = false;
+let students = [];
+let levels = [];
+let classes = [];
+
+async function initialize() {
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+
+  if (sessionError || !sessionData.session) {
+    location.href = 'index.html';
+    return;
+  }
+
+  const { data: mentor, error: mentorError } =
+    await supabase.rpc('is_active_mentor');
+
+  if (mentorError) {
+    showPageMessage('Gagal memeriksa hak akses: ' + mentorError.message, true);
+    return;
+  }
+
+  isMentor = mentor === true;
+
+  if (isMentor) {
+    $('accessNote').textContent =
+      'Anda masuk sebagai pembimbing. Anda dapat menambah, mengubah, dan mengarsipkan data siswa.';
+    $('addButton').hidden = false;
+    $('actionHeader').hidden = false;
+  } else {
+    $('accessNote').textContent =
+      'Mode lihat: data yang ditampilkan hanya data siswa yang dapat diakses oleh akun Anda.';
+  }
+
+  await loadOptions();
+  await loadStudents();
+}
+
+async function loadOptions() {
+  const [levelResult, classResult] = await Promise.all([
+    supabase.from('levels').select('id,level_name').order('id'),
+    supabase.from('classes').select('id,class_name').order('id')
+  ]);
+
+  if (levelResult.error || classResult.error) {
+    showPageMessage(
+      'Gagal memuat pilihan jenjang atau kelas: ' +
+      (levelResult.error?.message || classResult.error?.message), true
+    );
+    return;
+  }
+
+  levels = levelResult.data || [];
+  classes = classResult.data || [];
+
+  $('level').innerHTML = '<option value="">Pilih jenjang</option>';
+  $('filterLevel').innerHTML = '<option value="">Semua Jenjang</option>';
+
+  levels.forEach(item => {
+    $('level').add(new Option(item.level_name, item.id));
+    $('filterLevel').add(new Option(item.level_name, item.id));
+  });
+
+  $('class').innerHTML = '<option value="">Pilih kelas</option>';
+  $('filterClass').innerHTML = '<option value="">Semua Kelas</option>';
+
+  classes.forEach(item => {
+    $('class').add(new Option(item.class_name, item.id));
+    $('filterClass').add(new Option(item.class_name, item.id));
+  });
+}
+
+async function loadStudents() {
+  $('studentList').innerHTML =
+    '<tr><td colspan="7" class="loading">Memuat data siswa...</td></tr>';
+
+  const { data, error } = await supabase
+    .from('students')
+    .select(`
+      id,
+      full_name,
+      gender,
+      birth_date,
+      place_of_birth,
+      profile_photo_path,
+      level_id,
+      class_id,
+      status,
+      created_at,
+      classes(class_name),
+      levels(level_name)
+    `)
+    .order('full_name');
+
+  if (error) {
+    $('studentList').innerHTML =
+      '<tr><td colspan="7" class="empty">Gagal memuat data siswa.</td></tr>';
+    showPageMessage('Kesalahan database: ' + error.message, true);
+    return;
+  }
+
+  students = data || [];
+
+  await Promise.all(students.map(async student => {
+    student.photoUrl = null;
+
+    if (student.profile_photo_path) {
+      const { data: photoData, error: photoError } =
+        await supabase.storage
+          .from('student-photos')
+          .createSignedUrl(student.profile_photo_path, 3600);
+
+      if (!photoError) {
+        student.photoUrl = photoData.signedUrl;
+      }
+    }
+  }));
+
+  updateStatistics();
+  renderStudents();
+}
+
+function updateStatistics() {
+  $('totalCount').textContent = students.length;
+  $('activeCount').textContent =
+    students.filter(s => (s.status || 'Aktif') === 'Aktif').length;
+  $('inactiveCount').textContent =
+    students.filter(s => s.status === 'Nonaktif').length;
+}
+
+function renderStudents() {
+  const search = $('searchInput').value.toLowerCase().trim();
+  const levelFilter = $('filterLevel').value;
+  const classFilter = $('filterClass').value;
+
+  const filtered = students.filter(s => {
+    const matchName = (s.full_name || '').toLowerCase().includes(search);
+    const matchLevel = !levelFilter || String(s.level_id) === levelFilter;
+    const matchClass = !classFilter || String(s.class_id) === classFilter;
+    return matchName && matchLevel && matchClass;
+  });
+
+  if (!filtered.length) {
+    $('studentList').innerHTML =
+      '<tr><td colspan="6" class="empty">Tidak ada data siswa yang ditemukan.</td></tr>';
+    return;
+  }
+
+  $('studentList').innerHTML = filtered.map(s => {
+    const active = (s.status || 'Aktif') === 'Aktif';
+
+    return `
+      <tr>
+        <td>
+          <td>
+  <div class="student-cell">
+    <img
+      class="student-avatar"
+      src="${s.photoUrl || 'https://placehold.co/100x100/e9dfcc/183c32?text=Foto'}"
+      alt="Foto ${escapeHTML(s.full_name)}"
+    >
+    <div>
+      <div class="student-name">${escapeHTML(s.full_name)}</div>
+      <div class="student-sub">
+        ${escapeHTML(s.place_of_birth || 'Tempat lahir belum diisi')}
+        ${s.birth_date ? ' · ' + formatDate(s.birth_date) : ''}
+      </div>
+    </div>
+  </div>
+          <div class="student-sub">
+            ${escapeHTML(s.place_of_birth || 'Tempat lahir belum diisi')}
+            ${s.birth_date ? ' · ' + formatDate(s.birth_date) : ''}
+          </div>
+        </td>
+        <td>${escapeHTML(s.gender || '—')}</td>
+        <td>${escapeHTML(s.levels?.level_name || '—')}</td>
+        <td>${escapeHTML(s.classes?.class_name || '—')}</td>
+        <td>
+          <span class="status ${active ? '' : 'off'}">
+            ${active ? 'Aktif' : 'Nonaktif'}
+          </span>
+        </td>
+        ${isMentor ? `
+          <td>
+            <div class="actions">
+              <button class="btn small gold" data-action="edit" data-id="${s.id}">Edit</button>
+              <button class="btn small ${active ? 'red' : 'light'}"
+                data-action="toggle" data-id="${s.id}">
+                ${active ? 'Arsipkan' : 'Aktifkan'}
+              </button>
+            </div>
+          </td>` : ''}
+      </tr>
+    `;
+  }).join('');
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;',
+    '"':'&quot;', "'":'&#039;'
+  })[char]);
+}
+
+function formatDate(value) {
+  return new Date(value + 'T00:00:00').toLocaleDateString('id-ID', {
+    day:'numeric', month:'long', year:'numeric'
+  });
+}
+
+function showPageMessage(message, error = false) {
+  $('pageMessage').textContent = message;
+  $('pageMessage').className = 'message' + (error ? ' error' : '');
+}
+
+function showFormMessage(message, error = false) {
+  $('formMessage').textContent = message;
+  $('formMessage').className = 'message' + (error ? ' error' : '');
+}
+
+function openForm(student = null) {
+  if (!isMentor) return;
+
+  $('studentForm').reset();
+  $('studentId').value = '';
+  $('formTitle').textContent = student ? 'Edit Data Siswa' : 'Tambah Siswa';
+  $('saveButton').textContent = student ? 'Simpan Perubahan' : 'Simpan Data';
+  $('studentStatus').value = 'Aktif';
+
+  if (student) {
+    $('studentId').value = student.id;
+    $('fullName').value = student.full_name || '';
+    $('gender').value = student.gender || '';
+    $('placeOfBirth').value = student.place_of_birth || '';
+    $('birthDate').value = student.birth_date || '';
+    $('level').value = student.level_id || '';
+    $('class').value = student.class_id || '';
+    $('studentStatus').value = student.status || 'Aktif';
+  }
+
+  showFormMessage('');
+  $('studentFormCard').style.display = 'block';
+  $('studentFormCard').scrollIntoView({behavior:'smooth'});
+}
+
+function closeForm() {
+  $('studentFormCard').style.display = 'none';
+  $('studentForm').reset();
+  $('studentId').value = '';
+  showFormMessage('');
+}
+
+async function saveStudent(event) {
+  event.preventDefault();
+  if (!isMentor) return;
+
+  const id = $('studentId').value;
+  const file = $('studentPhoto').files[0];
+
+  const payload = {
+    full_name: $('fullName').value.trim(),
+    gender: $('gender').value || null,
+    place_of_birth: $('placeOfBirth').value.trim() || null,
+    birth_date: $('birthDate').value || null,
+    level_id: Number($('level').value),
+    class_id: Number($('class').value),
+    status: $('studentStatus').value
+  };
+
+  if (!payload.full_name || !payload.level_id || !payload.class_id) {
+    showFormMessage('Nama, jenjang, dan kelas wajib diisi.', true);
+    return;
+  }
+
+  if (file) {
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    if (!allowedTypes.includes(file.type)) {
+      showFormMessage('Foto harus berformat JPG, PNG, atau WEBP.', true);
+      return;
+    }
+
+    if (file.size > 3 * 1024 * 1024) {
+      showFormMessage('Ukuran foto maksimal 3 MB.', true);
+      return;
+    }
+  }
+
+  $('saveButton').disabled = true;
+  $('saveButton').textContent = 'Menyimpan...';
+
+  try {
+    let studentId = id;
+
+    if (id) {
+      const { error } = await supabase
+        .from('students')
+        .update(payload)
+        .eq('id', id);
+
+      if (error) throw error;
+    } else {
+      const { data, error } = await supabase
+        .from('students')
+        .insert(payload)
+        .select('id')
+        .single();
+
+      if (error) throw error;
+      studentId = data.id;
+    }
+
+    if (file) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
+      const photoPath = `${studentId}/${Date.now()}-${safeName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('student-photos')
+        .upload(photoPath, file, {
+          contentType: file.type,
+          upsert: false
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { error: updatePhotoError } = await supabase
+        .from('students')
+        .update({ profile_photo_path: photoPath })
+        .eq('id', studentId);
+
+      if (updatePhotoError) throw updatePhotoError;
+    }
+
+    closeForm();
+    await loadStudents();
+
+    showPageMessage(
+      id ? 'Data siswa berhasil diperbarui.' : 'Siswa berhasil ditambahkan.'
+    );
+
+  } catch (error) {
+    showFormMessage('Gagal menyimpan: ' + error.message, true);
+  } finally {
+    $('saveButton').disabled = false;
+    $('saveButton').textContent = id ? 'Simpan Perubahan' : 'Simpan Data';
+  }
+}
+
+async function toggleStudent(id) {
+  if (!isMentor) return;
+
+  const student = students.find(s => String(s.id) === String(id));
+  if (!student) return;
+
+  const currentlyActive = (student.status || 'Aktif') === 'Aktif';
+  const newStatus = currentlyActive ? 'Nonaktif' : 'Aktif';
+
+  const confirmation = currentlyActive
+    ? `Arsipkan ${student.full_name}? Data akademiknya tetap disimpan.`
+    : `Aktifkan kembali ${student.full_name}?`;
+
+  if (!confirm(confirmation)) return;
+
+  const { error } = await supabase
+    .from('students')
+    .update({status:newStatus})
+    .eq('id', id);
+
+  if (error) {
+    showPageMessage('Gagal mengubah status: ' + error.message, true);
+    return;
+  }
+
+  await loadStudents();
+  showPageMessage(`Status ${student.full_name} berhasil diubah menjadi ${newStatus}.`);
+}
+
+$('addButton').addEventListener('click', () => openForm());
+$('cancelButton').addEventListener('click', closeForm);
+$('studentForm').addEventListener('submit', saveStudent);
+
+$('level').addEventListener('change', () => {
+  // Kelas tetap mengikuti daftar kelas madrasah.
+});
+
+$('searchInput').addEventListener('input', renderStudents);
+$('filterLevel').addEventListener('change', renderStudents);
+$('filterClass').addEventListener('change', renderStudents);
+
+$('studentList').addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+
+  if (action === 'edit') {
+    const student = students.find(s => String(s.id) === String(id));
+    if (student) openForm(student);
+  }
+
+  if (action === 'toggle') {
+    toggleStudent(id);
+  }
+});
+
+initialize();
+</script>
+</body>
+</html>

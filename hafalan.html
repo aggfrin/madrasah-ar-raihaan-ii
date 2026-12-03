@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#183c32">
+<title>Hafalan Santri | MADRASAH AR-RAIHAAN II</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#183c32;
+  --green2:#245344;
+  --gold:#b08a4b;
+  --cream:#f5efe4;
+  --paper:#fbf8f2;
+  --brown:#2c211b;
+  --muted:#8c887f;
+  --line:#e9e2d6;
+  --white:#fff;
+  --red:#a64d42;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;
+}
+
+button,select{font:inherit}
+button{cursor:pointer}
+
+.header{
+  background:var(--green);
+  color:white;
+  padding:20px 6%;
+}
+.header-inner{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:42px;height:42px;
+  border-radius:12px;
+  background:var(--gold);
+  display:grid;place-items:center;
+  font-size:21px;
+}
+.brand h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  letter-spacing:.5px;
+}
+.brand small{color:#d8d0c2;font-size:10px}
+.header-right{font-size:11px;color:#e6ddcf}
+
+.container{
+  max-width:1200px;
+  margin:25px auto;
+  padding:0 20px 45px;
+}
+
+.page-heading{margin-bottom:20px}
+.page-heading h1{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--green);
+  font-size:34px;
+}
+.page-heading p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-top:3px;
+}
+
+.nav{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:5px 0 17px;
+  margin-bottom:18px;
+}
+.nav a{
+  text-decoration:none;
+  white-space:nowrap;
+  padding:12px 17px;
+  border-radius:10px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  color:#756d61;
+  font-size:11px;
+  font-weight:600;
+}
+.nav a.active,.nav a:hover{
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:21px;
+  box-shadow:0 5px 18px rgba(44,33,27,.035);
+  margin-bottom:18px;
+}
+
+.card-title{
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.student-area{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:end;
+}
+
+.field label{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+.field select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:white;
+  color:var(--brown);
+  outline:none;
+}
+.field select:focus{
+  border-color:var(--gold);
+}
+
+.role-info{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  padding:11px 13px;
+  background:#f3ede1;
+  border-radius:9px;
+}
+
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+.summary-box{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:16px;
+}
+.summary-box span{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-bottom:7px;
+}
+.summary-box strong{
+  display:block;
+  color:var(--green);
+  font-size:22px;
+  font-weight:700;
+}
+.summary-box small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:4px;
+}
+
+.progress-track{
+  height:8px;
+  background:#e9e2d6;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:13px;
+}
+.progress-track span{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--gold);
+  border-radius:20px;
+  transition:width .3s;
+}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.category-card{
+  border:1px solid var(--line);
+  background:#fffdf9;
+  border-radius:14px;
+  padding:18px;
+  text-align:left;
+  color:var(--brown);
+  transition:.2s;
+  min-width:0;
+}
+.category-card:hover:not(:disabled){
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+.category-card.active{
+  border:1.5px solid var(--green);
+  background:#f0f4ef;
+}
+.category-card:disabled{
+  cursor:not-allowed;
+  opacity:.7;
+}
+.category-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.category-icon{
+  width:38px;height:38px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  background:#eee5d4;
+  color:var(--green);
+  font-size:18px;
+}
+.category-status{
+  color:var(--green);
+  font-size:9px;
+  font-weight:700;
+}
+.category-card h3{
+  color:var(--green);
+  font-size:13px;
+  margin-top:13px;
+}
+.category-card p{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+  margin-top:5px;
+}
+.category-progress{
+  height:5px;
+  background:#e9e2d6;
+  border-radius:20px;
+  margin-top:13px;
+  overflow:hidden;
+}
+.category-progress span{
+  display:block;
+  height:100%;
+  background:var(--gold);
+}
+.category-count{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:9px;
+  margin-top:7px;
+}
+
+.lock-note{
+  color:#8a6740;
+  background:#f5eddf;
+  border:1px solid #ead9bb;
+  border-radius:10px;
+  padding:12px;
+  font-size:10px;
+  line-height:1.8;
+  margin-top:15px;
+}
+
+.material-panel{margin-top:18px}
+.material-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.material-heading h2{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--green);
+  font-size:25px;
+}
+.material-heading p{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:3px;
+}
+.material-table-wrap{
+  overflow-x:auto;
+}
+.material-table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:400px;
+}
+.material-table th{
+  background:#f1eadc;
+  color:var(--muted);
+  text-align:left;
+  padding:12px;
+  font-size:10px;
+  font-weight:700;
+}
+.material-table td{
+  padding:12px;
+  border-bottom:1px solid var(--line);
+  font-size:11px;
+  vertical-align:middle;
+}
+.material-table td:first-child{
+  color:var(--muted);
+  width:45px;
+}
+.material-name{
+  color:var(--green);
+  font-weight:600;
+}
+.material-status{
+  text-align:center;
+  width:100px;
+}
+.material-status input{
+  width:19px;
+  height:19px;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+.material-status input:disabled{
+  cursor:default;
+}
+.status-label{
+  display:block;
+  font-size:9px;
+  margin-top:4px;
+  color:var(--muted);
+}
+.completed-row{background:#f2f6f0}
+.completed-row .material-name{
+  color:var(--green2);
+}
+.date-cell{
+  color:var(--muted);
+  font-size:9px!important;
+  white-space:nowrap;
+}
+
+.empty{
+  text-align:center;
+  padding:25px 15px;
+  color:var(--muted);
+  background:#f5efe4;
+  border-radius:10px;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.message{
+  display:none;
+  padding:12px 14px;
+  border-radius:9px;
+  font-size:10px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+.message.error{
+  display:block;
+  background:#f8e9e6;
+  color:var(--red);
+}
+.message.success{
+  display:block;
+  background:#eaf1e9;
+  color:var(--green);
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:20px;
+  line-height:1.8;
+}
+
+@media(max-width:700px){
+  .header{padding:16px 5%}
+  .brand h2{font-size:19px}
+  .header-right{display:none}
+  .container{padding:0 13px 30px;margin-top:20px}
+  .page-heading h1{font-size:29px}
+  .student-area{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:repeat(3,1fr);gap:7px}
+  .summary-box{padding:12px 9px}
+  .summary-box strong{font-size:18px}
+  .summary-box span{font-size:9px}
+  .category-grid{grid-template-columns:1fr}
+  .card{padding:16px}
+  .material-heading h2{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div>
+        <h2>MADRASAH AR-RAIHAAN II</h2>
+        <small>PORTAL INFORMASI AKADEMIK</small>
+      </div>
+    </div>
+    <div class="header-right">SISTEM PEMANTAUAN HAFALAN</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="page-heading">
+    <h1>Hafalan Santri</h1>
+    <p>Pantau perkembangan hafalan dan setoran santri secara bertahap.</p>
+  </div>
+
+  <nav class="nav">
+    <a href="profil.html">⌂ Profil</a>
+    <a href="hafalan.html" class="active">▤ Hafalan</a>
+    <a href="administrasi.html">▣ Administrasi</a>
+    <a href="nilai.html">◈ Nilai</a>
+    <a href="absen.html">◷ Absensi</a>
+  </nav>
+
+  <div id="message" class="message"></div>
+
+  <section class="card">
+    <div class="card-title">IDENTITAS SANTRI</div>
+
+    <div class="student-area">
+      <div class="field">
+        <label for="studentSelect">PILIH SANTRI</label>
+        <select id="studentSelect">
+          <option value="">Memuat data santri...</option>
+        </select>
+      </div>
+
+      <div id="roleInfo" class="role-info">
+        Memeriksa hak akses akun...
+      </div>
+    </div>
+  </section>
+
+  <section class="summary-grid">
+    <div class="summary-box">
+      <span>Materi Selesai</span>
+      <strong id="completedCount">0</strong>
+      <small>dari 60 materi</small>
+    </div>
+    <div class="summary-box">
+      <span>Belum Selesai</span>
+      <strong id="remainingCount">60</strong>
+      <small>materi hafalan</small>
+    </div>
+    <div class="summary-box">
+      <span>Persentase</span>
+      <strong id="overallPercent">0%</strong>
+      <small>perkembangan hafalan</small>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">KATEGORI HAFALAN</div>
+
+    <div id="categoryGrid" class="category-grid">
+      <div class="empty">Memuat kategori hafalan...</div>
+    </div>
+
+    <div id="lockNote" class="lock-note" style="display:none"></div>
+  </section>
+
+  <section id="materialPanel" class="card material-panel" style="display:none">
+    <div class="material-heading">
+      <div>
+        <h2 id="materialTitle">Daftar Hafalan</h2>
+        <p id="materialDescription"></p>
+      </div>
+    </div>
+
+    <div id="materialList" class="material-table-wrap"></div>
+  </section>
+
+</main>
+
+<footer>
+  MADRASAH AR-RAIHAAN II · Sistem Informasi Akademik
+  <br>
+  Mengaji dengan cinta, belajar tentang kehidupan.
+</footer>
+
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+const el = id => document.getElementById(id);
+
+const CATEGORY_ORDER = [
+  'Wudhu',
+  'Sholat',
+  'Safinatun Najah',
+  'Surat Pendek'
+];
+
+const CATEGORY_INFO = {
+  'Wudhu': {
+    icon:'◈',
+    description:'Doa dan bacaan dalam setiap tahapan berwudhu.'
+  },
+  'Sholat': {
+    icon:'۞',
+    description:'Hafalan niat dan bacaan dalam rangkaian sholat.'
+  },
+  'Safinatun Najah': {
+    icon:'✦',
+    description:'Materi dasar ilmu fikih dalam Safinatun Najah.'
+  },
+  'Surat Pendek': {
+    icon:'۞',
+    description:'Al-Fatihah dan seluruh surat dalam Juz 30.'
+  }
+};
+
+const PREQUISITE_CATEGORIES = [
+  'Wudhu',
+  'Sholat',
+  'Safinatun Najah'
+];
+
+let currentUser = null;
+let isMentor = false;
+let accountType = null;
+let students = [];
+let materials = [];
+let records = [];
+let currentStudentId = null;
+let activeCategory = null;
+let shortSurahUnlocked = false;
+let savingMaterials = new Set();
+
+function showMessage(message,type='error'){
+  const box = el('message');
+  box.textContent = message;
+  box.className = 'message ' + type;
+  box.style.display = 'block';
+}
+
+function clearMessage(){
+  el('message').textContent = '';
+  el('message').className = 'message';
+  el('message').style.display = 'none';
+}
+
+function escapeText(value){
+  return String(value ?? '');
+}
+
+function recordKey(category,material){
+  return category + '::' + material;
+}
+
+function getRecord(category,material){
+  return records.find(item =>
+    item.category === category &&
+    item.material === material
+  );
+}
+
+function isCompleted(category,material){
+  return getRecord(category,material)?.is_completed === true;
+}
+
+function categoryMaterials(category){
+  return materials
+    .filter(item => item.category === category)
+    .sort((a,b) => a.sort_order - b.sort_order);
+}
+
+function categoryCompleted(category){
+  return categoryMaterials(category)
+    .filter(item => isCompleted(category,item.material))
+    .length;
+}
+
+function allPrerequisitesCompleted(){
+  return PREQUISITE_CATEGORIES.every(category => {
+    const list = categoryMaterials(category);
+
+    return list.length > 0 &&
+      list.every(item => isCompleted(category,item.material));
+  });
+}
+
+async function checkShortSurahAccess(){
+  if(isMentor){
+    shortSurahUnlocked = true;
+    return;
+  }
+
+  if(!currentStudentId){
+    shortSurahUnlocked = false;
+    return;
+  }
+
+  const {data,error} = await supabase.rpc(
+    'can_access_short_surahs',
+    {p_student_id:currentStudentId}
+  );
+
+  if(error){
+    console.error('Pemeriksaan akses surat pendek:',error);
+    shortSurahUnlocked = false;
+    return;
+  }
+
+  shortSurahUnlocked = data === true;
+}
+
+function formatDate(value){
+  if(!value) return '-';
+
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return '-';
+
+  return date.toLocaleDateString('id-ID',{
+    day:'numeric',
+    month:'short',
+    year:'numeric'
+  });
+}
+
+function updateSummary(){
+  const total = materials.length;
+  const completed = records.filter(item =>
+    item.is_completed === true
+  ).length;
+
+  const remaining = Math.max(0,total-completed);
+  const percent = total
+    ? Math.round((completed/total)*100)
+    : 0;
+
+  el('completedCount').textContent = completed;
+  el('remainingCount').textContent = remaining;
+  el('overallPercent').textContent = percent + '%';
+}
+
+function renderCategories(){
+  const grid = el('categoryGrid');
+  grid.innerHTML = '';
+
+  CATEGORY_ORDER.forEach(category => {
+    const list = categoryMaterials(category);
+    const done = categoryCompleted(category);
+    const total = list.length;
+    const percent = total ? Math.round(done/total*100) : 0;
+
+    const locked = category === 'Surat Pendek' &&
+      !shortSurahUnlocked;
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'category-card';
+
+    if(activeCategory === category){
+      button.classList.add('active');
+    }
+
+    button.disabled = locked;
+
+    const top = document.createElement('div');
+    top.className = 'category-top';
+
+    const icon = document.createElement('div');
+    icon.className = 'category-icon';
+    icon.textContent = locked ? '🔒' : CATEGORY_INFO[category].icon;
+
+    const status = document.createElement('span');
+    status.className = 'category-status';
+
+    if(locked){
+      status.textContent = 'TERKUNCI';
+    }else if(total && done === total){
+      status.textContent = 'SELESAI';
+    }else{
+      status.textContent = 'SEDANG DIPELAJARI';
+    }
+
+    top.append(icon,status);
+
+    const title = document.createElement('h3');
+    title.textContent = category;
+
+    const description = document.createElement('p');
+    description.textContent = locked
+      ? 'Selesaikan seluruh hafalan Wudhu, Sholat, dan Safinatun Najah terlebih dahulu.'
+      : CATEGORY_INFO[category].description;
+
+    const progress = document.createElement('div');
+    progress.className = 'category-progress';
+
+    const fill = document.createElement('span');
+    fill.style.width = percent + '%';
+    progress.appendChild(fill);
+
+    const count = document.createElement('div');
+    count.className = 'category-count';
+
+    const left = document.createElement('span');
+    left.textContent = locked ? 'Belum terbuka' : `${done} dari ${total} selesai`;
+
+    const right = document.createElement('span');
+    right.textContent = locked ? '🔒' : percent + '%';
+
+    count.append(left,right);
+
+    button.append(top,title,description,progress,count);
+
+    button.addEventListener('click',()=>{
+      if(locked) return;
+
+      activeCategory = activeCategory === category
+        ? null
+        : category;
+
+      renderCategories();
+      renderMaterialPanel();
+    });
+
+    grid.appendChild(button);
+  });
+
+  const note = el('lockNote');
+
+  if(!shortSurahUnlocked){
+    const doneWudhu = categoryCompleted('Wudhu');
+    const totalWudhu = categoryMaterials('Wudhu').length;
+
+    const doneSholat = categoryCompleted('Sholat');
+    const totalSholat = categoryMaterials('Sholat').length;
+
+    const doneSafinah = categoryCompleted('Safinatun Najah');
+    const totalSafinah = categoryMaterials('Safinatun Najah').length;
+
+    note.style.display = 'block';
+    note.textContent =
+      `Syarat membuka Surat Pendek: Wudhu ${doneWudhu}/${totalWudhu}, ` +
+      `Sholat ${doneSholat}/${totalSholat}, ` +
+      `Safinatun Najah ${doneSafinah}/${totalSafinah}. ` +
+      'Semua materi harus selesai terlebih dahulu.';
+  }else{
+    note.style.display = 'none';
+  }
+}
+
+function renderMaterialPanel(){
+  const panel = el('materialPanel');
+
+  if(!activeCategory){
+    panel.style.display = 'none';
+    return;
+  }
+
+  panel.style.display = 'block';
+
+  const list = categoryMaterials(activeCategory);
+
+  el('materialTitle').textContent = activeCategory;
+  el('materialDescription').textContent =
+    `${categoryCompleted(activeCategory)} dari ${list.length} materi telah diselesaikan.`;
+
+  const container = el('materialList');
+  container.innerHTML = '';
+
+  if(!list.length){
+    container.innerHTML =
+      '<div class="empty">Belum ada materi dalam kategori ini.</div>';
+    return;
+  }
+
+  const table = document.createElement('table');
+  table.className = 'material-table';
+
+  const thead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+
+  ['No.','Materi Hafalan','Setoran','Tanggal'].forEach(label => {
+    const th = document.createElement('th');
+    th.textContent = label;
+    headerRow.appendChild(th);
+  });
+
+  thead.appendChild(headerRow);
+
+  const tbody = document.createElement('tbody');
+
+  list.forEach((item,index)=>{
+    const record = getRecord(activeCategory,item.material);
+    const completed = record?.is_completed === true;
+    const row = document.createElement('tr');
+
+    if(completed) row.classList.add('completed-row');
+
+    const numberCell = document.createElement('td');
+    numberCell.textContent = index + 1;
+
+    const nameCell = document.createElement('td');
+    nameCell.className = 'material-name';
+    nameCell.textContent = item.material;
+
+    const statusCell = document.createElement('td');
+    statusCell.className = 'material-status';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = completed;
+    checkbox.disabled = !isMentor ||
+      savingMaterials.has(recordKey(activeCategory,item.material));
+
+    checkbox.setAttribute(
+      'aria-label',
+      'Status setoran ' + item.material
+    );
+
+    const statusLabel = document.createElement('span');
+    statusLabel.className = 'status-label';
+    statusLabel.textContent = completed ? 'Sudah setoran' : 'Belum setoran';
+
+    checkbox.addEventListener('change',async()=>{
+      await saveMaterial(
+        activeCategory,
+        item.material,
+        checkbox.checked
+      );
+    });
+
+    statusCell.append(checkbox,statusLabel);
+
+    const dateCell = document.createElement('td');
+    dateCell.className = 'date-cell';
+    dateCell.textContent = completed
+      ? formatDate(record?.completed_at)
+      : '-';
+
+    row.append(numberCell,nameCell,statusCell,dateCell);
+    tbody.appendChild(row);
+  });
+
+  table.append(thead,tbody);
+  container.appendChild(table);
+}
+
+async function saveMaterial(category,material,completed){
+  if(!isMentor || !currentStudentId) return;
+
+  const key = recordKey(category,material);
+
+  if(savingMaterials.has(key)) return;
+
+  savingMaterials.add(key);
+  clearMessage();
+
+  renderMaterialPanel();
+
+  const payload = {
+    student_id:currentStudentId,
+    category,
+    material,
+    is_completed:completed,
+    completed_at:completed ? new Date().toISOString() : null,
+    progress:completed ? 'Selesai' : 'Belum'
+  };
+
+  const {error} = await supabase
+    .from('memorization_records')
+    .upsert(payload,{
+      onConflict:'student_id,category,material'
+    });
+
+  savingMaterials.delete(key);
+
+  if(error){
+    console.error('Gagal menyimpan hafalan:',error);
+    showMessage(
+      'Status hafalan gagal disimpan. Periksa izin tabel dan kebijakan akses Supabase.'
+    );
+    await loadStudentProgress();
+    return;
+  }
+
+  showMessage(
+    completed
+      ? 'Setoran hafalan berhasil ditandai selesai.'
+      : 'Status hafalan berhasil diperbarui.',
+    'success'
+  );
+
+  await loadStudentProgress();
+}
+
+async function loadStudentProgress(){
+  currentStudentId = Number(el('studentSelect').value);
+
+  if(!currentStudentId){
+    records = [];
+    activeCategory = null;
+    updateSummary();
+    renderCategories();
+    renderMaterialPanel();
+    return;
+  }
+
+  clearMessage();
+
+  el('categoryGrid').innerHTML =
+    '<div class="empty">Memuat progres hafalan...</div>';
+
+  const {data,error} = await supabase
+    .from('memorization_records')
+    .select('id,student_id,category,material,is_completed,completed_at,progress,notes')
+    .eq('student_id',currentStudentId);
+
+  if(error){
+    console.error('Gagal memuat progres:',error);
+    showMessage('Data hafalan belum dapat dimuat. Periksa izin akses tabel Supabase.');
+    return;
+  }
+
+  records = data || [];
+
+  await checkShortSurahAccess();
+
+  updateSummary();
+  renderCategories();
+  renderMaterialPanel();
+}
+
+function populateStudentSelect(){
+  const select = el('studentSelect');
+  select.innerHTML = '';
+
+  students.forEach(student=>{
+    const option = document.createElement('option');
+    option.value = student.id;
+
+    const className = student.classes?.class_name || '';
+    option.textContent = className
+      ? `${student.full_name} — ${className}`
+      : student.full_name;
+
+    select.appendChild(option);
+  });
+
+  if(students.length){
+    select.value = String(students[0].id);
+    select.disabled = false;
+  }else{
+    const option = document.createElement('option');
+    option.value = '';
+    option.textContent = 'Belum ada santri yang terhubung';
+    select.appendChild(option);
+    select.disabled = true;
+  }
+}
+
+async function loadStudentDetails(ids){
+  if(!ids.length) return [];
+
+  const {data,error} = await supabase
+    .from('students')
+    .select('id,full_name,classes(class_name),levels(level_name)')
+    .in('id',ids)
+    .order('full_name');
+
+  if(error) throw error;
+
+  return data || [];
+}
+
+async function initialize(){
+  const {data:{session},error:sessionError} =
+    await supabase.auth.getSession();
+
+  if(sessionError || !session){
+    location.href = 'index.html';
+    return;
+  }
+
+  currentUser = session.user;
+
+  const mentorResult = await supabase.rpc('is_active_mentor');
+
+  isMentor = !mentorResult.error && mentorResult.data === true;
+
+  if(isMentor){
+    el('roleInfo').textContent =
+      'Akun pembimbing: Anda dapat memilih santri dan mengelola status setoran hafalan.';
+
+    const {data,error} = await supabase
+      .from('students')
+      .select('id,full_name,classes(class_name),levels(level_name)')
+      .order('full_name');
+
+    if(error) throw error;
+
+    students = data || [];
+  }else{
+    const {data:profile,error:profileError} = await supabase
+      .from('user_profiles')
+      .select('account_type')
+      .eq('user_id',currentUser.id)
+      .maybeSingle();
+
+    if(profileError) throw profileError;
+    if(!profile){
+      throw new Error('Data akun tidak ditemukan.');
+    }
+
+    accountType = profile.account_type;
+
+    if(accountType === 'student'){
+      el('roleInfo').textContent =
+        'Akun santri: Anda dapat melihat progres hafalan sendiri. Status setoran hanya dapat diubah pembimbing.';
+
+      const {data:account,error} = await supabase
+        .from('student_accounts')
+        .select('student_id')
+        .eq('user_id',currentUser.id)
+        .maybeSingle();
+
+      if(error) throw error;
+
+      if(account?.student_id){
+        students = await loadStudentDetails([account.student_id]);
+      }
+    }else if(accountType === 'parent'){
+      el('roleInfo').textContent =
+        'Akun wali santri: Anda dapat melihat progres hafalan anak yang terhubung.';
+
+      const {data:links,error} = await supabase
+        .from('parent_student_links')
+        .select('student_id')
+        .eq('parent_user_id',currentUser.id);
+
+      if(error) throw error;
+
+      const ids = (links || []).map(item=>item.student_id);
+      students = await loadStudentDetails(ids);
+    }else{
+      throw new Error('Jenis akun tidak memiliki akses ke halaman hafalan.');
+    }
+  }
+
+  const {data:materialData,error:materialError} = await supabase
+    .from('memorization_materials')
+    .select('id,category,material,sort_order')
+    .order('sort_order');
+
+  if(materialError) throw materialError;
+
+  materials = (materialData || []).sort((a,b)=>{
+    const categoryDifference =
+      CATEGORY_ORDER.indexOf(a.category) -
+      CATEGORY_ORDER.indexOf(b.category);
+
+    return categoryDifference || a.sort_order - b.sort_order;
+  });
+
+  populateStudentSelect();
+
+  if(!students.length){
+    showMessage('Belum ada data santri yang dapat ditampilkan.');
+    updateSummary();
+    renderCategories();
+    return;
+  }
+
+  await loadStudentProgress();
+}
+
+el('studentSelect').addEventListener('change',async()=>{
+  activeCategory = null;
+  await loadStudentProgress();
+});
+
+try{
+  await initialize();
+}catch(error){
+  console.error('Inisialisasi halaman hafalan:',error);
+  showMessage(
+    error.message ||
+    'Terjadi kesalahan saat memuat halaman hafalan.'
+  );
+}
+</script>
+
+</body>
+</html>

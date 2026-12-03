@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#183c32">
+  <title>Hubungkan Akun | MADRASAH AR-RAIHAAN II</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .link-page {
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:25px 16px;
+    }
+    .link-container { width:100%; max-width:440px; }
+    .link-card {
+      background:var(--paper);
+      padding:28px;
+      border:1px solid #e8dece;
+      border-radius:15px;
+      box-shadow:0 12px 35px rgba(44,33,27,.08);
+    }
+    .link-card h2 {
+      font:700 30px 'Cormorant Garamond',serif;
+      color:var(--green);
+      text-align:center;
+    }
+    .link-card .intro {
+      color:var(--muted);
+      font-size:11px;
+      line-height:1.8;
+      text-align:center;
+      margin:9px 0 23px;
+    }
+    .link-card label {
+      display:block;
+      font-size:11px;
+      font-weight:600;
+      margin-bottom:8px;
+    }
+    .link-card input {
+      width:100%;
+      padding:15px;
+      border:1px solid #ded5c7;
+      border-radius:8px;
+      font:600 19px 'Montserrat',sans-serif;
+      letter-spacing:3px;
+      text-align:center;
+      text-transform:uppercase;
+    }
+    .link-card button {
+      width:100%;
+      padding:15px;
+      margin-top:17px;
+      border:0;
+      border-radius:8px;
+      background:var(--green);
+      color:white;
+      font:600 12px 'Montserrat',sans-serif;
+      cursor:pointer;
+    }
+    .link-card button:disabled { opacity:.6; }
+    .link-message {
+      font-size:11px;
+      line-height:1.7;
+      margin-top:14px;
+    }
+    .link-message.error { color:#a33434; }
+    .link-message.success { color:#236b45; }
+  </style>
+</head>
+<body>
+  <main class="link-page">
+    <div class="link-container">
+      <div class="brand">
+        <div class="brand-logo">AR</div>
+        <p class="brand-subtitle">SISTEM INFORMASI AKADEMIK</p>
+        <h1>MADRASAH<br>AR-RAIHAAN II</h1>
+        <div class="gold-line"></div>
+      </div>
+
+      <section class="link-card">
+        <h2>Hubungkan Akun</h2>
+        <p class="intro">
+          Masukkan kode penghubung yang diberikan
+          oleh orang tua atau wali murid Anda.
+        </p>
+
+        <form id="linkForm">
+          <label for="code">KODE PENGHUBUNG</label>
+          <input
+            id="code"
+            type="text"
+            maxlength="8"
+            minlength="8"
+            placeholder="XXXXXXXX"
+            autocomplete="off"
+            required
+          >
+
+          <p id="message" class="link-message" role="alert"></p>
+
+          <button type="submit" id="submitButton">
+            HUBUNGKAN AKUN
+          </button>
+        </form>
+      </section>
+
+      <footer>© 2026 MADRASAH AR-RAIHAAN II</footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import { supabase } from './js/supabase.js';
+
+    const form = document.getElementById('linkForm');
+    const codeInput = document.getElementById('code');
+    const message = document.getElementById('message');
+    const button = document.getElementById('submitButton');
+
+    async function initialize() {
+      const { data, error } = await supabase.auth.getSession();
+
+      if (error) throw error;
+
+      if (!data.session) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from('user_profiles')
+        .select('account_type')
+        .eq('user_id', data.session.user.id)
+        .maybeSingle();
+
+      if (profileError) throw profileError;
+
+      if (!profile || profile.account_type !== 'student') {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const { data: linked, error: linkedError } = await supabase
+        .from('student_accounts')
+        .select('student_id')
+        .eq('user_id', data.session.user.id)
+        .maybeSingle();
+
+      if (linkedError) throw linkedError;
+
+      if (linked) {
+        window.location.href = 'profil.html';
+      }
+    }
+
+    codeInput.addEventListener('input', () => {
+      codeInput.value = codeInput.value
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '');
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      message.textContent = '';
+      message.className = 'link-message';
+      button.disabled = true;
+      button.textContent = 'MEMERIKSA KODE...';
+
+      try {
+        const { data, error } = await supabase.rpc(
+          'connect_student_account',
+          { p_code: codeInput.value.trim() }
+        );
+
+        if (error) throw error;
+
+        message.textContent = 'Akun berhasil dihubungkan!';
+        message.classList.add('success');
+
+        window.location.href = 'profil.html';
+
+      } catch (error) {
+        message.textContent =
+          error.message || 'Gagal menghubungkan akun.';
+        message.classList.add('error');
+
+        button.disabled = false;
+        button.textContent = 'HUBUNGKAN AKUN';
+      }
+    });
+
+    initialize().catch(error => {
+      message.textContent =
+        error.message || 'Gagal memeriksa akun.';
+      message.className = 'link-message error';
+    });
+  </script>
+</body>
+</html>
