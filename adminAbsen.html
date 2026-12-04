@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f3d33">
+<title>Administrasi & Absensi | MADRASAH AR-RAIHAAN II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f3d33;--teal:#1f7a63;--gold:#b08a4b;--gold2:#e0b45d;--blue:#2f86c8;--cream:#f4efe6;--brown:#2c211b;--muted:#7b7268;--line:#ece5d9;--H:#1f9d6b;--I:#2f86c8;--S:#e0a21b;--A:#d4493f;--shadow:0 8px 26px rgba(15,61,51,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 0 0,rgba(31,160,124,.12),transparent 32%),radial-gradient(ellipse at 100% 40%,rgba(224,180,93,.14),transparent 30%),var(--cream);color:var(--brown);font-family:'Montserrat',sans-serif;font-size:13px;line-height:1.6}
+button,select{font:inherit}button{cursor:pointer;border:none}
+
+.header{background:linear-gradient(120deg,#0b2f27,#1f7a63);color:#fff;padding:18px 6%}
+.header-in{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand i{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f0cd85,#b98a3e);display:grid;place-items:center;font-style:normal;font-size:20px}
+.brand h2{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.8px;line-height:1.15}
+.brand small{display:block;color:#cfe5db;font-size:9px;letter-spacing:2px}
+.tag{font-size:10px;letter-spacing:1.4px;background:rgba(255,255,255,.14);border-radius:30px;padding:7px 14px}
+
+.nav{background:#fff;padding:6px 6%;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(15,61,51,.06)}
+.nav a{color:var(--muted);text-decoration:none;white-space:nowrap;font-size:12px;font-weight:600;padding:10px 15px;border-radius:10px}
+.nav a:hover{background:#f1ece1}.nav a.active{color:#fff;background:var(--teal)}
+
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 40px}
+h1{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:38px;line-height:1.1;color:var(--green)}
+.sub{color:var(--muted);font-size:12px;margin:4px 0 18px}
+#message{display:none;margin-bottom:14px;padding:12px 15px;border-radius:12px;background:#f8e9e6;border-left:4px solid var(--A);color:#8a3a31;font-size:12px}
+
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.col{display:grid;gap:18px;min-width:0}
+.card{--c:var(--gold);background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:20px;box-shadow:var(--shadow);overflow:hidden}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.ct b{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;letter-spacing:1px}
+.ct b::before{content:"";width:5px;height:19px;border-radius:5px;background:var(--c)}
+.ct small{color:var(--muted);font-size:10px}
+
+/* Identitas */
+.me{--c:var(--teal);padding:0}
+.me-top{display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(115deg,#0f3d33,#1f7a63);color:#fff}
+.ava{width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,#f4e6c8,#e3cf9f);border:3px solid #fff;outline:3px solid var(--gold2);display:grid;place-items:center;color:var(--green);font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;flex:none}
+.me-top small{color:#f0d79c;font-size:9px;letter-spacing:2px;font-weight:700}
+.me-top h2{font-family:'Cormorant Garamond',serif;font-size:27px;line-height:1.15;overflow-wrap:anywhere}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px}
+.chip{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px;min-width:0}
+.chip:nth-child(1){background:#e7f1fb;--ic:var(--blue)}.chip:nth-child(2){background:#f3e9f7;--ic:#8a4f9e}
+.chip s{width:32px;height:32px;border-radius:10px;background:var(--ic);color:#fff;display:grid;place-items:center;text-decoration:none;flex:none}
+.chip small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}
+.chip strong{display:block;color:var(--green);font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#pick{display:none;margin:0 20px 18px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:calc(100% - 40px);outline-color:var(--teal)}
+
+/* Absensi */
+.att{--c:var(--H)}
+.form{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.f{text-align:center;font-size:10px;color:var(--muted)}
+.f b{display:grid;place-items:center;width:100%;max-width:42px;aspect-ratio:1;margin:0 auto 5px;border-radius:50%;background:#e9e3d6;color:#a39a8c;font-size:15px}
+.f em{display:block;font-style:normal;font-weight:700;color:var(--brown)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stats div{text-align:center;padding:9px 2px;border-right:1px solid var(--line)}.stats div:last-child{border:none}
+.stats small{display:block;font-size:9px;font-weight:700;color:#fff;padding:3px 0;margin:-9px -2px 7px}
+.stats strong{font-size:18px;color:var(--green)}
+
+/* Klasemen infaq */
+.inf{--c:var(--gold2)}
+.sum{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-bottom:14px}
+.sum div{border-radius:12px;padding:11px 13px;color:#fff}
+.sum div:nth-child(1){background:linear-gradient(135deg,#1f7a63,#2fae88)}.sum div:nth-child(2){background:linear-gradient(135deg,#b08a4b,#e0b45d)}
+.sum small{display:block;font-size:10px;opacity:.9}.sum strong{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.15}
+.table{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.th,.row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:9px 12px}
+.th{background:var(--green);color:#e8f3ee;font-size:10px;font-weight:700;letter-spacing:1px}
+.row{border-top:1px solid var(--line);border-left:4px solid var(--gold2)}
+.row.zero{border-left-color:var(--A);background:#fdf5f3}
+.row:nth-child(2){background:#fff8e8}
+.pos{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:12px;background:#efe9db;color:var(--green)}
+.row:nth-child(2) .pos{background:linear-gradient(135deg,#e0b45d,#b08a4b);color:#fff}
+.row.zero .pos{background:#f4d4cf;color:var(--A)}
+.who b{font-size:12px;color:var(--green)}
+.bar{display:block;height:6px;background:#eee9df;border-radius:6px;margin-top:5px;overflow:hidden}
+.bar u{display:block;height:100%;background:linear-gradient(90deg,#1fa07c,#6fd1a8);border-radius:6px}
+.amt{font-weight:700;font-size:12px;color:var(--green);white-space:nowrap}.row.zero .amt{color:var(--A);font-weight:600}
+
+.more{width:100%;margin-top:14px;padding:12px;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:12px}
+.more:hover{background:var(--teal)}
+.empty{padding:18px;text-align:center;color:var(--muted);background:#f7f3eb;border:1px dashed #e0d6c4;border-radius:12px;font-size:12px}
+
+/* Kalender tahunan */
+#yearly{display:none;margin-top:18px;--c:var(--blue)}
+.yhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.tabs{display:flex;gap:4px;background:#ece5d6;padding:4px;border-radius:11px}
+.tabs button{padding:9px 14px;border-radius:8px;background:transparent;color:var(--muted);font-weight:700;font-size:12px}
+.tabs button.on{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.yr{display:flex;align-items:center;gap:8px}
+.yr button{width:34px;height:34px;border-radius:9px;background:#f1ece1;color:var(--green);font-weight:700}
+.yr button:disabled{opacity:.4;cursor:default}
+.yr strong{font-family:'Cormorant Garamond',serif;font-size:24px;min-width:56px;text-align:center;color:var(--green)}
+.close{background:#f1ece1;color:var(--muted);padding:9px 13px;border-radius:9px;font-weight:700;font-size:11px}
+.ysum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ysum span{background:#f1f7f4;border:1px solid #d7ebe1;border-radius:20px;padding:6px 12px;font-size:11px;color:var(--green)}
+.ysum span b{font-weight:700}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mon{border:1px solid var(--line);border-radius:14px;padding:11px;background:#fffdf9}
+.mh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;font-size:11px}
+.mh b{color:var(--green);font-size:12px}.mh span{color:var(--muted);font-size:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal i{font-style:normal;text-align:center;font-size:8px;color:var(--muted);font-weight:700}
+.d{aspect-ratio:1;display:grid;place-items:center;font-size:9px;border-radius:6px;background:#f3eee3;color:#a39a8c;cursor:pointer}
+.d.fut{opacity:.4;cursor:default}.d.on{color:#fff;font-weight:700}
+.d.sel{outline:2px solid var(--green);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;font-size:11px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:4px;background:var(--lc);margin-right:5px;vertical-align:-1px}
+#ydetail{margin-top:12px;padding:10px 13px;border-radius:10px;background:#eef5fb;border-left:4px solid var(--blue);font-size:12px;color:var(--green)}
+
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px;font-style:italic;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
+
+@media(max-width:760px){
+  .tag{display:none}.brand h2{font-size:19px}
+  .wrap{padding:0 12px 30px;margin-top:16px}h1{font-size:32px}
+  .layout{grid-template-columns:1fr}
+  .card{padding:16px 14px}.me{padding:0}
+  .me-top{padding:16px}.chips{padding:14px 16px}#pick{margin:0 16px 16px;width:calc(100% - 32px)}
+  .months{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media(max-width:360px){.chips{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="header"><div class="header-in">
+  <div class="brand"><i>✦</i><div><h2>MADRASAH AR-RAIHAAN II</h2><small>PORTAL INFORMASI AKADEMIK</small></div></div>
+  <div class="tag">ADMINISTRASI & ABSENSI</div>
+</div></header>
+
+<nav class="nav" id="nav">
+  <a href="profil.html">⌂ Profil</a>
+  <a href="akademikSantri.html">◈ Nilai & Hafalan</a>
+  <a href="adminAbsen.html" class="active">▣ Administrasi & Absensi</a>
+</nav>
+
+<main class="wrap">
+  <h1>Absensi & Infaq</h1>
+  <p class="sub">Pantau kehadiran dan infaq santri. Halaman ini hanya untuk dilihat.</p>
+  <div id="message"></div>
+
+  <div class="layout">
+    <div class="col">
+      <section class="card me">
+        <div class="me-top">
+          <div class="ava" id="ava">?</div>
+          <div><small>SANTRI MADRASAH</small><h2 id="name">Memuat nama...</h2></div>
+        </div>
+        <div class="chips">
+          <div class="chip"><s>▤</s><div><small>KELAS</small><strong id="kelas">-</strong></div></div>
+          <div class="chip"><s>✧</s><div><small>TINGKATAN</small><strong id="level">-</strong></div></div>
+        </div>
+        <select id="pick" aria-label="Pilih santri"></select>
+      </section>
+
+      <section class="card att">
+        <div class="ct"><b>ABSENSI 7 HARI TERAKHIR</b><small id="attRange"></small></div>
+        <div id="attBody"><div class="empty">Memuat absensi...</div></div>
+        <button class="more" id="openAtt" type="button">Lihat kalender absensi setahun</button>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card inf">
+        <div class="ct"><b>KLASEMEN INFAQ 7 HARI</b><small id="infRange"></small></div>
+        <div id="infBody"><div class="empty">Memuat infaq...</div></div>
+        <button class="more" id="openInf" type="button">Lihat kalender infaq setahun</button>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" id="yearly">
+    <div class="yhead">
+      <div class="tabs"><button id="tabAtt" type="button">Absensi</button><button id="tabInf" type="button">Infaq</button></div>
+      <div class="yr"><button id="yPrev" type="button" aria-label="Tahun sebelumnya">‹</button><strong id="yNum"></strong><button id="yNext" type="button" aria-label="Tahun berikutnya">›</button></div>
+      <button class="close" id="yClose" type="button">Tutup ✕</button>
+    </div>
+    <div class="ysum" id="ySum"></div>
+    <div class="months" id="months"></div>
+    <div id="ydetail">Ketuk tanggal untuk melihat rinciannya.</div>
+    <div class="legend" id="legend"></div>
+  </section>
+</main>
+
+<footer>MADRASAH AR-RAIHAAN II · Mengaji dengan cinta, belajar tentang kehidupan.</footer>
+
+<script type="module">
+import { supabase } from './js/supabase.js';
+
+/* Sesuaikan nama tabel/kolom di sini bila berbeda di database Anda */
+const CFG = {
+  attendance:{table:'attendance_records',student:'student_id',date:'attendance_date',value:'status'},
+  infaq:{table:'infaq',student:'student_id',date:'infaq_date',value:'amount'}
+};
+
+const $ = id => document.getElementById(id);
+const DAYS = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const MONTHS = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const ST = {
+  hadir:{l:'Hadir',s:'H',c:'#1f9d6b'}, izin:{l:'Izin',s:'I',c:'#2f86c8'},
+  sakit:{l:'Sakit',s:'S',c:'#e0a21b'}, alpa:{l:'Alpa',s:'A',c:'#d4493f'}
+};
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const rp = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(n || 0);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short = k => { const d = new Date(k + 'T00:00:00'); return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`; };
+const long = k => { const d = new Date(k + 'T00:00:00'); return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+
+function norm(v){
+  const t = String(v ?? '').trim().toLowerCase();
+  if(['h','hadir','present'].includes(t)) return 'hadir';
+  if(['i','izin','ijin','permission'].includes(t)) return 'izin';
+  if(['s','sakit','sick'].includes(t)) return 'sakit';
+  if(['a','alpa','alpha','absen','absent','tanpa keterangan'].includes(t)) return 'alpa';
+  return null;
+}
+
+let students = [], studentId = null, isMentor = false;
+let year = new Date().getFullYear(), yType = 'attendance', selDay = null;
+const cache = {};
+
+function showMessage(t){ $('message').textContent = t; $('message').style.display = 'block'; }
+
+/* Ambil data per rentang tanggal (hanya membaca) */
+async function fetchMap(type, from, toExclusive){
+  const c = CFG[type];
+  const {data,error} = await supabase.from(c.table)
+    .select(`${c.date},${c.value}`)
+    .eq(c.student, studentId)
+    .gte(c.date, from).lt(c.date, toExclusive);
+  if(error) throw error;
+  const map = {};
+  (data || []).forEach(r => {
+    const k = String(r[c.date]).slice(0,10);
+    map[k] = type === 'attendance' ? norm(r[c.value]) : (map[k] || 0) + (Number(r[c.value]) || 0);
+  });
+  return map;
+}
+
+function lastSeven(){
+  const out = [], now = new Date();
+  for(let i = 6; i >= 0; i--){ const d = new Date(now); d.setDate(now.getDate() - i); out.push(ymd(d)); }
+  return out;
+}
+const dayAfter = k => { const d = new Date(k + 'T00:00:00'); d.setDate(d.getDate() + 1); return ymd(d); };
+
+/* ---------- 7 hari terakhir ---------- */
+async function renderWeek(){
+  const days = lastSeven();
+  $('attRange').textContent = $('infRange').textContent = short(days[0]) + ' – ' + short(days[6]);
+
+  try{
+    const map = await fetchMap('attendance', days[0], dayAfter(days[6]));
+    const cnt = {hadir:0,izin:0,sakit:0,alpa:0};
+    days.forEach(k => { if(map[k]) cnt[map[k]]++; });
+    const rec = Object.values(cnt).reduce((a,b) => a + b, 0);
+
+    $('attBody').innerHTML =
+      '<div class="form">' + days.map(k => {
+        const s = ST[map[k]], d = new Date(k + 'T00:00:00');
+        return `<div class="f"><b style="${s ? 'background:' + s.c + ';color:#fff' : ''}">${s ? s.s : '–'}</b><em>${DAYS[d.getDay()]}</em>${d.getDate()}</div>`;
+      }).join('') + '</div>' +
+      '<div class="stats">' + ['hadir','izin','sakit','alpa'].map(x =>
+        `<div><small style="background:${ST[x].c}">${ST[x].s}</small><strong>${cnt[x]}</strong></div>`).join('') +
+      `<div><small style="background:#0f3d33">%</small><strong>${rec ? Math.round(cnt.hadir / rec * 100) : '–'}</strong></div></div>`;
+  }catch(e){
+    console.error('Absensi:', e);
+    $('attBody').innerHTML = '<div class="empty">Absensi belum dapat dimuat. Periksa nama tabel pada CFG.</div>';
+  }
+
+  try{
+    const map = await fetchMap('infaq', days[0], dayAfter(days[6]));
+    const rows = days.map(k => ({k, v: map[k] || 0})).sort((a,b) => b.v - a.v || (a.k < b.k ? 1 : -1));
+    const total = rows.reduce((a,r) => a + r.v, 0), paid = rows.filter(r => r.v > 0).length;
+    const max = Math.max(...rows.map(r => r.v), 1);
+
+    $('infBody').innerHTML =
+      `<div class="sum"><div><small>Total 7 hari</small><strong>${rp(total)}</strong></div><div><small>Hari berinfaq</small><strong>${paid} / 7</strong></div></div>` +
+      '<div class="table"><div class="th"><span>#</span><span>HARI</span><span>NOMINAL</span></div>' +
+      rows.map((r,i) => `<div class="row${r.v ? '' : ' zero'}"><span class="pos">${i + 1}</span>` +
+        `<div class="who"><b>${short(r.k)}</b><span class="bar"><u style="width:${Math.round(r.v / max * 100)}%"></u></span></div>` +
+        `<span class="amt">${r.v ? rp(r.v) : 'Belum'}</span></div>`).join('') + '</div>';
+  }catch(e){
+    console.error('Infaq:', e);
+    $('infBody').innerHTML = '<div class="empty">Infaq belum dapat dimuat. Periksa nama tabel pada CFG.</div>';
+  }
+}
+
+/* ---------- Kalender tahunan ---------- */
+async function yearData(type){
+  const key = type + studentId + year;
+  if(!cache[key]) cache[key] = await fetchMap(type, `${year}-01-01`, `${year + 1}-01-01`);
+  return cache[key];
+}
+
+async function renderYear(){
+  const att = yType === 'attendance', today = ymd(new Date());
+  $('yNum').textContent = year;
+  $('yNext').disabled = year >= new Date().getFullYear();
+  $('tabAtt').classList.toggle('on', att);
+  $('tabInf').classList.toggle('on', !att);
+  $('yearly').style.setProperty('--c', att ? '#1f9d6b' : '#e0b45d');
+  $('months').innerHTML = '<div class="empty" style="grid-column:1/-1">Memuat kalender...</div>';
+  selDay = null;
+  $('ydetail').textContent = 'Ketuk tanggal untuk melihat rinciannya.';
+
+  let map;
+  try{ map = await yearData(yType); }
+  catch(e){
+    console.error('Kalender:', e);
+    $('months').innerHTML = '<div class="empty" style="grid-column:1/-1">Data tahunan belum dapat dimuat.</div>';
+    return;
+  }
+
+  const max = Math.max(...Object.values(map).map(Number).filter(Number.isFinite), 1);
+  const tot = {hadir:0,izin:0,sakit:0,alpa:0}; let sum = 0, paid = 0;
+
+  $('months').innerHTML = MONTHS.map((nm, m) => {
+    const first = (new Date(year, m, 1).getDay() + 6) % 7, n = new Date(year, m + 1, 0).getDate();
+    let cells = ['Sn','Sl','Rb','Km','Jm','Sb','Mg'].map(x => `<i>${x}</i>`).join('') + '<span></span>'.repeat(first);
+    const mc = {hadir:0,izin:0,sakit:0,alpa:0}; let ms = 0;
+
+    for(let d = 1; d <= n; d++){
+      const k = `${year}-${pad(m + 1)}-${pad(d)}`, v = map[k], fut = k > today;
+      let style = '', cls = 'd' + (fut ? ' fut' : '');
+      if(att && v){ cls += ' on'; style = `background:${ST[v].c}`; mc[v]++; tot[v]++; }
+      if(!att && v > 0){ cls += ' on'; style = `background:rgba(31,122,99,${(0.45 + 0.55 * v / max).toFixed(2)})`; ms += v; sum += v; paid++; }
+      cells += `<div class="${cls}" data-k="${k}" style="${style}">${d}</div>`;
+    }
+    const info = att ? `${mc.hadir} hadir` : (ms ? rp(ms) : '–');
+    return `<div class="mon"><div class="mh"><b>${nm}</b><span>${info}</span></div><div class="cal">${cells}</div></div>`;
+  }).join('');
+
+  if(att){
+    const rec = Object.values(tot).reduce((a,b) => a + b, 0);
+    $('ySum').innerHTML = ['hadir','izin','sakit','alpa'].map(x => `<span>${ST[x].l} <b>${tot[x]}</b></span>`).join('') +
+      `<span>Kehadiran <b>${rec ? Math.round(tot.hadir / rec * 100) + '%' : '–'}</b></span>`;
+    $('legend').innerHTML = ['hadir','izin','sakit','alpa'].map(x => `<span style="--lc:${ST[x].c}">${ST[x].l}</span>`).join('') + '<span style="--lc:#f3eee3">Belum tercatat</span>';
+  }else{
+    $('ySum').innerHTML = `<span>Total setahun <b>${rp(sum)}</b></span><span>Hari berinfaq <b>${paid}</b></span><span>Rata-rata <b>${paid ? rp(Math.round(sum / paid)) : '–'}</b></span>`;
+    $('legend').innerHTML = '<span style="--lc:rgba(31,122,99,.5)">Berinfaq (makin pekat, makin besar)</span><span style="--lc:#f3eee3">Tidak ada</span>';
+  }
+}
+
+function openYear(type){
+  yType = type;
+  $('yearly').style.display = 'block';
+  renderYear();
+  $('yearly').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+$('months').addEventListener('click', async e => {
+  const cell = e.target.closest('.d[data-k]');
+  if(!cell || cell.classList.contains('fut')) return;
+  const k = cell.dataset.k, map = await yearData(yType), v = map[k];
+  document.querySelectorAll('.d.sel').forEach(x => x.classList.remove('sel'));
+  cell.classList.add('sel');
+  $('ydetail').textContent = long(k) + ' — ' + (yType === 'attendance'
+    ? (v ? ST[v].l : 'Belum tercatat')
+    : (v > 0 ? 'Infaq ' + rp(v) : 'Tidak ada infaq'));
+});
+
+$('openAtt').onclick = () => openYear('attendance');
+$('openInf').onclick = () => openYear('infaq');
+$('tabAtt').onclick = () => { yType = 'attendance'; renderYear(); };
+$('tabInf').onclick = () => { yType = 'infaq'; renderYear(); };
+$('yPrev').onclick = () => { year--; renderYear(); };
+$('yNext').onclick = () => { year++; renderYear(); };
+$('yClose').onclick = () => { $('yearly').style.display = 'none'; };
+
+/* ---------- Santri & hak akses ---------- */
+function showStudent(){
+  const s = students.find(x => String(x.id) === String(studentId));
+  if(!s) return;
+  $('name').textContent = s.full_name || 'Nama belum tersedia';
+  $('ava').textContent = (s.full_name || '?').trim().charAt(0).toUpperCase();
+  $('kelas').textContent = s.classes?.class_name || 'Belum ditentukan';
+  $('level').textContent = s.levels?.level_name || '-';
+}
+
+async function loadAll(){
+  showStudent();
+  await renderWeek();
+  if($('yearly').style.display === 'block') await renderYear();
+}
+
+async function loadStudentDetails(ids){
+  if(!ids.length) return [];
+  const {data,error} = await supabase.from('students')
+    .select('id,full_name,classes(class_name),levels(level_name)')
+    .in('id', ids).order('full_name');
+  if(error) throw error;
+  return data || [];
+}
+
+async function init(){
+  const {data:{session},error:authError} = await supabase.auth.getSession();
+  if(authError || !session){ location.href = 'index.html'; return; }
+  const user = session.user;
+
+  const mr = await supabase.rpc('is_active_mentor');
+  isMentor = !mr.error && mr.data === true;
+
+  if(isMentor){
+    const first = $('nav').firstElementChild;
+    first.href = 'pembimbing.html'; first.textContent = 'Dashboard';
+    const {data,error} = await supabase.from('students')
+      .select('id,full_name,classes(class_name),levels(level_name)').order('full_name');
+    if(error) throw error;
+    students = data || [];
+  }else{
+    const {data:profile,error:pe} = await supabase.from('user_profiles')
+      .select('account_type').eq('user_id', user.id).maybeSingle();
+    if(pe) throw pe;
+    if(!profile) throw new Error('Data akun tidak ditemukan.');
+
+    if(profile.account_type === 'student'){
+      const {data:acc,error} = await supabase.from('student_accounts')
+        .select('student_id').eq('user_id', user.id).maybeSingle();
+      if(error) throw error;
+      if(acc?.student_id) students = await loadStudentDetails([acc.student_id]);
+    }else if(profile.account_type === 'parent'){
+      const {data:links,error} = await supabase.from('parent_student_links')
+        .select('student_id').eq('parent_user_id', user.id);
+      if(error) throw error;
+      students = await loadStudentDetails((links || []).map(l => l.student_id));
+    }else{
+      throw new Error('Jenis akun tidak memiliki akses ke halaman ini.');
+    }
+  }
+
+  if(!students.length){
+    showMessage('Belum ada santri yang terhubung dengan akun ini.');
+    $('attBody').innerHTML = $('infBody').innerHTML = '<div class="empty">Belum ada data.</div>';
+    return;
+  }
+
+  const pick = $('pick');
+  pick.innerHTML = students.map(s => `<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join('');
+  if(students.length > 1) pick.style.display = 'block';
+  studentId = students[0].id;
+  pick.value = String(studentId);
+  pick.onchange = () => { studentId = pick.value; loadAll(); };
+
+  await loadAll();
+}
+
+try{ await init(); }
+catch(e){ console.error(e); showMessage(e.message || 'Terjadi kesalahan saat memuat halaman.'); }
+</script>
+</body>
+</html>
