@@ -4,134 +4,261 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#183c32">
-<title>Profil Pembimbing | Madrasah Ar-Raihaan II</title>
+<title>Profil Pembimbing | MADRASAH AR-RAIHAAN II</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#183c32;--green2:#245342;--gold:#b08a4b;--cream:#f5efe4;--paper:#fbf8f2;--brown:#2c211b;--muted:#82796f;--line:#e9e2d7;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:#f7f7f5;color:#242824;font-family:Montserrat,Arial,sans-serif;font-size:13px}.topbar{height:66px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100% - 1050px)/2));gap:15px}.brand{display:flex;align-items:center;gap:11px;color:var(--green)}.seal{width:37px;height:37px;border-radius:50%;background:var(--green);color:#e7d3a6;display:grid;place-items:center;font:700 22px 'Cormorant Garamond';border:1px solid var(--gold)}.brand strong{font:700 20px 'Cormorant Garamond';letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px}.top-actions{display:flex;align-items:center;gap:9px}.top-actions a,.top-actions button{border:1px solid var(--line);background:white;color:var(--green);padding:9px 13px;border-radius:9px;text-decoration:none;font:600 10px Montserrat;cursor:pointer}.top-actions .logout{background:var(--green);color:white;border-color:var(--green)}
-main{width:min(960px,100%);margin:28px auto 60px;padding:0 22px}.profile{background:white;border:1px solid #ececea;border-radius:18px;padding:25px 28px 22px;box-shadow:0 8px 30px #24352b08}.profile-head{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}.avatar-wrap{display:flex;justify-content:center}.avatar{width:142px;height:142px;border-radius:50%;border:4px solid white;outline:2px solid #d9c9a6;background:linear-gradient(145deg,#e9e1d3,#f8f4ec);display:grid;place-items:center;overflow:hidden;color:var(--green);font:600 48px 'Cormorant Garamond';position:relative}.avatar img{width:100%;height:100%;object-fit:cover}.profile-info{min-width:0}.name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.name-row h1{font:600 27px 'Cormorant Garamond';color:var(--brown);margin:0}.verified{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;background:var(--green);color:white;font-size:11px}.role{color:var(--muted);font-size:11px;margin-top:4px}.stats{display:flex;gap:clamp(20px,6vw,64px);margin:20px 0 17px}.stat strong{display:block;font-size:19px;font-weight:700;color:var(--brown);text-align:center}.stat span{font-size:10px;color:#615e58}.bio{line-height:1.8;color:#393b37;font-size:12px}.bio .muted{color:#8b8983}.bio a{color:#315a9a;text-decoration:none;font-weight:700}.profile-actions{display:flex;gap:10px;margin-top:17px}.profile-actions button{flex:1;border:0;background:#f1f2f3;border-radius:9px;padding:12px 10px;font:700 11px Montserrat;color:#252923;cursor:pointer}.profile-actions button.primary{background:var(--green);color:white}.insight{margin-top:19px;padding:13px 16px;background:#f1f3f2;border-radius:12px;display:flex;align-items:center;gap:12px}.insight-icon{font-size:22px;color:var(--green)}.insight strong{font-size:11px}.insight small{display:block;color:#7d817e;margin-top:4px;font-size:10px}
-.highlights{display:flex;gap:22px;overflow-x:auto;padding:23px 5px 20px;scrollbar-width:thin}.highlight{min-width:78px;text-align:center;color:#333;text-decoration:none;font-size:10px}.circle{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;padding:4px;border:1px solid #d8d8d4;background:white;display:grid;place-items:center}.circle-inner{width:100%;height:100%;border-radius:50%;background:var(--cream);display:grid;place-items:center;color:var(--green);font-size:25px;border:1px solid #eee7dc}.highlight.add .circle{border:1.5px solid #333}.highlight.add .circle-inner{background:white;font-size:31px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}.tab{padding:15px 5px;text-align:center;color:#858984;font-size:19px;border-bottom:2px solid transparent}.tab.active{color:var(--green);border-bottom-color:var(--green)}.section{background:white;border:1px solid #ececea;border-radius:15px;margin-top:18px;padding:22px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section h2{font:600 23px 'Cormorant Garamond';color:var(--green);margin:0}.section-head small{font-size:9px;color:var(--muted)}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.menu-card{border:1px solid var(--line);border-radius:12px;padding:15px;text-decoration:none;color:var(--brown);display:flex;align-items:center;gap:12px;min-height:76px;transition:.2s}.menu-card:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 5px 15px #183c3210}.menu-icon{width:39px;height:39px;border-radius:11px;background:#edf2ee;display:grid;place-items:center;font-size:19px;flex-shrink:0}.menu-card strong{display:block;font-size:11px}.menu-card small{display:block;color:var(--muted);font-size:9px;margin-top:4px;line-height:1.5}.schedule{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.schedule-item{padding:13px;border:1px solid var(--line);border-radius:10px;display:flex;gap:11px;align-items:center}.day{width:39px;height:39px;border-radius:10px;background:var(--cream);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:10px}.schedule-item strong{font-size:10px;display:block}.schedule-item small{color:var(--muted);font-size:9px;display:block;margin-top:4px}.notice{background:#faf7f0;border-left:3px solid var(--gold);padding:13px 15px;border-radius:7px;color:#5d5141;font-size:10px;line-height:1.7}.footer{text-align:center;color:#8b857c;font-size:9px;padding:25px 10px}.status{margin:12px 0 0;color:#8d4b36;font-size:10px;line-height:1.6}.hidden{display:none!important}
-@media(max-width:650px){.topbar{height:60px;padding:0 14px}.brand strong{font-size:17px}.top-actions a{display:none}.top-actions button{padding:9px}.top-actions .logout{display:inline-block}main{margin:15px auto 35px;padding:0 12px}.profile{padding:20px 15px 16px;border-radius:13px}.profile-head{grid-template-columns:112px 1fr;gap:13px;align-items:start}.avatar{width:100px;height:100px;font-size:36px}.name-row h1{font-size:22px}.role{font-size:9px}.stats{justify-content:space-between;gap:8px;margin:15px 0 12px}.stat strong{font-size:17px}.stat span{font-size:9px}.bio{font-size:10px;line-height:1.75}.profile-actions{gap:7px}.profile-actions button{font-size:10px;padding:11px 5px}.insight{margin-top:14px;padding:11px}.highlights{gap:15px;padding:19px 1px 16px}.circle{width:65px;height:65px}.highlight{min-width:70px}.section{padding:16px;margin-top:13px}.section h2{font-size:21px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.menu-card{padding:11px 9px;gap:8px;min-height:68px}.menu-icon{width:34px;height:34px;font-size:16px}.menu-card strong{font-size:10px}.menu-card small{font-size:8px}.schedule{grid-template-columns:1fr}.tabs .tab{padding:12px 3px;font-size:17px}}
-@media(max-width:360px){.profile-head{grid-template-columns:88px 1fr}.avatar{width:80px;height:80px}.name-row h1{font-size:19px}.stat strong{font-size:15px}.menu-grid{grid-template-columns:1fr}}
+:root{--green:#183c32;--green2:#245344;--gold:#b08a4b;--cream:#f5efe4;--paper:#fffdf9;--brown:#2c211b;--muted:#82786d;--line:#e8dfd1;--red:#a13b31;--shadow:0 8px 28px rgba(44,33,27,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f1eb;color:var(--brown);font:13px Montserrat,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+.topbar{height:58px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 980px)/2));position:sticky;top:0;z-index:30}
+.brand{font-weight:700;letter-spacing:1.6px;color:var(--green);font-size:12px}.top-actions{display:flex;gap:10px}.icon-btn{border:0;background:transparent;color:var(--green);font-size:26px;width:38px;height:38px;border-radius:50%}.icon-btn:hover{background:#f0eadf}
+main{width:min(100% - 28px,760px);margin:25px auto 55px}.profile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.profile-head{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}.avatar-wrap{width:142px;height:142px;position:relative}.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid white;outline:2px solid var(--gold);background:#e9dfcc}.edit-photo{position:absolute;right:0;bottom:3px;border:2px solid white;border-radius:50%;background:var(--green);color:white;width:34px;height:34px;font-size:17px}
+.profile-main{min-width:0}.handle-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.handle{font-size:19px;font-weight:500;color:var(--brown);overflow-wrap:anywhere}.stats{display:flex;gap:clamp(13px,4vw,34px);margin:18px 0 15px}.stat{border:0;background:none;padding:0;text-align:center;color:var(--brown);cursor:pointer;min-width:62px}.stat strong{display:block;font-size:17px;font-weight:700}.stat span{font-size:10px;color:var(--muted)}.stat:hover strong{color:var(--gold)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:10px 15px;font-size:10px;font-weight:700}.btn:hover{background:var(--green2)}.btn.light{background:#f0eadf;color:var(--green);border-color:#e2d6c2}.btn.light:hover{background:#e7dcc9}.bio{margin-top:22px;line-height:1.8;font-size:11px}.bio .display-name{font-weight:700;color:var(--green);font-size:12px}.bio p{margin:4px 0;white-space:pre-wrap}.bio-meta{color:var(--muted)}
+.stories{display:flex;gap:18px;overflow-x:auto;padding:20px 2px 17px;scrollbar-width:thin}.story{border:0;background:none;min-width:75px;max-width:75px;text-align:center;color:var(--brown);padding:0}.story-circle{width:66px;height:66px;border-radius:50%;padding:3px;border:1.5px solid var(--gold);margin:0 auto 7px;display:grid;place-items:center;background:#fff}.story-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%}.story.add .story-circle{background:#f0eadf;color:var(--green);font-size:30px;border-style:dashed}.story small{display:block;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shortcuts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 18px}.shortcut{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 5px;text-decoration:none;text-align:center;color:var(--green);box-shadow:0 3px 12px rgba(44,33,27,.03)}.shortcut:hover{border-color:var(--gold);transform:translateY(-2px)}.shortcut .ico{font-size:21px;display:block;margin-bottom:7px}.shortcut b{font-size:9px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:19px;margin-top:14px;box-shadow:var(--shadow)}.panel-title{font:700 23px 'Cormorant Garamond',serif;color:var(--green);margin:0 0 13px}.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.schedule-box{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}.day{font-size:10px;font-weight:700;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:7px}.entry{font-size:10px;line-height:1.7;padding:7px 0;border-bottom:1px dashed var(--line)}.entry:last-child{border:0}.entry span{color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:rgba(22,34,28,.52);z-index:80;padding:18px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}.dialog{width:min(100%,560px);max-height:90vh;overflow:auto;background:var(--paper);border-radius:16px;padding:21px;box-shadow:0 20px 60px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.dialog-head h3{font:700 25px 'Cormorant Garamond',serif;color:var(--green);margin:0}.close{border:0;background:#f0eadf;border-radius:50%;width:32px;height:32px;font-size:19px;color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}.field label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:11px;background:white;color:var(--brown);outline:none}.field textarea{min-height:100px;resize:vertical;line-height:1.7}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}.status{font-size:10px;line-height:1.7;color:var(--green);margin-top:9px}.list{display:grid;gap:9px}.person{display:flex;align-items:center;gap:11px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}.person img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#eee}.person div{min-width:0;flex:1}.person b{font-size:11px;color:var(--green)}.person small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.announcement{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:13px;margin-bottom:9px;background:#fff}.announcement h4{margin:0 0 7px;color:var(--green);font-size:12px}.announcement p{margin:0;white-space:pre-wrap;line-height:1.7;font-size:10px}.announcement time{display:block;color:var(--muted);font-size:9px;margin-top:8px}.mini-actions{display:flex;gap:7px;margin-top:10px}.mini{border:0;border-radius:6px;padding:7px 10px;font-size:9px;font-weight:700}.mini.edit{background:#eee8dc;color:var(--green)}.mini.del{background:#f5e4df;color:var(--red)}.empty{padding:20px;text-align:center;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:10px;line-height:1.8}.loading{padding:14px;color:var(--muted);font-size:10px}footer{text-align:center;padding:22px;background:var(--green);color:#e6ddcd;font-size:9px;line-height:1.8;border-top:3px solid var(--gold)}
+@media(max-width:580px){main{margin-top:14px}.profile{padding:16px}.profile-head{grid-template-columns:94px 1fr;gap:14px;align-items:start}.avatar-wrap{width:88px;height:88px}.edit-photo{width:29px;height:29px}.handle{font-size:15px}.stats{gap:13px;margin:13px 0}.stat{min-width:48px}.stat strong{font-size:15px}.stat span{font-size:8px}.actions .btn{padding:9px 10px;font-size:9px}.bio{margin-top:16px}.shortcuts{grid-template-columns:repeat(3,1fr)}.schedule-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.stories{gap:13px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="seal">ر</div><div><strong>Madrasah Ar-Raihaan II</strong><small>Sistem Informasi Akademik</small></div></div>
-  <div class="top-actions"><a href="profil.html">Portal Profil</a><button id="refreshBtn" type="button">↻ Muat ulang</button><button id="logoutBtn" class="logout" type="button">Keluar</button></div>
+  <div class="brand">MADRASAH AR-RAIHAAN II</div>
+  <div class="top-actions">
+    <button class="icon-btn" id="newAnnouncementTop" title="Buat pengumuman" aria-label="Buat pengumuman">＋</button>
+    <button class="icon-btn" id="logoutButton" title="Keluar" aria-label="Keluar">⇥</button>
+  </div>
 </header>
+
 <main>
-  <section class="profile">
-    <div class="profile-head">
-      <div class="avatar-wrap"><div class="avatar" id="avatar">ر</div></div>
-      <div class="profile-info">
-        <div class="name-row"><h1 id="mentorName">Profil Pembimbing</h1><span class="verified" title="Akses pembimbing aktif">✓</span></div>
-        <div class="role" id="mentorRole">Pembimbing · Madrasah Ar-Raihaan II</div>
-        <div class="stats">
-          <div class="stat"><strong id="studentCount">—</strong><span>Santri</span></div>
-          <div class="stat"><strong id="classCount">—</strong><span>Kelas</span></div>
-          <div class="stat"><strong id="activeCount">—</strong><span>Santri aktif</span></div>
-        </div>
+<section class="profile">
+  <div class="profile-head">
+    <div class="avatar-wrap">
+      <img id="profilePhoto" class="avatar" src="https://placehold.co/200x200/e9dfcc/183c32?text=Profil" alt="Foto profil pembimbing">
+      <button class="edit-photo" id="photoButton" title="Ganti foto">✎</button>
+      <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden>
+    </div>
+    <div class="profile-main">
+      <div class="handle-row"><div class="handle" id="accountName">Memuat akun...</div></div>
+      <div class="stats">
+        <button class="stat" id="openAnnouncements"><strong id="announcementCount">—</strong><span>pengumuman</span></button>
+        <button class="stat" id="openStudents"><strong id="studentCount">—</strong><span>santri</span></button>
+        <button class="stat" id="openMentors"><strong id="mentorCount">—</strong><span>pembimbing</span></button>
+      </div>
+      <div class="actions">
+        <button class="btn light" id="editProfileButton">Edit profil</button>
+        <button class="btn light" id="shareProfileButton">Bagikan profil</button>
       </div>
     </div>
-    <div class="bio">
-      <div class="muted" id="accountLabel">Akun Pembimbing</div>
-      <div>📚 Membimbing dengan ilmu dan keteladanan</div>
-      <div>🌿 Madrasah Ar-Raihaan II</div>
-      <div>📍 Desa Sukaraya, Karangbahagia, Bekasi</div>
-      <div>✉️ <a id="emailLink" href="#">—</a></div>
-    </div>
-    <div class="insight"><div class="insight-icon">↗</div><div><strong>Ruang Kerja Pembimbing</strong><small id="insightText">Kelola data akademik dan perkembangan santri dalam satu tempat.</small></div></div>
-    <div class="profile-actions"><button class="primary" id="profileBtn" type="button">Profil Akun</button><button id="shareBtn" type="button">Bagikan Halaman</button></div>
-    <div id="statusMessage" class="status" role="status"></div>
-  </section>
+  </div>
+  <div class="bio">
+    <div class="display-name" id="mentorDisplayName">Memuat nama pembimbing...</div>
+    <p id="profileDetails">Data singkat pembimbing akan tampil di sini.</p>
+    <p id="profileBio"></p>
+    <p class="bio-meta">MADRASAH AR-RAIHAAN II</p>
+  </div>
+</section>
 
-  <nav class="highlights" aria-label="Akses cepat">
-    <a class="highlight add" href="data-siswa.html"><div class="circle"><div class="circle-inner">＋</div></div><span>Data Siswa</span></a>
-    <a class="highlight" href="nilai.html"><div class="circle"><div class="circle-inner">▤</div></div><span>Nilai</span></a>
-    <a class="highlight" href="absen.html"><div class="circle"><div class="circle-inner">✓</div></div><span>Absensi</span></a>
-    <a class="highlight" href="administrasi.html"><div class="circle"><div class="circle-inner">Rp</div></div><span>Administrasi</span></a>
-    <a class="highlight" href="hafalan.html"><div class="circle"><div class="circle-inner">۞</div></div><span>Hafalan</span></a>
-  </nav>
+<section class="stories" id="studentStories" aria-label="Tambah santri dan daftar santri">
+  <button class="story add" id="addStudentButton"><span class="story-circle">＋</span><small>Tambah santri</small></button>
+  <div class="loading">Memuat santri...</div>
+</section>
 
-  <div class="tabs" aria-label="Bagian dashboard"><div class="tab active" title="Menu">▦</div><div class="tab" title="Jadwal">▣</div><div class="tab" title="Pengumuman">↗</div><div class="tab" title="Piket">♧</div></div>
+<nav class="shortcuts" aria-label="Menu pengelolaan">
+  <a class="shortcut" href="data-siswa.html"><span class="ico">♙</span><b>Data Siswa</b></a>
+  <a class="shortcut" href="absensi.html"><span class="ico">✓</span><b>Absensi</b></a>
+  <a class="shortcut" href="hafalan.html"><span class="ico">۞</span><b>Hafalan</b></a>
+  <a class="shortcut" href="nilai.html"><span class="ico">▤</span><b>Nilai</b></a>
+  <a class="shortcut" href="administrasi.html"><span class="ico">▣</span><b>Administrasi</b></a>
+</nav>
 
-  <section class="section">
-    <div class="section-head"><h2>Menu Pengelolaan</h2><small>AKSES PEMBIMBING</small></div>
-    <div class="menu-grid">
-      <a class="menu-card" href="data-siswa.html"><span class="menu-icon">👥</span><span><strong>Data Siswa</strong><small>Data diri dan status santri</small></span></a>
-      <a class="menu-card" href="absen.html"><span class="menu-icon">✓</span><span><strong>Absensi</strong><small>Catatan kehadiran santri</small></span></a>
-      <a class="menu-card" href="nilai.html"><span class="menu-icon">▤</span><span><strong>Nilai Akademik</strong><small>Nilai dan evaluasi belajar</small></span></a>
-      <a class="menu-card" href="administrasi.html"><span class="menu-icon">Rp</span><span><strong>Administrasi</strong><small>Infaq, tagihan, pembayaran</small></span></a>
-      <a class="menu-card" href="hafalan.html"><span class="menu-icon">۞</span><span><strong>Hafalan</strong><small>Materi dan perkembangan hafalan</small></span></a>
-      <a class="menu-card" href="profil.html"><span class="menu-icon">◉</span><span><strong>Profil Santri</strong><small>Lihat portal profil santri</small></span></a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Jadwal Mata Pelajaran</h2><small>INFORMASI KELAS</small></div>
-    <div class="notice">Jadwal mata pelajaran akan ditampilkan setelah data jadwal madrasah tersedia. Bagian ini disiapkan agar pembimbing dapat melihat agenda pembelajaran tanpa mengubah data yang belum tersimpan.</div>
-  </section>
-  <section class="section">
-    <div class="section-head"><h2>Jadwal Piket Mingguan</h2><small>KEBERSIHAN & KETERTIBAN</small></div>
-    <div class="notice">Jadwal piket akan ditampilkan setelah daftar santri dan pembagian kelompok ditetapkan. Dengan begitu, nama dan pembagian tugas tidak dibuat secara asumsi.</div>
-  </section>
-  <section class="section">
-    <div class="section-head"><h2>Pengumuman Madrasah</h2><small>INFORMASI</small></div>
-    <div class="notice">Belum ada pengumuman yang ditampilkan.</div>
-  </section>
-  <div class="footer">MADRASAH AR-RAIHAAN II · Mengaji dengan cinta, belajar tentang kehidupan.</div>
+<section class="panel">
+  <h2 class="panel-title">Jadwal Mapel & Jadwal Piket</h2>
+  <div class="schedule-grid">
+    <div><h3 class="panel-title" style="font-size:19px">Jadwal Mata Pelajaran</h3><div id="lessonSchedule" class="loading">Memuat jadwal...</div></div>
+    <div><h3 class="panel-title" style="font-size:19px">Jadwal Piket</h3><div id="dutySchedule" class="loading">Memuat jadwal...</div></div>
+  </div>
+</section>
 </main>
+<footer>MADRASAH AR-RAIHAAN II<br>Mendidik dengan ilmu, membimbing dengan cinta.</footer>
+
+<!-- Edit profil -->
+<div class="modal" id="profileModal">
+ <div class="dialog">
+  <div class="dialog-head"><h3>Edit Profil Pembimbing</h3><button class="close" data-close="profileModal">×</button></div>
+  <div class="field"><label>Nama lengkap</label><input id="nameInput" maxlength="100"></div>
+  <div class="form-grid">
+   <div class="field"><label>Jenis kelamin</label><select id="genderInput"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+   <div class="field"><label>Tanggal lahir</label><input type="date" id="birthDateInput"></div>
+  </div>
+  <div class="field"><label>Bio / keterangan profil</label><textarea id="bioInput" maxlength="500" placeholder="Tuliskan bio singkat pembimbing..."></textarea></div>
+  <button class="btn" id="saveProfileButton">Simpan perubahan</button><div class="status" id="profileStatus"></div>
+ </div>
+</div>
+
+<!-- Daftar -->
+<div class="modal" id="directoryModal">
+ <div class="dialog">
+  <div class="dialog-head"><h3 id="directoryTitle">Daftar</h3><button class="close" data-close="directoryModal">×</button></div>
+  <div class="list" id="directoryList"><div class="loading">Memuat...</div></div>
+ </div>
+</div>
+
+<!-- Pengumuman -->
+<div class="modal" id="announcementModal">
+ <div class="dialog">
+  <div class="dialog-head"><h3 id="announcementModalTitle">Daftar Pengumuman</h3><button class="close" data-close="announcementModal">×</button></div>
+  <div id="announcementEditor" style="display:none">
+   <input type="hidden" id="announcementId">
+   <div class="field"><label>Judul pengumuman</label><input id="announcementTitle" maxlength="150" placeholder="Judul pengumuman"></div>
+   <div class="field"><label>Isi pengumuman</label><textarea id="announcementContent" placeholder="Tuliskan pengumuman..."></textarea></div>
+   <button class="btn" id="saveAnnouncementButton">Terbitkan pengumuman</button>
+   <button class="btn light" id="cancelAnnouncementButton">Batal</button>
+   <div class="status" id="announcementStatus"></div>
+  </div>
+  <div id="announcementList" class="list"><div class="loading">Memuat pengumuman...</div></div>
+ </div>
+</div>
+
+<!-- Pratinjau santri -->
+<div class="modal" id="studentPreviewModal">
+ <div class="dialog">
+  <div class="dialog-head"><h3>Profil Santri</h3><button class="close" data-close="studentPreviewModal">×</button></div>
+  <div id="studentPreview"><div class="loading">Memuat profil...</div></div>
+ </div>
+</div>
+
 <script type="module">
 import { supabase } from './js/supabase.js';
 const $=id=>document.getElementById(id);
-let currentSession=null;
-function message(t){$('statusMessage').textContent=t||''}
-function firstText(...values){return values.find(v=>typeof v==='string'&&v.trim())?.trim()||''}
-function initials(name){return (name||'ر').split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase()||'ر'}
-function setAvatar(url,name){const el=$('avatar');if(url){el.innerHTML='';const img=document.createElement('img');img.src=url;img.alt='Foto profil pembimbing';img.onerror=()=>{el.textContent=initials(name)};el.appendChild(img)}else el.textContent=initials(name)}
-async function loadDashboard(){
-  message('Memeriksa akun dan memuat data…');
-  const {data:{session},error:sessionError}=await supabase.auth.getSession();
-  if(sessionError)throw sessionError;
-  if(!session){location.href='index.html';return}
-  currentSession=session;
-  const {data:mentor,error:mentorError}=await supabase.rpc('is_active_mentor');
-  if(mentorError)throw mentorError;
-  if(mentor!==true){message('Akses halaman ini khusus pembimbing aktif.');setTimeout(()=>location.href='index.html',1800);return}
-  let profile={};
-  const {data:profileData,error:profileError}=await supabase.from('user_profiles').select('*').eq('user_id',session.user.id).maybeSingle();
-  if(profileError)console.warn('Profil tambahan belum dapat dibaca:',profileError.message);
-  if(profileData)profile=profileData;
-  const meta=session.user.user_metadata||{};
-  const name=firstText(profile.full_name,profile.name,profile.display_name,meta.full_name,meta.name,meta.display_name,session.user.email?.split('@')[0],'Pembimbing');
-  const gender=firstText(profile.gender,meta.gender);
-  const title=/^(l|laki|male)/i.test(gender)?'Ustadz':/^(p|perempuan|female)/i.test(gender)?'Ustadzah':'Pembimbing';
-  $('mentorName').textContent=name;
-  $('mentorRole').textContent=title+' · Madrasah Ar-Raihaan II';
-  $('accountLabel').textContent=title+' | Akun Pembimbing';
-  $('emailLink').textContent=session.user.email||'Email tidak tersedia';
-  $('emailLink').href=session.user.email?'mailto:'+session.user.email:'#';
-  const photo=firstText(profile.avatar_url,profile.photo_url,profile.profile_photo_url,profile.photo,meta.avatar_url,meta.picture);
-  setAvatar(photo,name);
-  const {data:students,error:studentsError}=await supabase.from('students').select('id,full_name,status,class_id,classes(class_name)').order('full_name');
-  if(studentsError)throw studentsError;
-  const rows=students||[];
-  const classes=new Set(rows.map(s=>s.classes?.class_name).filter(Boolean));
-  const active=rows.filter(s=>String(s.status||'').toLowerCase()==='aktif').length;
-  $('studentCount').textContent=rows.length;
-  $('classCount').textContent=classes.size;
-  $('activeCount').textContent=active;
-  $('insightText').textContent=rows.length?`${rows.length} santri terdaftar · ${active} santri aktif · ${classes.size} kelas terdata.`:'Data santri belum tersedia. Tambahkan data melalui menu Data Siswa.';
-  message('');
+let currentUser=null,currentProfile=null,students=[],announcements=[],editingAnnouncement=null;
+const days=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const fallbackPhoto='https://placehold.co/120x120/e9dfcc/183c32?text=Santri';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openModal(id){$(id).classList.add('show');}
+function closeModal(id){$(id).classList.remove('show');}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
+function age(date){if(!date)return null;const d=new Date(date+'T00:00:00'),t=new Date();let n=t.getFullYear()-d.getFullYear();if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate()))n--;return n>=0?n:null;}
+function prefix(g){return g==='Laki-laki'?'Ustadz ':g==='Perempuan'?'Ustadzah ':'';}
+function photoUrl(path,bucket='student-photos'){if(!path)return fallbackPhoto;const {data}=supabase.storage.from(bucket).getPublicUrl(path);return data?.publicUrl||fallbackPhoto;}
+function displayProfile(p){
+ currentProfile=p;
+ const name=p.full_name||'Nama belum tersedia',g=p.gender||'';
+ $('accountName').textContent=(currentUser?.email?.split('@')[0]||name).toLowerCase();
+ $('mentorDisplayName').textContent=prefix(g)+name;
+ const a=age(p.birth_date);
+ $('profileDetails').textContent=[g?'Pembimbing '+g:null,a!==null?'Usia '+a+' tahun':null,p.birth_date?'Lahir '+new Date(p.birth_date+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):null].filter(Boolean).join(' · ')||'Lengkapi data singkat pembimbing melalui Edit profil.';
+ $('profileBio').textContent=p.bio||'';
+ $('nameInput').value=p.full_name==='Pembimbing'?'':(p.full_name||'');
+ $('genderInput').value=g;$('birthDateInput').value=p.birth_date||'';$('bioInput').value=p.bio||'';
+ $('profilePhoto').src=p.profile_photo_path?photoUrl(p.profile_photo_path,'mentor-photos'):fallbackPhoto;
 }
-$('refreshBtn').addEventListener('click',()=>loadDashboard().catch(e=>message('Gagal memuat dashboard: '+e.message)));
-$('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){message('Gagal keluar: '+error.message);return}location.href='index.html'});
-$('profileBtn').addEventListener('click',()=>{location.href='profil.html'});
-$('shareBtn').addEventListener('click',async()=>{try{if(navigator.share)await navigator.share({title:'Madrasah Ar-Raihaan II',text:'Portal Pembimbing Madrasah Ar-Raihaan II',url:location.href});else{await navigator.clipboard.writeText(location.href);message('Tautan halaman berhasil disalin.')}}catch(e){if(e.name!=='AbortError')message('Tidak dapat membagikan tautan pada perangkat ini.')}});
-loadDashboard().catch(e=>{console.error(e);message('Dashboard belum dapat dimuat: '+(e.message||'Periksa koneksi dan konfigurasi Supabase.'))});
+async function loadProfile(){
+ const {data,error}=await supabase.from('user_profiles').select('user_id,full_name,gender,birth_date,profile_photo_path').eq('user_id',currentUser.id).maybeSingle();
+ if(error)throw error;let p=data;
+ if(!p){const {data:created,error:e}=await supabase.from('user_profiles').insert({user_id:currentUser.id,full_name:currentUser.user_metadata?.full_name||'Pembimbing'}).select('user_id,full_name,gender,birth_date,profile_photo_path').single();if(e)throw e;p=created;}
+ p.bio=currentUser.user_metadata?.bio||'';displayProfile(p);
+}
+async function saveProfile(){
+ const full_name=$('nameInput').value.trim(),gender=$('genderInput').value,birth_date=$('birthDateInput').value,bio=$('bioInput').value.trim();
+ if(!full_name||!gender||!birth_date){$('profileStatus').textContent='Nama, jenis kelamin, dan tanggal lahir wajib diisi.';return;}
+ if(new Date(birth_date+'T00:00:00')>new Date()){$('profileStatus').textContent='Tanggal lahir tidak boleh di masa depan.';return;}
+ const b=$('saveProfileButton');b.disabled=true;b.textContent='Menyimpan...';
+ try{
+  const {error}=await supabase.from('user_profiles').update({full_name,gender,birth_date}).eq('user_id',currentUser.id);if(error)throw error;
+  const {error:metaError}=await supabase.auth.updateUser({data:{bio}});if(metaError)throw metaError;
+  currentUser=(await supabase.auth.getUser()).data.user;await loadProfile();$('profileStatus').textContent='Profil berhasil diperbarui.';
+ }catch(e){$('profileStatus').textContent='Gagal menyimpan: '+e.message;}finally{b.disabled=false;b.textContent='Simpan perubahan';}
+}
+async function uploadPhoto(file){
+ if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('Gunakan foto JPG, PNG, atau WEBP.');return;}if(file.size>3*1024*1024){alert('Ukuran foto maksimal 3 MB.');return;}
+ const b=$('photoButton');b.disabled=true;
+ try{const ext=file.type.split('/')[1].replace('jpeg','jpg'),path=currentUser.id+'/'+Date.now()+'.'+ext;
+  const {error}=await supabase.storage.from('mentor-photos').upload(path,file,{cacheControl:'3600',upsert:false});if(error)throw error;
+  const {error:updateError}=await supabase.from('user_profiles').update({profile_photo_path:path}).eq('user_id',currentUser.id);if(updateError)throw updateError;
+  await loadProfile();alert('Foto profil berhasil diperbarui.');
+ }catch(e){alert('Gagal mengganti foto: '+e.message);}finally{b.disabled=false;$('photoInput').value='';}
+}
+async function loadAnnouncements(){
+ const {data,error}=await supabase.from('announcements').select('id,title,content,created_at').order('created_at',{ascending:false});
+ if(error)throw error;announcements=data||[];$('announcementCount').textContent=announcements.length;
+}
+function renderAnnouncements(){
+ $('announcementList').innerHTML=announcements.length?announcements.map(x=>`<article class="announcement"><h4>${esc(x.title)}</h4><p>${esc(x.content)}</p><time>${x.created_at?new Date(x.created_at).toLocaleString('id-ID'):''}</time><div class="mini-actions"><button class="mini edit" data-ann-edit="${esc(x.id)}">Edit</button><button class="mini del" data-ann-del="${esc(x.id)}">Hapus</button></div></article>`).join(''):'<div class="empty">Belum ada pengumuman.</div>';
+}
+function resetAnnouncement(){editingAnnouncement=null;$('announcementId').value='';$('announcementTitle').value='';$('announcementContent').value='';$('announcementEditor').style.display='none';$('announcementModalTitle').textContent='Daftar Pengumuman';$('announcementStatus').textContent='';}
+function showAnnouncementEditor(item=null){
+ editingAnnouncement=item;$('announcementId').value=item?.id||'';$('announcementTitle').value=item?.title||'';$('announcementContent').value=item?.content||'';
+ $('announcementEditor').style.display='block';$('announcementModalTitle').textContent=item?'Edit Pengumuman':'Buat Pengumuman';$('saveAnnouncementButton').textContent=item?'Simpan perubahan':'Terbitkan pengumuman';
+}
+async function saveAnnouncement(){
+ const title=$('announcementTitle').value.trim(),content=$('announcementContent').value.trim();if(!title||!content){$('announcementStatus').textContent='Judul dan isi wajib diisi.';return;}
+ const b=$('saveAnnouncementButton');b.disabled=true;
+ try{let q=editingAnnouncement?supabase.from('announcements').update({title,content}).eq('id',editingAnnouncement.id):supabase.from('announcements').insert({title,content});const {error}=await q;if(error)throw error;await loadAnnouncements();renderAnnouncements();resetAnnouncement();}catch(e){$('announcementStatus').textContent='Gagal: '+e.message;}finally{b.disabled=false;}
+}
+$('announcementList').addEventListener('click',async e=>{
+ const edit=e.target.closest('[data-ann-edit]'),del=e.target.closest('[data-ann-del]');
+ if(edit){const item=announcements.find(x=>String(x.id)===edit.dataset.annEdit);if(item)showAnnouncementEditor(item);}
+ if(del){if(!confirm('Hapus pengumuman ini?'))return;const {error}=await supabase.from('announcements').delete().eq('id',del.dataset.annDel);if(error){alert('Gagal menghapus: '+error.message);return;}await loadAnnouncements();renderAnnouncements();}
+});
+async function loadStudents(){
+ const {data,error}=await supabase.from('students').select('id,full_name,gender,profile_photo_path,status,level_id,class_id,levels(level_name),classes(class_name)').order('full_name');
+ if(error)throw error;students=data||[];$('studentCount').textContent=students.length;renderStudentStories();
+}
+function renderStudentStories(){
+ const host=$('studentStories');host.innerHTML='<button class="story add" id="addStudentButton"><span class="story-circle">＋</span><small>Tambah santri</small></button>';
+ students.forEach(s=>{const b=document.createElement('button');b.className='story';b.type='button';b.innerHTML=`<span class="story-circle"><img src="${esc(s.profile_photo_path?photoUrl(s.profile_photo_path):fallbackPhoto)}" alt=""></span><small>${esc(s.full_name)}</small>`;b.addEventListener('click',()=>showStudentPreview(s));host.appendChild(b);});
+ $('addStudentButton').addEventListener('click',()=>location.href='data-siswa.html');
+}
+async function showStudentPreview(s){
+ $('studentPreview').innerHTML=`<div style="display:flex;gap:15px;align-items:center;margin-bottom:15px"><img src="${esc(s.profile_photo_path?photoUrl(s.profile_photo_path):fallbackPhoto)}" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)"><div><b style="color:var(--green);font-size:15px">${esc(s.full_name)}</b><div style="font-size:10px;color:var(--muted);margin-top:6px">${esc(s.gender||'')}</div><div style="font-size:10px;color:var(--muted);margin-top:4px">${esc(s.levels?.level_name||'')}</div><div style="font-size:10px;color:var(--muted);margin-top:4px">${esc(s.classes?.class_name||'')}</div></div></div><div class="empty">Untuk melihat diagram nilai dan informasi akademik lengkap, buka profil santri melalui halaman Data Siswa.</div>`;
+ openModal('studentPreviewModal');
+}
+async function loadMentors(){
+ // Daftar pembimbing memerlukan sumber penanda peran pembimbing yang dapat dibaca
+ // oleh akun pembimbing. Tidak menebak kolom role yang belum ada pada skema.
+ $('mentorCount').textContent='—';
+ $('mentorCount').title='Sumber daftar akun pembimbing belum tersedia pada skema yang terverifikasi.';
+}
+async function loadSchedules(){
+ const [{data:lessons,error:le},{data:duties,error:de}]=await Promise.all([
+  supabase.from('schedules').select('id,day_name,schedule_type,schedule_time,description,classes(class_name),subjects(subject_name)'),
+  supabase.from('student_duty_schedules').select('id,day_name,description,classes(class_name),students(full_name)')
+ ]);
+ const render=(rows,kind)=>{if(!rows)return '<div class="empty">Jadwal belum dapat dimuat.</div>';if(!rows.length)return '<div class="empty">Belum ada jadwal.</div>';return days.map(day=>{const list=rows.filter(x=>x.day_name===day);if(!list.length)return '';return `<div class="schedule-box"><div class="day">${day}</div>${list.map(x=>`<div class="entry"><b>${esc(kind==='lesson'?(x.description||x.subjects?.subject_name||x.schedule_type||'Kegiatan'):(x.students?.full_name||'Santri'))}</b><br><span>${esc(kind==='lesson'?(x.subjects?.subject_name||x.classes?.class_name||''):(x.classes?.class_name||x.description||''))}${kind==='lesson'&&x.schedule_time?' · '+esc(x.schedule_time):''}</span></div>`).join('')}</div>`}).join('');};
+ $('lessonSchedule').innerHTML=render(le?null:lessons,'lesson');$('dutySchedule').innerHTML=render(de?null:duties,'duty');
+}
+async function openDirectory(type){
+ $('directoryTitle').textContent=type==='students'?'Daftar Seluruh Santri':'Daftar Pembimbing';$('directoryList').innerHTML='<div class="loading">Memuat daftar...</div>';openModal('directoryModal');
+ if(type==='students'){
+  if(!students.length){$('directoryList').innerHTML='<div class="empty">Belum ada data santri.</div>';return;}
+  $('directoryList').innerHTML=students.map(s=>`<div class="person"><img src="${esc(s.profile_photo_path?photoUrl(s.profile_photo_path):fallbackPhoto)}"><div><b>${esc(s.full_name)}</b><small>${esc([s.levels?.level_name,s.classes?.class_name,s.status].filter(Boolean).join(' · '))}</small></div></div>`).join('');
+ }else{
+  $('directoryList').innerHTML='<div class="empty">Daftar seluruh pembimbing belum dapat ditampilkan karena skema yang tersedia pada file lama hanya memverifikasi pembimbing yang sedang login melalui RPC <b>is_active_mentor()</b>, belum menyediakan sumber daftar akun pembimbing beserta foto profilnya. Saya sengaja tidak menebak tabel/kolom agar tidak merusak database.</div>';
+ }
+}
+$('editProfileButton').addEventListener('click',()=>openModal('profileModal'));
+$('saveProfileButton').addEventListener('click',saveProfile);
+$('photoButton').addEventListener('click',()=>$('photoInput').click());
+$('photoInput').addEventListener('change',e=>uploadPhoto(e.target.files[0]));
+$('newAnnouncementTop').addEventListener('click',()=>{openModal('announcementModal');resetAnnouncement();showAnnouncementEditor();});
+$('shareProfileButton').addEventListener('click',()=>{openModal('announcementModal');resetAnnouncement();$('announcementModalTitle').textContent='Daftar Pengumuman';renderAnnouncements();});
+$('openAnnouncements').addEventListener('click',()=>{openModal('announcementModal');resetAnnouncement();$('announcementModalTitle').textContent='Daftar Pengumuman';renderAnnouncements();});
+$('openStudents').addEventListener('click',()=>openDirectory('students'));
+$('openMentors').addEventListener('click',()=>openDirectory('mentors'));
+$('saveAnnouncementButton').addEventListener('click',saveAnnouncement);
+$('cancelAnnouncementButton').addEventListener('click',resetAnnouncement);
+$('logoutButton').addEventListener('click',async()=>{if(!confirm('Keluar dari akun pembimbing?'))return;await supabase.auth.signOut();location.href='index.html';});
+async function initialize(){
+ const {data:{session},error}=await supabase.auth.getSession();if(error)throw error;if(!session){location.href='index.html';return;}currentUser=session.user;
+ const {data:mentor,error:mentorError}=await supabase.rpc('is_active_mentor');if(mentorError)throw mentorError;if(mentor!==true){alert('Halaman ini khusus akun pembimbing aktif.');location.href='index.html';return;}
+ await loadProfile();await Promise.all([loadAnnouncements(),loadStudents(),loadSchedules()]);renderAnnouncements();await loadMentors();
+}
+initialize().catch(e=>{console.error(e);alert('Gagal membuka profil pembimbing: '+e.message);});
 </script>
 </body>
 </html>
