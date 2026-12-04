@@ -36,6 +36,35 @@ main{width:min(100% - 28px,760px);margin:25px auto 55px}.profile{background:var(
 .hc-avg{display:flex;align-items:center;gap:14px}.hc-donut{width:96px;height:96px;border-radius:50%;background:#e9e2d6;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px rgba(31,160,124,.2)}.hc-donut-in{width:72px;height:72px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.hc-donut-in strong{font:700 26px 'Cormorant Garamond',serif;line-height:1;color:#0f3d33}.hc-donut-in small{font-size:7px;color:var(--muted);letter-spacing:1px;margin-top:3px}
 .hc-avg h4{font:700 17px 'Cormorant Garamond',serif;color:#0f3d33;line-height:1.3;margin-bottom:3px}.hc-avg p{font-size:10px;color:var(--muted);line-height:1.7}
 .hc-scores{margin-top:14px;display:grid;gap:11px}.hc-sh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;font-weight:500}.hc-sh strong{min-width:28px;text-align:center;font-size:11px;background:#f1ece1;color:#0f3d33;padding:2px 9px;border-radius:20px}.hc-bar{height:9px;background:#eee9df;border-radius:20px;overflow:hidden}.hc-bar span{display:block;height:100%;width:0;border-radius:20px;transition:width .7s ease}
+/* ===== Tampilan lebih hidup ===== */
+body{background:radial-gradient(ellipse at 0 0,rgba(31,160,124,.15),transparent 36%),radial-gradient(ellipse at 100% 28%,rgba(224,180,93,.2),transparent 32%),#f4f1eb;background-attachment:fixed}
+.topbar{background:linear-gradient(120deg,#0b2f27,#1f7a63);border-bottom:3px solid var(--gold);box-shadow:0 4px 18px rgba(15,61,51,.25)}
+.brand{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}.add-ann,.add-ann small{color:#f0d79c}.add-ann .plus{transition:transform .3s,background .2s}.add-ann:hover .plus{background:#e0b45d;transform:rotate(90deg) scale(1.08)}
+.icon-btn{color:#fff}.icon-btn:hover{background:rgba(255,255,255,.16)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(176,138,75,.5)}50%{box-shadow:0 0 0 9px rgba(176,138,75,0)}}
+.profile,.stories,.shortcuts,.sch-box{animation:rise .6s ease both}.stories{animation-delay:.1s}.shortcuts{animation-delay:.18s}.sch-box.lesson{animation-delay:.26s}.sch-box.duty{animation-delay:.34s}
+.profile{border-top:5px solid var(--gold);background:linear-gradient(160deg,#fff,#fffaf0)}
+.avatar{animation:glow 3s ease-in-out infinite}
+.stat{border-radius:12px;padding:6px 8px;transition:background .2s,transform .2s}.stat:hover{background:#f3ecde;transform:translateY(-2px)}.stat strong{font-size:20px}
+.stat:nth-child(1) strong{color:#e07a2f}.stat:nth-child(2) strong{color:#1fa07c}.stat:nth-child(3) strong{color:#2f86c8}
+.btn{transition:transform .15s,box-shadow .2s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,61,51,.2)}
+.story-circle{background:conic-gradient(#b08a4b,#1fa07c,#e0b45d,#b08a4b);border:0;transition:transform .25s}.story-circle img{border:2px solid #fff}.story:hover .story-circle{transform:scale(1.1) rotate(4deg)}
+.story.add .story-circle{background:#f0eadf;border:1.5px dashed var(--gold)}
+.shortcut{transition:transform .2s,box-shadow .2s,border-color .2s}.shortcut:hover{box-shadow:0 10px 22px rgba(44,33,27,.12)}
+.shortcut .ico{width:44px;height:44px;border-radius:13px;margin:0 auto 8px;display:grid;place-items:center;background:var(--t);color:var(--c);font-size:21px}
+.shortcut:nth-child(1){--c:#2f86c8;--t:#e7f1fb}.shortcut:nth-child(2){--c:#1fa07c;--t:#e1f3ea}.shortcut:nth-child(3){--c:#8a4f9e;--t:#f3e9f7}.shortcut:nth-child(4){--c:#e07a2f;--t:#fdeedd}.shortcut:nth-child(5){--c:#c0475f;--t:#fbe6ea}
+.sch-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px;align-items:start}
+.sch-box{--c:#2f86c8;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;min-width:0}.sch-box.duty{--c:#8a4f9e}
+.sch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.sch-head h3{font:700 22px 'Cormorant Garamond',serif;color:var(--green);margin:0;display:flex;gap:9px;align-items:center}.sch-head h3::before{content:"";width:5px;height:20px;border-radius:5px;background:var(--c)}
+.btn-add{border:0;border-radius:20px;background:var(--c);color:#fff;padding:8px 14px;font-size:10px;font-weight:700;transition:transform .15s,box-shadow .2s}.btn-add:hover{transform:translateY(-1px);box-shadow:0 5px 12px rgba(0,0,0,.2)}
+.sch-scroll{overflow-x:auto}.sch-table{width:100%;border-collapse:collapse;font-size:11px}
+.sch-table th{background:var(--c);color:#fff;text-align:left;padding:10px 12px;font-size:10px;letter-spacing:.5px;white-space:nowrap}
+.sch-table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}.sch-table tbody tr:nth-child(even) td{background:#faf8f3}.sch-table tbody tr:hover td{background:#eef4fa}.sch-table tbody tr:last-child td{border-bottom:0}
+.sch-table small{display:block;color:var(--muted);font-size:9px;margin-top:2px}.sch-table td.loading,.sch-table td.empty{text-align:center}
+.day-chip{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:700;font-size:10px;color:#fff;white-space:nowrap}
+@media(max-width:760px){.sch-grid{grid-template-columns:1fr}}
 @media(max-width:580px){.topbar{height:62px}.brand{font-size:12px;letter-spacing:1px}.add-ann small{font-size:7px}.add-ann .plus{width:34px;height:34px;font-size:25px}main{margin-top:14px}.profile{padding:16px}.profile-head{grid-template-columns:94px 1fr;gap:14px;align-items:start}.avatar-wrap{width:88px;height:88px}.edit-photo{width:29px;height:29px}.handle{font-size:15px}.stats{gap:13px;margin:13px 0}.stat{min-width:48px}.stat strong{font-size:15px}.stat span{font-size:8px}.actions .btn{padding:9px 10px;font-size:9px}.bio{margin-top:16px}.shortcuts{grid-template-columns:repeat(3,1fr)}.schedule-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.stories{gap:13px}}
 </style>
 </head>
@@ -91,11 +120,14 @@ main{width:min(100% - 28px,760px);margin:25px auto 55px}.profile{background:var(
   <a class="shortcut" href="administrasi.html"><span class="ico">▣</span><b>Administrasi</b></a>
 </nav>
 
-<section class="panel">
-  <h2 class="panel-title">Jadwal Mapel & Jadwal Piket</h2>
-  <div class="schedule-grid">
-    <div><h3 class="panel-title" style="font-size:19px">Jadwal Mata Pelajaran</h3><div id="lessonSchedule" class="loading">Memuat jadwal...</div></div>
-    <div><h3 class="panel-title" style="font-size:19px">Jadwal Piket</h3><div id="dutySchedule" class="loading">Memuat jadwal...</div></div>
+<section class="sch-grid">
+  <div class="sch-box lesson">
+    <div class="sch-head"><h3>Jadwal Pelajaran</h3><button class="btn-add" id="addLesson">＋ Tambah</button></div>
+    <div class="sch-scroll"><table class="sch-table"><thead><tr><th>Hari</th><th>Jam</th><th>Pelajaran</th><th>Edit</th><th>Hapus</th></tr></thead><tbody id="lessonRows"><tr><td colspan="5" class="loading">Memuat jadwal...</td></tr></tbody></table></div>
+  </div>
+  <div class="sch-box duty">
+    <div class="sch-head"><h3>Jadwal Piket</h3><button class="btn-add" id="addDuty">＋ Tambah</button></div>
+    <div class="sch-scroll"><table class="sch-table"><thead><tr><th>Hari</th><th>Santri</th><th>Keterangan</th><th>Edit</th><th>Hapus</th></tr></thead><tbody id="dutyRows"><tr><td colspan="5" class="loading">Memuat jadwal...</td></tr></tbody></table></div>
   </div>
 </section>
 </main>
@@ -146,6 +178,19 @@ main{width:min(100% - 28px,760px);margin:25px auto 55px}.profile{background:var(
  <div class="dialog">
   <div class="dialog-head"><h3>Profil Santri</h3><button class="close" data-close="studentPreviewModal">×</button></div>
   <div id="studentPreview"><div class="loading">Memuat profil...</div></div>
+ </div>
+</div>
+
+<!-- Form jadwal -->
+<div class="modal" id="scheduleModal">
+ <div class="dialog">
+  <div class="dialog-head"><h3 id="scheduleTitle">Jadwal</h3><button class="close" data-close="scheduleModal">×</button></div>
+  <div class="field"><label>Hari</label><select id="schDay"></select></div>
+  <div class="field" id="schTimeF"><label>Jam</label><input id="schTime" maxlength="40" placeholder="mis. 07.30 - 09.00"></div>
+  <div class="field" id="schStudentF"><label>Santri</label><select id="schStudent"></select></div>
+  <div class="field"><label id="schDescL">Keterangan</label><input id="schDesc" maxlength="150"></div>
+  <button class="btn" id="saveSchedule">Simpan</button> <button class="btn light" id="cancelSchedule">Batal</button>
+  <div class="status" id="schStatus"></div>
  </div>
 </div>
 
@@ -332,14 +377,63 @@ async function loadMentors(){
  $('mentorCount').textContent='—';
  $('mentorCount').title='Sumber daftar akun pembimbing belum tersedia pada skema yang terverifikasi.';
 }
+const DAY_COLORS={Senin:'#2f86c8',Selasa:'#1fa07c',Rabu:'#e07a2f',Kamis:'#8a4f9e',Jumat:'#0f7a6b',Sabtu:'#c0475f',Minggu:'#b08a4b'};
+let lessons=[],duties=[],schMode=null,schEditing=null;
+const chip=d=>`<span class="day-chip" style="background:${DAY_COLORS[d]||'#888'}">${esc(d||'-')}</span>`;
+const byDay=(a,b)=>days.indexOf(a.day_name)-days.indexOf(b.day_name)||String(a.schedule_time||'').localeCompare(String(b.schedule_time||''));
+const btns=(k,id)=>`<td><button class="mini edit" data-${k}-edit="${esc(id)}">Edit</button></td><td><button class="mini del" data-${k}-del="${esc(id)}">Hapus</button></td>`;
+function renderSchedules(){
+ const row=(rows,empty,fn)=>rows===null?'<tr><td colspan="5" class="empty">Jadwal belum dapat dimuat.</td></tr>':rows.length?[...rows].sort(byDay).map(fn).join(''):`<tr><td colspan="5" class="empty">${empty}</td></tr>`;
+ $('lessonRows').innerHTML=row(lessons,'Belum ada jadwal pelajaran. Tekan Tambah untuk mengisi.',x=>`<tr><td>${chip(x.day_name)}</td><td>${esc(x.schedule_time||'-')}</td><td><b>${esc(x.description||x.subjects?.subject_name||x.schedule_type||'Kegiatan')}</b></td>${btns('l',x.id)}</tr>`);
+ $('dutyRows').innerHTML=row(duties,'Belum ada jadwal piket. Tekan Tambah untuk mengisi.',x=>`<tr><td>${chip(x.day_name)}</td><td><b>${esc(x.students?.full_name||'Santri')}</b>${x.classes?.class_name?`<small>${esc(x.classes.class_name)}</small>`:''}</td><td>${esc(x.description||'-')}</td>${btns('d',x.id)}</tr>`);
+}
 async function loadSchedules(){
- const [{data:lessons,error:le},{data:duties,error:de}]=await Promise.all([
+ const [l,d]=await Promise.all([
   supabase.from('schedules').select('id,day_name,schedule_type,schedule_time,description,classes(class_name),subjects(subject_name)'),
   supabase.from('student_duty_schedules').select('id,day_name,description,classes(class_name),students(full_name)')
  ]);
- const render=(rows,kind)=>{if(!rows)return '<div class="empty">Jadwal belum dapat dimuat.</div>';if(!rows.length)return '<div class="empty">Belum ada jadwal.</div>';return days.map(day=>{const list=rows.filter(x=>x.day_name===day);if(!list.length)return '';return `<div class="schedule-box"><div class="day">${day}</div>${list.map(x=>`<div class="entry"><b>${esc(kind==='lesson'?(x.description||x.subjects?.subject_name||x.schedule_type||'Kegiatan'):(x.students?.full_name||'Santri'))}</b><br><span>${esc(kind==='lesson'?(x.subjects?.subject_name||x.classes?.class_name||''):(x.classes?.class_name||x.description||''))}${kind==='lesson'&&x.schedule_time?' · '+esc(x.schedule_time):''}</span></div>`).join('')}</div>`}).join('');};
- $('lessonSchedule').innerHTML=render(le?null:lessons,'lesson');$('dutySchedule').innerHTML=render(de?null:duties,'duty');
+ lessons=l.error?null:(l.data||[]);duties=d.error?null:(d.data||[]);
+ if(l.error)console.error(l.error);if(d.error)console.error(d.error);
+ renderSchedules();
 }
+$('schDay').innerHTML=days.map(d=>`<option>${d}</option>`).join('');
+function openSchedule(mode,item=null){
+ schMode=mode;schEditing=item;const lesson=mode==='lesson';
+ $('scheduleTitle').textContent=(item?'Edit ':'Tambah ')+(lesson?'Jadwal Pelajaran':'Jadwal Piket');
+ $('schTimeF').style.display=lesson?'':'none';$('schStudentF').style.display=lesson?'none':'';
+ $('schDescL').textContent=lesson?'Pelajaran / kegiatan':'Keterangan';
+ $('schDay').value=item?.day_name||'Senin';$('schTime').value=item?.schedule_time||'';
+ $('schDesc').value=lesson?(item?.description||item?.subjects?.subject_name||''):(item?.description||'');
+ if(!lesson){$('schStudent').innerHTML='<option value="">Pilih santri</option>'+students.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join('');
+  const cur=item?students.find(s=>s.full_name===item.students?.full_name):null;$('schStudent').value=cur?String(cur.id):'';}
+ $('schStatus').textContent='';openModal('scheduleModal');
+}
+async function saveSchedule(){
+ const lesson=schMode==='lesson',day_name=$('schDay').value,description=$('schDesc').value.trim();
+ let payload,table;
+ if(lesson){if(!description){$('schStatus').textContent='Nama pelajaran wajib diisi.';return;}
+  payload={day_name,schedule_time:$('schTime').value.trim()||null,description};table='schedules';}
+ else{const student_id=$('schStudent').value;if(!student_id){$('schStatus').textContent='Pilih santri yang piket.';return;}
+  payload={day_name,student_id,description};table='student_duty_schedules';}
+ const b=$('saveSchedule');b.disabled=true;
+ try{const q=schEditing?supabase.from(table).update(payload).eq('id',schEditing.id):supabase.from(table).insert(payload);
+  const {error}=await q;if(error)throw error;await loadSchedules();closeModal('scheduleModal');}
+ catch(e){$('schStatus').textContent='Gagal menyimpan: '+e.message;}finally{b.disabled=false;}
+}
+async function deleteSchedule(table,id){
+ if(!confirm('Hapus jadwal ini?'))return;
+ const {error}=await supabase.from(table).delete().eq('id',id);if(error){alert('Gagal menghapus: '+error.message);return;}await loadSchedules();
+}
+$('addLesson').addEventListener('click',()=>openSchedule('lesson'));
+$('addDuty').addEventListener('click',()=>openSchedule('duty'));
+$('saveSchedule').addEventListener('click',saveSchedule);
+$('cancelSchedule').addEventListener('click',()=>closeModal('scheduleModal'));
+$('lessonRows').addEventListener('click',e=>{const ed=e.target.closest('[data-l-edit]'),dl=e.target.closest('[data-l-del]');
+ if(ed){const it=(lessons||[]).find(x=>String(x.id)===ed.dataset.lEdit);if(it)openSchedule('lesson',it);}
+ if(dl)deleteSchedule('schedules',dl.dataset.lDel);});
+$('dutyRows').addEventListener('click',e=>{const ed=e.target.closest('[data-d-edit]'),dl=e.target.closest('[data-d-del]');
+ if(ed){const it=(duties||[]).find(x=>String(x.id)===ed.dataset.dEdit);if(it)openSchedule('duty',it);}
+ if(dl)deleteSchedule('student_duty_schedules',dl.dataset.dDel);});
 async function openDirectory(type){
  $('directoryTitle').textContent=type==='students'?'Daftar Seluruh Santri':'Daftar Pembimbing';$('directoryList').innerHTML='<div class="loading">Memuat daftar...</div>';openModal('directoryModal');
  if(type==='students'){
