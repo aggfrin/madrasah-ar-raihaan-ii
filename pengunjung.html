@@ -1,1 +1,431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d33">
+<title>Pengunjung | MADRASAH AR-RAIHAAN II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0f3d33;--green2:#1f7a63;--green3:#1fa07c;--gold:#b08a4b;--gold2:#e0b45d;--blue:#2f86c8;--purple:#8a4f9e;--orange:#e07a2f;--rose:#c0475f;--cream:#f4efe6;--paper:#fff;--brown:#2c211b;--muted:#7b7268;--line:#ece5d9;--shadow:0 8px 26px rgba(15,61,51,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:'Montserrat',sans-serif;font-size:13px;line-height:1.7;color:var(--brown);padding-bottom:78px;
+ background:radial-gradient(ellipse at 0 0,rgba(31,160,124,.15),transparent 38%),radial-gradient(ellipse at 100% 30%,rgba(224,180,93,.18),transparent 32%),var(--cream);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer}
+.ms{letter-spacing:3px;color:var(--muted)}
+
+/* ===== Bar pengunjung & toast ===== */
+.vbar{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#0b2f27;color:#f0d79c;border-top:3px solid var(--gold);font-size:10px;font-weight:600;box-shadow:0 -4px 18px rgba(0,0,0,.25)}
+.vbar span{min-width:0;line-height:1.5}
+.vbar div{display:flex;gap:6px;flex:none}
+.vbar button{border:0;border-radius:20px;padding:8px 12px;background:var(--gold2);color:#0b2f27;font-size:10px;font-weight:700}
+.vbar button.ghost{background:rgba(255,255,255,.14);color:#f0d79c}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);z-index:300;max-width:calc(100vw - 28px);background:#2c211b;color:#fff;padding:11px 16px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Pilihan ===== */
+.wrap{max-width:560px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px 24px}
+.head{text-align:center;margin-bottom:22px}
+.logo{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(145deg,#f0cd85,#b98a3e);display:grid;place-items:center;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.head h1{font:700 34px/1.15 'Cormorant Garamond',serif;color:var(--green);margin:4px 0 6px}
+.head p{font-size:12px;color:var(--muted)}
+.notice{background:#fff3dc;border-left:4px solid var(--gold2);border-radius:12px;padding:12px 14px;font-size:11px;color:#7a6a4d;margin-bottom:18px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:18px;margin-bottom:14px;color:inherit;box-shadow:var(--shadow);transition:transform .15s,box-shadow .2s}
+.choice:hover,.choice:focus-visible{transform:translateY(-2px);box-shadow:0 12px 30px rgba(15,61,51,.14);outline:none}
+.choice.mentor{--c:var(--purple);--t:#f3e9f7}.choice.student{--c:var(--green3);--t:#e1f3ea}
+.ico{width:52px;height:52px;flex:none;border-radius:15px;background:var(--t);color:var(--c);display:grid;place-items:center;font-size:25px}
+.choice strong{display:block;font:700 23px/1.2 'Cormorant Garamond',serif;color:var(--green)}
+.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.arrow{margin-left:auto;color:var(--c);font-size:20px}
+.limits{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.limits h3{font-size:11px;letter-spacing:1px;color:var(--green);margin-bottom:8px}
+.limits li{font-size:11px;color:#6f675b;margin:0 0 4px 16px}
+.back{display:block;text-align:center;margin-top:20px;font-size:12px;font-weight:600;color:var(--green2);text-decoration:none}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;z-index:250;background:rgba(22,34,28,.52);padding:18px;overflow:auto;display:none;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.dialog{width:min(100%,560px);max-height:90vh;overflow:auto;background:#fffdf9;border-radius:16px;padding:21px;box-shadow:0 20px 60px #0003}
+.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.dialog-head h3{font:700 25px 'Cormorant Garamond',serif;color:var(--green)}
+.close{border:0;background:#f0eadf;border-radius:50%;width:32px;height:32px;font-size:19px;color:var(--green)}
+.list{display:grid;gap:9px}
+.person{display:flex;align-items:center;gap:11px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.person img{width:48px;height:48px;border-radius:50%;object-fit:cover;background:#e9dfcc}
+.person b{font-size:12px;color:var(--green)}.person small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.ann{border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:13px;margin-bottom:9px;background:#fff}
+.ann h4{color:var(--green);font-size:12px;margin-bottom:6px}.ann p{white-space:pre-line;font-size:11px;line-height:1.7}.ann time{display:block;color:var(--muted);font-size:9px;margin-top:8px}
+
+/* ===== TAMPILAN PEMBIMBING ===== */
+.m-top{height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 max(14px,calc((100% - 980px)/2));position:sticky;top:0;z-index:30;background:linear-gradient(120deg,#0b2f27,#1f7a63);border-bottom:3px solid var(--gold);box-shadow:0 4px 18px rgba(15,61,51,.25)}
+.m-brand{font-weight:700;letter-spacing:2px;color:#fff;font-size:17px;text-align:center;white-space:nowrap}
+.m-add{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#f0d79c;justify-self:start}
+.m-add .plus{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-size:28px;font-weight:700;display:grid;place-items:center;padding-bottom:3px}
+.m-add small{font-size:8px;font-weight:700;white-space:nowrap}
+.m-out{justify-self:end;border:0;background:transparent;color:#fff;font-size:26px;width:38px;height:38px;border-radius:50%}
+.m-main{width:min(100% - 28px,760px);margin:25px auto 30px}
+.m-profile{background:linear-gradient(160deg,#fff,#fffaf0);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.m-head{display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+.m-avwrap{width:142px;height:142px;position:relative}
+.m-av{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;outline:2px solid var(--gold);background:#e9dfcc}
+.m-edit{position:absolute;right:0;bottom:3px;border:2px solid #fff;border-radius:50%;background:var(--green);color:#fff;width:34px;height:34px;font-size:17px}
+.m-handle{font-size:19px;font-weight:700;color:var(--green)}
+.m-stats{display:flex;gap:clamp(13px,4vw,34px);margin:18px 0 15px}
+.m-stat{border:0;background:none;padding:6px 8px;border-radius:12px;text-align:center;color:var(--brown);min-width:62px;transition:background .2s}
+.m-stat:hover{background:#f3ecde}.m-stat strong{display:block;font-size:20px;color:#000}.m-stat span{font-size:10px;color:var(--muted)}
+.m-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #e2d6c2;background:#f0eadf;color:var(--green);border-radius:8px;padding:10px 15px;font-size:10px;font-weight:700}
+.btn:hover{background:#e7dcc9}
+.m-bio{margin-top:22px;line-height:1.8;font-size:11px}.m-bio p{margin:4px 0}.m-bio .meta{color:var(--muted)}
+.m-stories{display:flex;gap:18px;overflow-x:auto;padding:20px 2px 17px}
+.m-story{border:0;background:none;min-width:75px;max-width:75px;text-align:center;color:var(--brown);padding:0}
+.m-circle{width:66px;height:66px;border-radius:50%;padding:3px;margin:0 auto 7px;display:grid;place-items:center;background:conic-gradient(#b08a4b,#1fa07c,#e0b45d,#b08a4b);overflow:hidden;transition:transform .25s}
+.m-circle img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #fff;background:#e9dfcc}
+.m-story:hover .m-circle{transform:scale(1.1) rotate(4deg)}
+.m-story.add .m-circle{background:#f0eadf;border:1.5px dashed var(--gold);color:var(--green);font-size:30px}
+.m-story small{display:block;font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-short{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0 18px}
+.m-sc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 5px;text-align:center;color:var(--green);box-shadow:0 3px 12px rgba(44,33,27,.03);transition:.2s}
+.m-sc:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 22px rgba(44,33,27,.12)}
+.m-sc .i{width:44px;height:44px;border-radius:13px;margin:0 auto 8px;display:grid;place-items:center;background:var(--t);color:var(--c);font-size:21px}
+.m-sc b{font-size:9px}
+.m-sc:nth-child(1){--c:#2f86c8;--t:#e7f1fb}.m-sc:nth-child(2){--c:#1fa07c;--t:#e1f3ea}.m-sc:nth-child(3){--c:#8a4f9e;--t:#f3e9f7}.m-sc:nth-child(4){--c:#e07a2f;--t:#fdeedd}.m-sc:nth-child(5){--c:#c0475f;--t:#fbe6ea}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.m-box{--c:#2f86c8;background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;min-width:0}.m-box.duty{--c:#8a4f9e}
+.m-bh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px}
+.m-bh h3{font:700 22px 'Cormorant Garamond',serif;color:var(--green);display:flex;gap:9px;align-items:center}.m-bh h3::before{content:"";width:5px;height:20px;border-radius:5px;background:var(--c)}
+.btn-add{border:0;border-radius:20px;background:var(--c);color:#fff;padding:8px 14px;font-size:10px;font-weight:700}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:11px}
+.tbl th{background:var(--c);color:#fff;text-align:left;padding:10px 12px;font-size:10px;white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tbody tr:nth-child(even) td{background:#faf8f3}.tbl tbody tr:last-child td{border-bottom:0}
+.tbl small{display:block;color:var(--muted);font-size:9px}
+.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:700;font-size:10px;color:#fff}
+.mini{border:0;border-radius:6px;padding:7px 10px;font-size:9px;font-weight:700}.mini.edit{background:#eee8dc;color:var(--green)}.mini.del{background:#f5e4df;color:#a13b31}
+.m-foot{text-align:center;padding:22px;background:var(--green);color:#e6ddcd;font-size:9px;line-height:1.8;border-top:3px solid var(--gold)}
+
+/* ===== TAMPILAN SANTRI ===== */
+.s-header{background:linear-gradient(120deg,#0b2f27,#1f7a63);color:#fff;padding:18px 6%;position:relative;overflow:hidden}
+.s-header::after{content:"";position:absolute;right:-50px;top:-90px;width:230px;height:230px;border-radius:50%;background:rgba(224,194,126,.16)}
+.s-hin{position:relative;z-index:1;max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.s-brand{display:flex;align-items:center;gap:13px}
+.s-bi{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f0cd85,#b98a3e);display:grid;place-items:center;font-size:21px}
+.s-brand h2{font:600 25px/1.15 'Cormorant Garamond',serif;letter-spacing:.8px}
+.s-brand small{display:block;color:#cfe5db;font-size:9px;letter-spacing:2px;margin-top:3px}
+.s-hr{font-size:10px;letter-spacing:1.4px;background:rgba(255,255,255,.14);border-radius:30px;padding:8px 15px}
+.s-nav{background:#fff;padding:6px 6%;display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(15,61,51,.06)}
+.s-nav button{border:0;background:none;color:var(--muted);white-space:nowrap;font-size:12px;font-weight:600;padding:10px 15px;border-radius:10px}
+.s-nav button.active{color:#fff;background:var(--green2)}
+.s-cont{max-width:1100px;margin:24px auto;padding:0 20px 30px}
+.s-wel{margin-bottom:20px}.s-wel h1{font:italic 600 44px/1.1 'Cormorant Garamond',serif;color:var(--green)}.s-wel p{color:var(--muted);font-size:12px;margin-top:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.g2.lower{margin-top:18px;align-items:start}
+.card{--c:var(--gold);background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:22px;box-shadow:var(--shadow);overflow:hidden}
+.ctitle{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:18px}
+.ctitle::before{content:"";width:5px;height:20px;border-radius:5px;background:var(--c);flex:none}
+.g2.lower>.card:nth-child(1){--c:var(--orange);grid-column:1/-1;background:linear-gradient(135deg,#fff,#fff6e8)}
+.g2.lower>.card:nth-child(2){--c:var(--blue)}.g2.lower>.card:nth-child(3){--c:var(--purple)}.g2.top>.card:nth-child(2){--c:var(--green3)}
+.idc{padding:0;background:linear-gradient(160deg,#fff,#fffaf0)}
+.idt{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:linear-gradient(115deg,#0f3d33,#1f7a63);color:#fff;position:relative;overflow:hidden}
+.idt .e{color:#f0d79c;font-size:9px;font-weight:700;letter-spacing:2px}
+.idt h3{font:italic 600 30px/1.15 'Cormorant Garamond',serif;margin-top:3px}.idt p{color:#d8ebe3;font-size:10px;margin-top:3px}.idt .st{color:#f0d79c;font-size:32px}
+.idm{display:flex;align-items:center;gap:18px;padding:22px 24px 16px}
+.s-av{width:100px;height:100px;flex:none;border-radius:50%;border:4px solid #fff;outline:3px solid var(--gold2);overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(44,33,27,.15)}
+.s-av img{width:100%;height:100%;object-fit:cover}
+.s-pb{position:absolute;bottom:-4px;right:-4px;width:32px;height:32px;border-radius:50%;border:3px solid #fff;background:var(--orange);color:#fff;font-size:13px;z-index:2}
+.s-avw{position:relative;flex:none}.s-avw .s-av{overflow:hidden}
+.idl{color:var(--orange);font-size:9px;font-weight:700;letter-spacing:1.6px}
+.pi h2{font:600 29px/1.2 'Cormorant Garamond',serif;color:var(--green);margin:4px 0}
+.tag{display:inline-block;margin-top:4px;background:#e1f3ea;color:#1b6a50;border-radius:30px;padding:6px 12px;font-size:10px;font-weight:700}
+.idd{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 24px 18px}
+.dd{display:flex;align-items:center;gap:10px;min-width:0;border-radius:12px;padding:11px}
+.dd:nth-child(1){background:#e7f1fb;--ic:var(--blue)}.dd:nth-child(2){background:#f3e9f7;--ic:var(--purple)}
+.dd>span{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--ic);color:#fff;font-size:16px}
+.dd small{display:block;font-size:9px;letter-spacing:1px;color:var(--muted)}.dd strong{display:block;color:var(--green);font-size:12px}
+.idf{display:flex;gap:10px;margin:0 24px 22px;padding:12px 14px;border-radius:12px;background:#fff3dc;border-left:4px solid var(--gold2)}
+.idf .h{color:var(--rose);font-size:19px}.idf p{color:#7a6a4d;font-size:11px;line-height:1.8;font-style:italic}
+.avg{display:flex;align-items:center;gap:20px}
+.donut{width:128px;height:128px;border-radius:50%;background:#e9e2d6;display:grid;place-items:center;flex:none}
+.donut-in{width:98px;height:98px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-in strong{font:700 36px/1 'Cormorant Garamond',serif;color:var(--green)}.donut-in small{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:4px}
+.avg h3{font:700 21px/1.3 'Cormorant Garamond',serif;color:var(--green);margin-bottom:4px}.avg p{font-size:11px;color:var(--muted);line-height:1.8}
+.sl{margin-top:22px;display:grid;gap:15px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px;font-size:12px;font-weight:500}
+.sh strong{min-width:30px;text-align:center;color:var(--green);background:#f1ece1;padding:3px 10px;border-radius:20px}
+.bar{height:10px;background:#eee9df;border-radius:20px;overflow:hidden}
+.sa{display:flex;gap:14px;padding:15px;border-radius:14px;background:#fff;border:1px solid #f1dfc0;border-left:5px solid var(--orange);margin-bottom:11px}.sa:last-child{margin-bottom:0}
+.sa .ai{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--orange),var(--gold2));color:#fff;font-size:18px;flex:none}
+.sa h4{font-size:13px;margin-bottom:4px;color:var(--green)}.sa p{font-size:12px;color:#6f675b;line-height:1.8;white-space:pre-line}
+.day{padding:12px 0;border-bottom:1px solid var(--line)}.day:last-child{border-bottom:0}
+.day .dh{font-weight:700;font-size:13px;margin-bottom:7px;padding-left:10px;border-left:4px solid var(--dc);color:var(--dc)}
+.day .di{font-size:12px;line-height:1.8;padding:2px 0 2px 13px}.day .di span{font-size:10px;font-weight:600;color:var(--dc)}.day .de{font-size:12px;color:var(--muted);padding-left:13px}
+.pt{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.pt th,.pt td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:12px}
+.pt th{color:#fff;background:var(--purple)}.pt td{color:#6f675b;background:#fff}.pt tr:nth-child(even) td{background:#faf5fc}.pt td:first-child{font-weight:700;color:var(--purple);width:35%}.pt tr:last-child td{border-bottom:0}
+.s-foot{text-align:center;color:var(--muted);font-size:11px;padding:24px 15px;line-height:1.9;font-style:italic;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
+
+/* kartu santri (pratinjau) */
+.hc-top{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;background:linear-gradient(115deg,#0f3d33,#1f7a63);color:#fff;border-radius:12px 12px 0 0}
+.hc-top .e{color:#f0d79c;font-size:8px;font-weight:700;letter-spacing:2px}.hc-top h3{font:italic 700 24px 'Cormorant Garamond',serif;line-height:1.15}
+.hc-main{display:flex;align-items:center;gap:14px;padding:16px 4px 10px}
+.hc-av{width:76px;height:76px;flex:none;border-radius:50%;border:3px solid #fff;outline:3px solid var(--gold2);overflow:hidden}.hc-av img{width:100%;height:100%;object-fit:cover}
+.hc-main h2{font:700 22px 'Cormorant Garamond',serif;color:var(--green)}
+.hc-d{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 4px 14px}
+.hc-d div{border-radius:11px;padding:9px 11px}.hc-d div:nth-child(1){background:#e7f1fb}.hc-d div:nth-child(2){background:#f3e9f7}
+.hc-d small{display:block;font-size:8px;letter-spacing:1px;color:var(--muted)}.hc-d strong{font-size:11px;color:var(--green)}
+.hc-sum{border:1px solid var(--line);border-top:4px solid var(--green3);border-radius:14px;padding:14px}
+
+@media(max-width:760px){
+ .m-grid,.g2{grid-template-columns:1fr;gap:14px}.s-hr{display:none}.s-brand h2{font-size:20px}.s-cont{padding:0 13px 30px;margin-top:18px}.s-wel h1{font-size:34px}
+ .card{padding:18px 16px}.idt,.idm{padding-left:18px;padding-right:18px}.idd{padding:0 18px 16px}.idf{margin:0 18px 18px}.s-av{width:84px;height:84px}.pi h2{font-size:25px}
+ .donut{width:108px;height:108px}.donut-in{width:82px;height:82px}.donut-in strong{font-size:30px}
+}
+@media(max-width:580px){
+ .m-top{height:62px}.m-brand{font-size:12px;letter-spacing:1px}.m-add small{font-size:7px}.m-add .plus{width:34px;height:34px;font-size:25px}.m-main{margin-top:14px}
+ .m-profile{padding:16px}.m-head{grid-template-columns:94px 1fr;gap:14px;align-items:start}.m-avwrap{width:88px;height:88px}.m-edit{width:29px;height:29px}.m-handle{font-size:15px}
+ .m-stats{gap:13px;margin:13px 0}.m-stat{min-width:48px}.m-stat strong{font-size:15px}.m-stat span{font-size:8px}.btn{padding:9px 10px;font-size:9px}.m-short{grid-template-columns:repeat(3,1fr)}.m-stories{gap:13px}
+}
+@media(max-width:360px){.idd{grid-template-columns:1fr}.avg{gap:12px}}
+</style>
+</head>
+<body>
+
+<!-- ============ PILIHAN ============ -->
+<main class="wrap" id="chooser">
+  <div class="head">
+    <div class="logo">✦</div>
+    <span class="eyebrow">MADRASAH AR-RAIHAAN II</span>
+    <h1>Selamat Datang, Pengunjung</h1>
+    <p>Lihat bagaimana sistem pembelajaran kami bekerja.</p>
+  </div>
+  <div class="notice">Anda melihat <b>tampilan contoh</b>. Seluruh data pribadi disembunyikan dengan tanda strip (-), dan semua isi hanya bisa dilihat, tidak bisa diubah.</div>
+
+  <button class="choice mentor" id="goMentor" type="button">
+    <span class="ico">🎓</span>
+    <span><strong>Kunjungi Akun Pembimbing</strong><small>Pengumuman, jadwal, dan daftar santri</small></span>
+    <span class="arrow">›</span>
+  </button>
+  <button class="choice student" id="goStudent" type="button">
+    <span class="ico">📖</span>
+    <span><strong>Kunjungi Akun Santri</strong><small>Profil, ringkasan akademik, dan agenda mingguan</small></span>
+    <span class="arrow">›</span>
+  </button>
+
+  <div class="limits">
+    <h3>AKSES TERBATAS PENGUNJUNG</h3>
+    <ul>
+      <li>Hanya melihat: tidak bisa menambah, mengubah, atau menghapus.</li>
+      <li>Nama, foto, tanggal lahir, bio, dan nilai disembunyikan.</li>
+      <li>Tidak terhubung ke data asli madrasah.</li>
+    </ul>
+  </div>
+  <a class="back" href="index.html">← Kembali ke halaman masuk</a>
+</main>
+
+<!-- ============ TAMPILAN PEMBIMBING ============ -->
+<div id="mentorView" hidden>
+  <header class="m-top">
+    <button class="m-add" data-lock title="Tambah pengumuman"><span class="plus">+</span><small>Tambah pengumuman</small></button>
+    <div class="m-brand">MADRASAH AR-RAIHAAN II</div>
+    <button class="m-out" data-back title="Kembali">⇥</button>
+  </header>
+  <main class="m-main">
+    <section class="m-profile">
+      <div class="m-head">
+        <div class="m-avwrap"><img class="m-av" data-ph alt=""><button class="m-edit" data-lock>✎</button></div>
+        <div>
+          <div class="m-handle ms">- - - - - - -</div>
+          <div class="m-stats">
+            <button class="m-stat" data-open="ann"><strong>3</strong><span>pengumuman</span></button>
+            <button class="m-stat" data-open="students"><strong>6</strong><span>santri</span></button>
+            <button class="m-stat" data-open="mentors"><strong>3</strong><span>pembimbing</span></button>
+          </div>
+          <div class="m-actions">
+            <button class="btn" data-lock>Edit profil</button>
+            <button class="btn" data-open="ann">Lihat pengumuman</button>
+          </div>
+        </div>
+      </div>
+      <div class="m-bio">
+        <p class="ms" style="letter-spacing:2px">Pembimbing - · Usia - tahun · Lahir -</p>
+        <p class="ms">-</p>
+        <p class="meta">MADRASAH AR-RAIHAAN II</p>
+      </div>
+    </section>
+
+    <section class="m-stories" id="mStories"></section>
+
+    <nav class="m-short">
+      <button class="m-sc" data-lock style="border:1px solid var(--line)"><span class="i">♙</span><b>Data Siswa</b></button>
+      <button class="m-sc" data-lock style="border:1px solid var(--line)"><span class="i">✓</span><b>Absensi</b></button>
+      <button class="m-sc" data-lock style="border:1px solid var(--line)"><span class="i">۞</span><b>Hafalan</b></button>
+      <button class="m-sc" data-lock style="border:1px solid var(--line)"><span class="i">▤</span><b>Nilai</b></button>
+      <button class="m-sc" data-lock style="border:1px solid var(--line)"><span class="i">▣</span><b>Administrasi</b></button>
+    </nav>
+
+    <section class="m-grid">
+      <div class="m-box">
+        <div class="m-bh"><h3>Jadwal Pelajaran</h3><button class="btn-add" data-lock>＋ Tambah</button></div>
+        <div class="scroll"><table class="tbl"><thead><tr><th>Hari</th><th>Jam</th><th>Pelajaran</th><th>Edit</th><th>Hapus</th></tr></thead><tbody id="mLessons"></tbody></table></div>
+      </div>
+      <div class="m-box duty">
+        <div class="m-bh"><h3>Jadwal Piket</h3><button class="btn-add" data-lock>＋ Tambah</button></div>
+        <div class="scroll"><table class="tbl"><thead><tr><th>Hari</th><th>Santri</th><th>Keterangan</th><th>Edit</th><th>Hapus</th></tr></thead><tbody id="mDuties"></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <footer class="m-foot">MADRASAH AR-RAIHAAN II<br>Mendidik dengan ilmu, membimbing dengan cinta.</footer>
+</div>
+
+<!-- ============ TAMPILAN SANTRI ============ -->
+<div id="studentView" hidden>
+  <header class="s-header"><div class="s-hin">
+    <div class="s-brand"><div class="s-bi">✦</div><div><h2>MADRASAH AR-RAIHAAN II</h2><small>PORTAL INFORMASI AKADEMIK</small></div></div>
+    <div class="s-hr">PORTAL SANTRI &amp; WALI MURID</div>
+  </div></header>
+  <nav class="s-nav">
+    <button class="active">⌂ Profil</button>
+    <button data-lock>◈ Nilai &amp; Hafalan</button>
+    <button data-lock>▣ Administrasi &amp; Absensi</button>
+  </nav>
+  <main class="s-cont">
+    <div class="s-wel"><h1>Assalamu'alaikum 👋</h1><p>Selamat datang di ruang informasi akademik santri.</p></div>
+    <section class="g2 top">
+      <div class="card idc">
+        <div class="idt"><div><span class="e">MADRASAH AR-RAIHAAN II</span><h3>Profil Santri</h3><p>Setiap anak memiliki perjalanan belajar yang istimewa.</p></div><div class="st">✦</div></div>
+        <div class="idm">
+          <div class="s-avw"><div class="s-av"><img data-ph alt=""></div><button class="s-pb" data-lock>✎</button></div>
+          <div class="pi"><span class="idl">SANTRI MADRASAH</span><h2 class="ms">- - - - - -</h2><span class="tag">Akun santri</span></div>
+        </div>
+        <div class="idd">
+          <div class="dd"><span>▤</span><div><small>KELAS</small><strong class="ms" style="letter-spacing:2px">-</strong></div></div>
+          <div class="dd"><span>✧</span><div><small>TINGKATAN</small><strong>Tingkatan: <span class="ms" style="letter-spacing:2px">-</span></strong></div></div>
+        </div>
+        <div class="idf"><span class="h">♡</span><p>Teruslah belajar, bertumbuh, dan berakhlak mulia. Setiap langkah kecil adalah bagian dari masa depan yang baik.</p></div>
+      </div>
+      <div class="card">
+        <div class="ctitle">RINGKASAN AKADEMIK</div>
+        <div class="avg">
+          <div class="donut"><div class="donut-in"><strong>--</strong><small>RATA-RATA</small></div></div>
+          <div><h3>Nilai disembunyikan</h3><p>Ringkasan perkembangan akademik santri berdasarkan penilaian pembimbing.</p></div>
+        </div>
+        <div class="sl" id="sScores"></div>
+      </div>
+    </section>
+    <section class="g2 lower">
+      <div class="card"><div class="ctitle">📢 PENGUMUMAN MADRASAH</div><div id="sAnn"></div></div>
+      <div class="card"><div class="ctitle">📚 AGENDA KEGIATAN MINGGUAN</div>
+        <p style="font-size:11px;color:var(--muted);line-height:1.7;margin:-6px 0 10px">Jadwal kegiatan rutin santri Madrasah Ar-Raihaan II.</p>
+        <div id="sAgenda"></div></div>
+      <div class="card"><div class="ctitle">✦ JADWAL PIKET MINGGUAN</div>
+        <table class="pt"><thead><tr><th>Hari</th><th>Keterangan</th></tr></thead><tbody id="sPiket"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="s-foot">MADRASAH AR-RAIHAAN II · Portal Informasi Akademik Santri<br>Mengaji dengan cinta, belajar tentang kehidupan.</footer>
+</div>
+
+<!-- ============ Bar, modal, toast ============ -->
+<div class="vbar" id="vbar" hidden>
+  <span>👁 Mode Pengunjung · hanya lihat · data pribadi disembunyikan</span>
+  <div><button class="ghost" id="vBack">← Pilihan</button><button id="vExit">Keluar</button></div>
+</div>
+<div class="modal" id="modal"><div class="dialog">
+  <div class="dialog-head"><h3 id="mTitle"></h3><button class="close" id="mClose" aria-label="Tutup">×</button></div>
+  <div id="mBody"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const DAYS = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+const DC = {Senin:'#2f86c8',Selasa:'#1fa07c',Rabu:'#e07a2f',Kamis:'#8a4f9e',Jumat:'#0f7a6b',Sabtu:'#c0475f',Minggu:'#b08a4b'};
+const PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#e9dfcc"/><circle cx="60" cy="46" r="22" fill="#b08a4b" opacity=".55"/><path d="M16 120c4-30 26-42 44-42s40 12 44 42z" fill="#b08a4b" opacity=".55"/></svg>');
+
+/* Data contoh: hanya hal umum (tanpa data pribadi) */
+const ANN = [
+ ['Selamat datang, pengunjung','Ini tampilan contoh Sistem Informasi Akademik Madrasah Ar-Raihaan II.\nData pribadi disembunyikan.','1 Des 2026'],
+ ['Ujian Hafalan Akhir Semester','Ujian hafalan dilaksanakan pekan depan setelah salat Dzuhur.','28 Nov 2026'],
+ ['Libur Semester','Kegiatan madrasah libur pada 20 Desember – 4 Januari.','20 Nov 2026']
+];
+const LESSONS = [
+ ['Senin','07.30 - 09.00','Tahfidz Juz 30'],['Senin','09.15 - 10.30','Fiqih Dasar'],
+ ['Selasa','07.30 - 09.00',"Baca Tulis Al-Qur'an (BTQ)"],['Rabu','07.30 - 09.00','Akhlak & Adab'],
+ ['Kamis','07.30 - 09.00','Tajwid'],['Jumat','07.30 - 08.30','Muhadharah & Kultum']
+];
+const DUTIES = [['Senin','Menyapu kelas'],['Selasa','Merapikan rak sandal'],['Rabu','Menyiram tanaman'],['Kamis','Membersihkan papan tulis'],['Jumat','Merapikan mushaf']];
+const SCORES = ['Kesopanan','Kemampuan Menghafal','Memahami Materi',"Baca Tulis Al-Qur'an (BTQ)"];
+const BARS = ['#1fa07c,#6fd1a8','#e07a2f,#f4b36a','#2f86c8,#7cbbe8','#8a4f9e,#c08ad0'];
+
+/* ---------- util ---------- */
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+function openModal(title,html){$('mTitle').textContent=title;$('mBody').innerHTML=html;$('modal').classList.add('show');}
+function closeModal(){$('modal').classList.remove('show');}
+$('mClose').onclick=closeModal;
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+
+function show(view){
+  ['chooser','mentorView','studentView'].forEach(v=>$(v).hidden=v!==view);
+  $('vbar').hidden=view==='chooser';
+  closeModal();window.scrollTo(0,0);
+}
+
+/* ---------- render ---------- */
+const annHTML = () => ANN.map(a=>`<article class="ann"><h4>${a[0]}</h4><p>${a[1]}</p><time>${a[2]}</time></article>`).join('');
+const person = (sub) => `<div class="person"><img src="${PH}" alt=""><div><b class="ms" style="letter-spacing:2px">- - - - - -</b><small>${sub}</small></div></div>`;
+const studentCard = () => `
+  <div class="hc-top"><div><span class="e">MADRASAH AR-RAIHAAN II</span><h3>Profil Santri</h3></div><span style="color:#f0d79c;font-size:26px">✦</span></div>
+  <div class="hc-main"><div class="hc-av"><img src="${PH}" alt=""></div><div><span class="idl">SANTRI MADRASAH</span><h2 class="ms">- - - - -</h2></div></div>
+  <div class="hc-d"><div><small>KELAS</small><strong>-</strong></div><div><small>TINGKATAN</small><strong>Tingkatan: -</strong></div></div>
+  <div class="hc-sum"><div class="ctitle" style="margin-bottom:12px;--c:var(--green3)">RINGKASAN AKADEMIK</div>
+   <div class="avg"><div class="donut" style="width:96px;height:96px"><div class="donut-in" style="width:72px;height:72px"><strong style="font-size:26px">--</strong><small style="font-size:7px">RATA-RATA</small></div></div>
+   <div><h3 style="font-size:17px">Nilai disembunyikan</h3><p style="font-size:10px">Hanya contoh tampilan untuk pengunjung.</p></div></div>
+   <div class="sl" style="margin-top:14px;gap:11px">${SCORES.map(s=>`<div><div class="sh" style="font-size:11px"><span>${s}</span><strong>-</strong></div><div class="bar"></div></div>`).join('')}</div></div>`;
+
+function renderMentor(){
+  document.querySelectorAll('[data-ph]').forEach(i=>i.src=PH);
+  $('mStories').innerHTML='<button class="m-story add" data-lock><span class="m-circle">＋</span><small>Tambah santri</small></button>'+
+    Array.from({length:6},()=>`<button class="m-story" data-card><span class="m-circle"><img src="${PH}" alt=""></span><small class="ms" style="letter-spacing:2px">-</small></button>`).join('');
+  $('mLessons').innerHTML=LESSONS.map(l=>`<tr><td><span class="chip" style="background:${DC[l[0]]}">${l[0]}</span></td><td>${l[1]}</td><td><b>${l[2]}</b></td><td><button class="mini edit" data-lock>Edit</button></td><td><button class="mini del" data-lock>Hapus</button></td></tr>`).join('');
+  $('mDuties').innerHTML=DUTIES.map(d=>`<tr><td><span class="chip" style="background:${DC[d[0]]}">${d[0]}</span></td><td><b class="ms" style="letter-spacing:2px">- - - -</b><small>Kelas -</small></td><td>${d[1]}</td><td><button class="mini edit" data-lock>Edit</button></td><td><button class="mini del" data-lock>Hapus</button></td></tr>`).join('');
+}
+function renderStudent(){
+  document.querySelectorAll('[data-ph]').forEach(i=>i.src=PH);
+  $('sScores').innerHTML=SCORES.map((s,i)=>`<div><div class="sh"><span>${s}</span><strong>-</strong></div><div class="bar"><span style="display:block;height:100%;width:0;background:linear-gradient(90deg,${BARS[i]})"></span></div></div>`).join('');
+  $('sAnn').innerHTML=ANN.map(a=>`<div class="sa"><div class="ai">✦</div><div><h4>${a[0]}</h4><p>${a[1]}</p></div></div>`).join('');
+  $('sAgenda').innerHTML=DAYS.map(d=>{
+    const items=LESSONS.filter(l=>l[0]===d);
+    return `<div class="day" style="--dc:${DC[d]}"><div class="dh">${d}</div>`+(items.length?items.map(l=>`<div class="di">${l[2]} <span>• ${l[1]}</span></div>`).join(''):'<div class="de">Tidak ada kegiatan terjadwal.</div>')+'</div>';
+  }).join('');
+  $('sPiket').innerHTML=DAYS.map(d=>`<tr><td>${d}</td><td>${(DUTIES.find(x=>x[0]===d)||[0,'-'])[1]}</td></tr>`).join('');
+}
+renderMentor();renderStudent();
+
+/* ---------- interaksi ---------- */
+$('goMentor').onclick=()=>show('mentorView');
+$('goStudent').onclick=()=>show('studentView');
+$('vBack').onclick=()=>show('chooser');
+$('vExit').onclick=()=>{location.href='index.html';};
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-back]')){show('chooser');return;}
+  if(e.target.closest('[data-lock]')){toast('Mode pengunjung: hanya bisa melihat, tidak bisa mengubah data.');return;}
+  const o=e.target.closest('[data-open]');
+  if(o){
+    const k=o.dataset.open;
+    if(k==='ann')openModal('Daftar Pengumuman',annHTML());
+    if(k==='students')openModal('Daftar Seluruh Santri','<div class="list">'+Array.from({length:6},()=>person('Tingkatan - · Kelas - · Aktif')).join('')+'</div>');
+    if(k==='mentors')openModal('Daftar Pembimbing','<div class="list">'+Array.from({length:3},()=>person('Pembimbing')).join('')+'</div>');
+    return;
+  }
+  if(e.target.closest('[data-card]'))openModal('Profil Santri',studentCard());
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
 
