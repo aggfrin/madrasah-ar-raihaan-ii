@@ -1,10 +1,5 @@
 import { supabase } from "./supabase.js";
 
-/**
- * AUTHENTICATION SERVICE
- * MADRASAH AR-RAIHAAN II
- */
-
 export async function getSession() {
   const { data, error } = await supabase.auth.getSession();
 
@@ -19,10 +14,11 @@ export async function getCurrentUser() {
 }
 
 export async function signIn(email, password) {
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email: email.trim(),
-    password
-  });
+  const { data, error } =
+    await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password
+    });
 
   if (error) throw error;
 
@@ -35,7 +31,6 @@ export async function signIn(email, password) {
       destination
     };
   } catch (error) {
-    // Jangan meninggalkan sesi aktif jika hak akses gagal diverifikasi.
     await supabase.auth.signOut();
     throw error;
   }
@@ -45,47 +40,38 @@ export async function signOut() {
   const { error } = await supabase.auth.signOut();
 
   if (error) throw error;
-
-  window.location.replace("/index.html");
 }
 
-/**
- * Menentukan halaman berdasarkan jenis akun.
- * Mengikuti alur autentikasi sistem sebelumnya.
- */
 export async function resolveDestination(user) {
   if (!user) {
     return "/index.html";
   }
 
-  // 1. Periksa akun pembimbing terlebih dahulu.
+  // Pembimbing
   const { data: isMentor, error: mentorError } =
     await supabase.rpc("is_active_mentor");
 
-  if (mentorError) {
-    throw mentorError;
-  }
+  if (mentorError) throw mentorError;
 
   if (isMentor === true) {
     return "/pembimbing.html";
   }
 
-  // 2. Periksa jenis akun.
-  const { data: profile, error: profileError } = await supabase
-    .from("user_profiles")
-    .select("account_type")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  // Jenis akun
+  const { data: profile, error: profileError } =
+    await supabase
+      .from("user_profiles")
+      .select("account_type")
+      .eq("user_id", user.id)
+      .maybeSingle();
 
-  if (profileError) {
-    throw profileError;
-  }
+  if (profileError) throw profileError;
 
   if (!profile) {
     throw new Error("Profil akun belum ditemukan.");
   }
 
-  // 3. Akun orang tua/wali.
+  // Orang tua
   if (profile.account_type === "parent") {
     const { data: links, error } = await supabase
       .from("parent_student_links")
@@ -100,7 +86,7 @@ export async function resolveDestination(user) {
       : "/isiData.html";
   }
 
-  // 4. Akun santri.
+  // Santri
   if (profile.account_type === "student") {
     const { data: account, error } = await supabase
       .from("student_accounts")
@@ -119,7 +105,5 @@ export async function resolveDestination(user) {
 }
 
 export function onAuthStateChange(callback) {
-  return supabase.auth.onAuthStateChange((event, session) => {
-    callback(event, session);
-  });
+  return supabase.auth.onAuthStateChange(callback);
 }
