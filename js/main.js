@@ -14,11 +14,17 @@ if (!rootElement) {
 }
 
 createRoot(rootElement).render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </BrowserRouter>
-  </React.StrictMode>
+  React.createElement(
+    React.StrictMode,
+    null,
+    React.createElement(
+      BrowserRouter,
+      null,
+      React.createElement(
+        AuthProvider,
+        null,
+        React.createElement(App)
+      )
+    )
+  )
 );
