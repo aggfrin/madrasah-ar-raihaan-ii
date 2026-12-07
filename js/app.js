@@ -11,7 +11,10 @@ import {
   onAuthStateChange
 } from "./auth.js";
 
-import { Navigate, useLocation } from "react-router-dom";
+import {
+  Navigate,
+  useLocation
+} from "react-router-dom";
 
 const AuthContext = createContext(null);
 
@@ -22,7 +25,6 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let mounted = true;
 
-    // Dengarkan perubahan autentikasi.
     const { data: listener } = onAuthStateChange(
       (_event, newSession) => {
         if (!mounted) return;
@@ -32,19 +34,23 @@ export function AuthProvider({ children }) {
       }
     );
 
-    // Ambil sesi saat aplikasi pertama dibuka.
-    getSession()
-      .then((currentSession) => {
+    async function initializeAuth() {
+      try {
+        const currentSession = await getSession();
+
         if (mounted) {
           setSession(currentSession);
         }
-      })
-      .catch((error) => {
+      } catch (error) {
         console.error("Gagal memeriksa sesi:", error);
-      })
-      .finally(() => {
-        if (mounted) setLoading(false);
-      });
+      } finally {
+        if (mounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    initializeAuth();
 
     return () => {
       mounted = false;
@@ -84,10 +90,6 @@ export function useAuth() {
   return context;
 }
 
-/**
- * Melindungi halaman yang hanya boleh dibuka
- * oleh pengguna yang sudah login.
- */
 export function RequireAuth({ children }) {
   const { isAuthenticated, loading } = useAuth();
   const location = useLocation();
