@@ -7,7 +7,13 @@ import App from "../src/App.jsx";
 
 import "../styles/style.css";
 
-createRoot(document.getElementById("root")).render(
+const rootElement = document.getElementById("root");
+
+if (!rootElement) {
+  throw new Error("Elemen root tidak ditemukan.");
+}
+
+createRoot(rootElement).render(
   <React.StrictMode>
     <BrowserRouter>
       <AuthProvider>
