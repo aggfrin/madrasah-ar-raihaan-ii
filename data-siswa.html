@@ -1472,6 +1472,12 @@ function closeForm() {
 async function saveStudent(event) {
   event.preventDefault();
   if (!isMentor) return;
+  async function saveStudent(event) {
+  event.preventDefault();
+
+  alert('Fungsi Simpan berhasil terpanggil.');
+
+  if (!isMentor) return;
 
   const id = $('studentId').value;
   const file = $('studentPhoto').files[0];
