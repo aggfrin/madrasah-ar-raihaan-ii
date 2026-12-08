@@ -1,8 +1,14 @@
 import React, { useState } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
 
 import { signIn } from "../js/auth.js";
 import { RequireAuth } from "../js/app.js";
+
+import MentorDashboard from "./pages/MentorDashboard.jsx";
 
 function LoginPage() {
   const [email, setEmail] = useState("");
@@ -23,7 +29,6 @@ function LoginPage() {
 
     try {
       const result = await signIn(email, password);
-
       window.location.replace(result.destination);
     } catch (error) {
       console.error("Login error:", error);
@@ -110,13 +115,10 @@ function LoginPage() {
   );
 }
 
-function DashboardPage() {
+function ProtectedMentorDashboard() {
   return (
     <RequireAuth>
-      <main className="dashboard">
-        <h1>MADRASAH AR-RAIHAAN II</h1>
-        <p>Selamat datang di sistem informasi madrasah.</p>
-      </main>
+      <MentorDashboard />
     </RequireAuth>
   );
 }
@@ -125,11 +127,15 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LoginPage />} />
-      <Route path="/index.html" element={<LoginPage />} />
+
+      <Route
+        path="/index.html"
+        element={<LoginPage />}
+      />
 
       <Route
         path="/dashboard"
-        element={<DashboardPage />}
+        element={<ProtectedMentorDashboard />}
       />
 
       <Route
