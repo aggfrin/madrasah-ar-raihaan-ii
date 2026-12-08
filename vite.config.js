@@ -24,16 +24,9 @@ export default defineConfig({
     tailwindcss()
   ],
 
-  esbuild: {
-    loader: "jsx",
-    include: /js\/app\.js$/,
-    exclude: []
-  },
-
   build: {
     outDir: "dist",
     emptyOutDir: true,
-
     rollupOptions: {
       input: htmlPages
     }
