@@ -314,11 +314,21 @@ function MentorDashboard() {
                 Aktif
               </div>
 
-              <MentorProfileEditor
-                user={user}
-                profile={profile}
-                onSaved={loadProfile}
-              />
+             <MentorProfileEditor
+  user={user}
+  profile={profile}
+  onSaved={loadProfile}
+/>
+
+<button
+  type="button"
+  className="mentor-lite-button"
+  onClick={() => window.location.href = "/pembimbing.html"}
+>
+  <span>▤</span>
+  TAMPILAN LITE
+  <span>↗</span>
+</button>
             </div>
           </div>
         </section>
