@@ -20,9 +20,7 @@ const htmlPages = Object.fromEntries(
 
 export default defineConfig({
   plugins: [
-    react({
-      include: /\.[jt]sx?$/
-    }),
+    react(),
     tailwindcss()
   ],
 
