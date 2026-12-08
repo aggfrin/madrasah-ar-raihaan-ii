@@ -1100,3 +1100,28 @@
     padding: 21px;
   }
 }
+.mentor-lite-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 16px;
+  border: 1px solid #b08a4b;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #183c32;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mentor-lite-button:hover {
+  background: #183c32;
+  color: #fff;
+  border-color: #183c32;
+}
