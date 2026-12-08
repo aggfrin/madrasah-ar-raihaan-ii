@@ -16,6 +16,12 @@ const MENU = [
     href: "/data-siswa.html"
   },
   {
+    title: "Hubungkan Akun",
+    description: "Hubungkan akun santri dengan wali",
+    icon: "🔗",
+    href: "/hubungkan.html"
+  },
+  {
     title: "Absensi",
     description: "Pantau kehadiran santri",
     icon: "📋",
