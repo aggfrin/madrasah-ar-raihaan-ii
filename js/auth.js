@@ -54,7 +54,7 @@ export async function resolveDestination(user) {
   if (mentorError) throw mentorError;
 
   if (isMentor === true) {
-    return "/pembimbing.html";
+    return "/dashboard";
   }
 
   // Jenis akun
