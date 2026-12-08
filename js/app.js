@@ -71,10 +71,10 @@ export function AuthProvider({ children }) {
     logout
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
+  return React.createElement(
+    AuthContext.Provider,
+    { value },
+    children
   );
 }
 
@@ -91,26 +91,34 @@ export function useAuth() {
 }
 
 export function RequireAuth({ children }) {
-  const { isAuthenticated, loading } = useAuth();
+  const {
+    isAuthenticated,
+    loading
+  } = useAuth();
+
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="app-loading">
-        <div className="loading-spinner" />
-        <p>Memeriksa sesi akun...</p>
-      </div>
+    return React.createElement(
+      "div",
+      { className: "app-loading" },
+      React.createElement("div", {
+        className: "loading-spinner"
+      }),
+      React.createElement(
+        "p",
+        null,
+        "Memeriksa sesi akun..."
+      )
     );
   }
 
   if (!isAuthenticated) {
-    return (
-      <Navigate
-        to="/index.html"
-        replace
-        state={{ from: location }}
-      />
-    );
+    return React.createElement(Navigate, {
+      to: "/index.html",
+      replace: true,
+      state: { from: location }
+    });
   }
 
   return children;
