@@ -270,3 +270,17 @@ footer {
     transform: rotate(360deg);
   }
 }
+.professional-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-color: var(--gold) !important;
+  color: var(--green) !important;
+}
+
+.professional-link:hover {
+  background: var(--green) !important;
+  color: white !important;
+}
