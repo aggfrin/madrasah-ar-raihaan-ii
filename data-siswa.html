@@ -567,7 +567,65 @@ tbody tr:last-child td {
   font-size:17px;
 }
 
-@media(max-width:700px) {
+/* Modal penghubung akun */
+.link-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #14251f88;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.link-modal.show {
+  display: flex;
+}
+
+.link-modal-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--gold-light);
+  border-radius: 17px;
+  padding: 25px;
+  box-shadow: 0 20px 60px #0003;
+}
+
+.link-modal-card h2 {
+  margin-bottom: 7px;
+}
+
+.link-modal-intro {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.link-modal-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.link-modal-actions button {
+  flex: 1;
+}
+
+.link-current {
+  background: #f0eadc;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-bottom: 17px;
+}
+  @media(max-width:700px) {
   header {
     padding:17px 18px;
   }
@@ -782,6 +840,61 @@ tbody tr:last-child td {
     <div class="message" id="pageMessage"></div>
   </section>
 </main>
+  <div class="link-modal" id="linkModal">
+  <div class="link-modal-card">
+    <h2>Hubungkan Akun</h2>
+
+    <p class="link-modal-intro">
+      Hubungkan akun orang tua dan akun santri
+      dengan data santri yang dipilih.
+    </p>
+
+    <div class="link-current" id="linkCurrentInfo">
+      Memeriksa status akun...
+    </div>
+
+    <form id="linkAccountForm">
+      <div class="field">
+        <label for="linkParent">Akun Orang Tua / Wali</label>
+        <select id="linkParent" required>
+          <option value="">Pilih akun wali</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="linkStudent">Akun Santri</label>
+        <select id="linkStudent" required>
+          <option value="">Pilih akun santri</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="linkRelationship">Hubungan Wali</label>
+        <select id="linkRelationship">
+          <option value="Orang tua">Orang tua</option>
+          <option value="Ayah">Ayah</option>
+          <option value="Ibu">Ibu</option>
+          <option value="Wali">Wali</option>
+          <option value="Kakak">Kakak</option>
+        </select>
+      </div>
+
+      <div class="message" id="linkMessage"></div>
+
+      <div class="link-modal-actions">
+        <button type="button" class="btn light"
+          id="closeLinkModal">
+          Batal
+        </button>
+
+        <button type="submit" class="btn gold"
+          id="saveLinkButton">
+          Hubungkan Akun
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
   <div class="profile-preview" id="profilePreview">
   <div class="preview-top">
     <img class="preview-photo" id="previewPhoto" src="" alt="Foto siswa">
@@ -844,6 +957,10 @@ let levels = [];
 let classes = [];
   let previewHideTimer = null;
 let gradeCache = {};
+  let accountProfiles = [];
+let studentAccountLinks = [];
+let parentStudentLinks = [];
+let selectedLinkStudent = null;
 
 const isTouchDevice = () =>
   window.matchMedia('(hover: none), (pointer: coarse)').matches;
@@ -1051,6 +1168,43 @@ async function loadOptions() {
     $('filterClass').add(new Option(item.class_name, item.id));
   });
 }
+  async function loadAccountRelations() {
+  const studentIds = students.map(s => s.id);
+
+  if (!studentIds.length) {
+    accountProfiles = [];
+    studentAccountLinks = [];
+    parentStudentLinks = [];
+    return;
+  }
+
+  const [profileResult, accountResult, parentResult] =
+    await Promise.all([
+      supabase
+        .from('user_profiles')
+        .select('user_id, full_name, whatsapp, account_type')
+        .in('account_type', ['parent', 'student'])
+        .order('full_name'),
+
+      supabase
+        .from('student_accounts')
+        .select('user_id, student_id')
+        .in('student_id', studentIds),
+
+      supabase
+        .from('parent_student_links')
+        .select('parent_user_id, student_id, relationship')
+        .in('student_id', studentIds)
+    ]);
+
+  if (profileResult.error) throw profileResult.error;
+  if (accountResult.error) throw accountResult.error;
+  if (parentResult.error) throw parentResult.error;
+
+  accountProfiles = profileResult.data || [];
+  studentAccountLinks = accountResult.data || [];
+  parentStudentLinks = parentResult.data || [];
+}
 
 async function loadStudents() {
   $('studentList').innerHTML =
@@ -1082,6 +1236,16 @@ async function loadStudents() {
   }
 
   students = data || [];
+  if (isMentor) {
+  try {
+    await loadAccountRelations();
+  } catch (error) {
+    showPageMessage(
+      'Gagal memuat relasi akun: ' + error.message,
+      true
+    );
+  }
+}
 
   await Promise.all(students.map(async student => {
     student.photoUrl = null;
@@ -1176,6 +1340,11 @@ function renderStudents() {
                 data-action="edit" data-id="${s.id}">
                 Edit
               </button>
+
+              <button class="btn small"
+  data-action="connect" data-id="${s.id}">
+  Hubungkan Akun
+</button>
 
               <button class="btn small ${active ? 'red' : 'light'}"
                 data-action="toggle" data-id="${s.id}">
@@ -1367,6 +1536,161 @@ async function toggleStudent(id) {
   await loadStudents();
   showPageMessage(`Status ${student.full_name} berhasil diubah menjadi ${newStatus}.`);
 }
+  function closeLinkModal() {
+  $('linkModal').classList.remove('show');
+  $('linkAccountForm').reset();
+  $('linkMessage').textContent = '';
+  selectedLinkStudent = null;
+}
+
+function showLinkMessage(message, error = false) {
+  $('linkMessage').textContent = message;
+  $('linkMessage').className = 'message' + (error ? ' error' : '');
+}
+
+function openLinkModal(studentId) {
+  if (!isMentor) return;
+
+  const student = students.find(
+    s => String(s.id) === String(studentId)
+  );
+
+  if (!student) return;
+
+  selectedLinkStudent = student;
+
+  const existingAccount = studentAccountLinks.find(
+    item => String(item.student_id) === String(student.id)
+  );
+
+  const existingParents = parentStudentLinks.filter(
+    item => String(item.student_id) === String(student.id)
+  );
+
+  $('linkCurrentInfo').innerHTML = `
+    <strong>Santri:</strong> ${escapeHTML(student.full_name)}
+    <br><strong>Akun santri:</strong>
+    ${existingAccount ? 'Sudah terhubung' : 'Belum terhubung'}
+    <br><strong>Akun wali:</strong>
+    ${existingParents.length} akun terhubung
+  `;
+
+  const parents = accountProfiles.filter(
+    p => p.account_type === 'parent'
+  );
+
+  const usedStudentAccounts = studentAccountLinks.filter(
+    item => String(item.student_id) !== String(student.id)
+  );
+
+  const availableStudents = accountProfiles.filter(p => {
+    if (p.account_type !== 'student') return false;
+
+    return !usedStudentAccounts.some(
+      item => item.user_id === p.user_id
+    );
+  });
+
+  $('linkParent').innerHTML =
+    '<option value="">Pilih akun wali</option>';
+
+  $('linkStudent').innerHTML =
+    '<option value="">Pilih akun santri</option>';
+
+  parents.forEach(p => {
+    $('linkParent').add(
+      new Option(p.full_name || p.user_id, p.user_id)
+    );
+  });
+
+  availableStudents.forEach(p => {
+    $('linkStudent').add(
+      new Option(p.full_name || p.user_id, p.user_id)
+    );
+  });
+
+  if (existingParents.length) {
+    $('linkParent').value = existingParents[0].parent_user_id;
+    $('linkRelationship').value =
+      existingParents[0].relationship || 'Orang tua';
+  }
+
+  if (existingAccount) {
+    $('linkStudent').value = existingAccount.user_id;
+  }
+
+  showLinkMessage('');
+  $('linkModal').classList.add('show');
+}
+
+async function saveAccountLink(event) {
+  event.preventDefault();
+
+  if (!isMentor || !selectedLinkStudent) return;
+
+  const parentId = $('linkParent').value;
+  const studentUserId = $('linkStudent').value;
+  const relationship = $('linkRelationship').value;
+
+  if (!parentId || !studentUserId) {
+    showLinkMessage('Pilih akun wali dan akun santri.', true);
+    return;
+  }
+
+  const button = $('saveLinkButton');
+  button.disabled = true;
+  button.textContent = 'Menghubungkan...';
+
+  try {
+    const { data, error } = await supabase.rpc(
+      'mentor_connect_accounts',
+      {
+        p_student_id: selectedLinkStudent.id,
+        p_parent_user_id: parentId,
+        p_student_user_id: studentUserId,
+        p_relationship: relationship
+      }
+    );
+
+    if (error) throw error;
+
+    showLinkMessage(
+      data || 'Akun berhasil dihubungkan.'
+    );
+
+    await loadStudents();
+
+    setTimeout(() => {
+      closeLinkModal();
+      showPageMessage('Akun wali dan santri berhasil dihubungkan.');
+    }, 1000);
+
+  } catch (error) {
+    showLinkMessage(
+      'Gagal menghubungkan akun: ' + error.message,
+      true
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Hubungkan Akun';
+  }
+}
+
+$('linkAccountForm').addEventListener(
+  'submit',
+  saveAccountLink
+);
+
+$('closeLinkModal').addEventListener(
+  'click',
+  closeLinkModal
+);
+
+$('linkModal').addEventListener('click', event => {
+  if (event.target === $('linkModal')) {
+    closeLinkModal();
+  }
+});
 
 $('addButton').addEventListener('click', () => openForm());
 $('cancelButton').addEventListener('click', closeForm);
@@ -1394,6 +1718,9 @@ $('studentList').addEventListener('click', event => {
 
   if (action === 'toggle') {
     toggleStudent(id);
+  }
+  if (action ==='conect'){
+    openLinkModal(id);
   }
 });
   $('studentList').addEventListener('pointerover', event => {
