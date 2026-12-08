@@ -1,4 +1,5 @@
 import MentorProfileEditor from "./MentorProfileEditor.jsx";
+import AnnouncementManager from "./AnnouncementManager.jsx";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -391,40 +392,10 @@ function MentorDashboard() {
               </div>
             </section>
 
-            <section className="mentor-section">
-              <div className="mentor-section-heading">
-                <div>
-                  <span className="mentor-eyebrow">INFORMASI MADRASAH</span>
-                  <h2>Pengumuman Terbaru</h2>
-                </div>
-              </div>
-
-              {announcements.length ? (
-                <div className="mentor-announcement-list">
-                  {announcements.slice(0, 5).map((item) => (
-                    <article
-                      className="mentor-announcement"
-                      key={item.id}
-                    >
-                      <span className="announcement-mark">✦</span>
-                      <div>
-                        <h3>
-                          {item.title || item.judul || "Pengumuman"}
-                        </h3>
-                        <p>
-                          {item.content || item.description || item.isi || ""}
-                        </p>
-                        <small>{formatDate(item.created_at)}</small>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              ) : (
-                <div className="mentor-empty">
-                  Belum ada pengumuman.
-                </div>
-              )}
-            </section>
+         <AnnouncementManager
+  announcements={announcements}
+  onRefresh={loadAnnouncements}
+/>
           </>
         )}
 
