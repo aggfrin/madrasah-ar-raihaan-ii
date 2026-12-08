@@ -5,7 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./app.js";
 import App from "../src/App.jsx";
 
-import "../styles/style.css";
+import "../css/style.css";
 
 const rootElement = document.getElementById("root");
 
