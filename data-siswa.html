@@ -1476,6 +1476,25 @@ async function saveStudent(event) {
   const id = $('studentId').value;
   const file = $('studentPhoto').files[0];
 
+  const identity = {
+    nik: $('studentNik').value.replace(/\D/g, ''),
+    parent_nik: $('parentNik').value.replace(/\D/g, ''),
+    family_card_number: $('familyCardNumber').value.replace(/\D/g, '')
+  };
+
+  const hasIdentity = Object.values(identity).some(Boolean);
+
+  if (
+    hasIdentity &&
+    Object.values(identity).some(value => !/^\d{16}$/.test(value))
+  ) {
+    showFormMessage(
+      'NIK santri, NIK orang tua, dan nomor KK harus masing-masing berisi 16 digit.',
+      true
+    );
+    return;
+  }
+
   const payload = {
     full_name: $('fullName').value.trim(),
     gender: $('gender').value || null,
@@ -1508,9 +1527,12 @@ async function saveStudent(event) {
   $('saveButton').disabled = true;
   $('saveButton').textContent = 'Menyimpan...';
 
+  let studentDataSaved = false;
+
   try {
     let studentId = id;
 
+    // Simpan data utama santri
     if (id) {
       const { error } = await supabase
         .from('students')
@@ -1529,6 +1551,24 @@ async function saveStudent(event) {
       studentId = data.id;
     }
 
+    studentDataSaved = true;
+
+    // Simpan identitas melalui RPC jika ketiga kolom diisi
+    if (hasIdentity) {
+      const { error: identityError } = await supabase.rpc(
+        'mentor_save_student_identity',
+        {
+          p_student_id: Number(studentId),
+          p_nik: identity.nik,
+          p_parent_nik: identity.parent_nik,
+          p_family_card_number: identity.family_card_number
+        }
+      );
+
+      if (identityError) throw identityError;
+    }
+
+    // Upload foto jika ada
     if (file) {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
       const photoPath = `${studentId}/${Date.now()}-${safeName}`;
@@ -1554,14 +1594,23 @@ async function saveStudent(event) {
     await loadStudents();
 
     showPageMessage(
-      id ? 'Data siswa berhasil diperbarui.' : 'Siswa berhasil ditambahkan.'
+      id
+        ? 'Data siswa dan identitas berhasil diperbarui.'
+        : 'Siswa dan identitas berhasil ditambahkan.'
     );
 
   } catch (error) {
-    showFormMessage('Gagal menyimpan: ' + error.message, true);
+    const message = studentDataSaved
+      ? 'Data utama santri sudah tersimpan, tetapi proses identitas atau foto gagal: '
+      : 'Gagal menyimpan data: ';
+
+    showFormMessage(message + error.message, true);
+
   } finally {
     $('saveButton').disabled = false;
-    $('saveButton').textContent = id ? 'Simpan Perubahan' : 'Simpan Data';
+    $('saveButton').textContent = id
+      ? 'Simpan Perubahan'
+      : 'Simpan Data';
   }
 }
 
