@@ -107,3 +107,31 @@ export async function resolveDestination(user) {
 export function onAuthStateChange(callback) {
   return supabase.auth.onAuthStateChange(callback);
 }
+export async function signUp({
+  fullName,
+  email,
+  password,
+  accountType
+}) {
+  const name = fullName.trim();
+  const cleanEmail = email.trim().toLowerCase();
+
+  if (!["parent", "student"].includes(accountType)) {
+    throw new Error("Jenis akun tidak valid.");
+  }
+
+  const { data, error } = await supabase.auth.signUp({
+    email: cleanEmail,
+    password,
+    options: {
+      data: {
+        full_name: name,
+        account_type: accountType
+      }
+    }
+  });
+
+  if (error) throw error;
+
+  return data;
+}
