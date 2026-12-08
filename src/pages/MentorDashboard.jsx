@@ -1,3 +1,4 @@
+import MentorProfileEditor from "./MentorProfileEditor.jsx";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -300,9 +301,17 @@ function MentorDashboard() {
               )}
             </div>
 
-            <div className="mentor-profile-status">
-              <span className="status-dot" />
-              Aktif
+          <div className="mentor-profile-actions">
+              <div className="mentor-profile-status">
+                <span className="status-dot" />
+                Aktif
+              </div>
+
+              <MentorProfileEditor
+                user={user}
+                profile={profile}
+                onSaved={loadProfile}
+              />
             </div>
           </div>
         </section>
