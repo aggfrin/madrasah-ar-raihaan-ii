@@ -19,7 +19,7 @@ const MENU = [
     title: "Hubungkan Akun",
     description: "Hubungkan akun santri dengan wali",
     icon: "🔗",
-    href: "/hubungkan.html"
+    href: "/data-siswa.html"
   },
   {
     title: "Absensi",
