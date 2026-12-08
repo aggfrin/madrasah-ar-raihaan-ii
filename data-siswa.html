@@ -1413,11 +1413,15 @@ function showFormMessage(message, error = false) {
   $('formMessage').className = 'message' + (error ? ' error' : '');
 }
 
-function openForm(student = null) {
+async function openForm(student = null) {
   if (!isMentor) return;
 
   $('studentForm').reset();
   $('studentId').value = '';
+  $('studentNik').value = '';
+  $('parentNik').value = '';
+  $('familyCardNumber').value = '';
+
   $('formTitle').textContent = student ? 'Edit Data Siswa' : 'Tambah Siswa';
   $('saveButton').textContent = student ? 'Simpan Perubahan' : 'Simpan Data';
   $('studentStatus').value = 'Aktif';
@@ -1435,7 +1439,27 @@ function openForm(student = null) {
 
   showFormMessage('');
   $('studentFormCard').style.display = 'block';
-  $('studentFormCard').scrollIntoView({behavior:'smooth'});
+  $('studentFormCard').scrollIntoView({ behavior: 'smooth' });
+
+  if (student) {
+    showFormMessage('Memuat identitas santri...');
+
+    const { data, error } = await supabase.rpc(
+      'mentor_get_student_identity',
+      { p_student_id: student.id }
+    );
+
+    if (error) {
+      showFormMessage('Gagal memuat identitas: ' + error.message, true);
+      return;
+    }
+
+    $('studentNik').value = data?.nik || '';
+    $('parentNik').value = data?.parent_nik || '';
+    $('familyCardNumber').value = data?.family_card_number || '';
+
+    showFormMessage('');
+  }
 }
 
 function closeForm() {
