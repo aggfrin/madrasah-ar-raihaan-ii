@@ -896,3 +896,207 @@
     padding: 21px;
   }
 }
+/* =================================
+   PENGELOLAAN PENGUMUMAN
+================================= */
+
+.announcement-manager {
+  margin-top: 28px;
+}
+
+.announcement-manager-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.announcement-manager-heading h2 {
+  margin: 5px 0 0;
+  color: #183c32;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+}
+
+.announcement-add-button {
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 3px;
+  background: #183c32;
+  color: #fff;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.announcement-add-button:hover {
+  background: #285547;
+}
+
+.announcement-manager-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.announcement-manager-content h3 {
+  color: #183c32;
+}
+
+.announcement-manager-content p {
+  color: #51483f;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.announcement-manager-content small {
+  color: #81776b;
+}
+
+.announcement-manager-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.announcement-manager-actions button {
+  padding: 7px 13px;
+  border: 1px solid #b08a4b;
+  border-radius: 3px;
+  background: transparent;
+  color: #183c32;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.announcement-manager-actions .announcement-delete-button {
+  border-color: #b65a4d;
+  color: #a13d32;
+}
+
+.announcement-manager-actions button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.announcement-manager-message {
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 3px;
+  background: #fbe9e5;
+  color: #8d3428;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* MODAL */
+
+.announcement-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: rgba(15, 30, 25, .75);
+}
+
+.announcement-modal {
+  width: min(500px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid #b08a4b;
+  border-radius: 5px;
+  background: #fbf8f2;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.announcement-modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.announcement-modal-heading h2 {
+  margin: 0;
+  color: #183c32;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+}
+
+.announcement-modal-heading button {
+  border: 0;
+  background: transparent;
+  color: #81776b;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.announcement-modal form label {
+  display: block;
+  margin: 16px 0 7px;
+  color: #51483f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.announcement-modal form input,
+.announcement-modal form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ded3c0;
+  border-radius: 3px;
+  outline: none;
+  background: #fff;
+  color: #2c211b;
+  font: inherit;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.announcement-modal form textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.announcement-modal form input:focus,
+.announcement-modal form textarea:focus {
+  border-color: #b08a4b;
+}
+
+.announcement-save-button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  border: 0;
+  border-radius: 3px;
+  background: #183c32;
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.announcement-save-button:disabled,
+.announcement-modal-heading button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+@media (max-width: 600px) {
+  .announcement-manager-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .announcement-modal {
+    padding: 21px;
+  }
+}
