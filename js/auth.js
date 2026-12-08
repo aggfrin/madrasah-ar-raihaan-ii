@@ -124,6 +124,7 @@ export async function signUp({
     email: cleanEmail,
     password,
     options: {
+      emailRedirectTo: "https://arraihaan.pages.dev",
       data: {
         full_name: name,
         account_type: accountType
