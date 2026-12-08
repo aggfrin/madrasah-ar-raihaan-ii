@@ -702,7 +702,9 @@ tbody tr:last-child td {
 
 <header>
   <div class="brand">MADRASAH AR-RAIHAAN II</div>
-  <a href="pembimbing.html">← Kembali ke Dashboard</a>
+ <a href="beranda.html" id="dashboardLink">
+  ← Kembali ke Dashboard
+</a>
 </header>
 
 <main>
@@ -1153,6 +1155,9 @@ async function initialize() {
   }
 
   isMentor = mentor === true;
+  $('dashboardLink').href = isMentor
+  ? 'pembimbing.html'
+  : 'beranda.html';
 
   if (isMentor) {
     $('accessNote').textContent =
