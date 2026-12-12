@@ -80,6 +80,10 @@ function MentorDashboard() {
   const [duties, setDuties] = useState([]);
 
   const [activeTab, setActiveTab] = useState("overview");
+  const [selectedStudent, setSelectedStudent] = useState(null);
+const [studentMemorization, setStudentMemorization] = useState([]);
+const [previewLoading, setPreviewLoading] = useState(false);
+const [previewError, setPreviewError] = useState("");
 
   useEffect(() => {
     if (user) loadDashboard();
@@ -159,7 +163,24 @@ function MentorDashboard() {
 
     if (error) throw error;
 
-    setStudents(data || []);
+   const studentsWithPhotos = (data || []).map((student) => {
+  let photoUrl = "";
+
+  if (student.profile_photo_path) {
+    const { data: photo } = supabase.storage
+      .from("student-photos")
+      .getPublicUrl(student.profile_photo_path);
+
+    photoUrl = photo?.publicUrl || "";
+  }
+
+  return {
+    ...student,
+    photoUrl
+  };
+});
+
+setStudents(studentsWithPhotos);
   }
 
   async function loadAnnouncements() {
@@ -214,7 +235,34 @@ function MentorDashboard() {
   function openLegacyPage(href) {
     window.location.href = href;
   }
+async function openStudentPreview(student) {
+  setSelectedStudent(student);
+  setStudentMemorization([]);
+  setPreviewError("");
+  setPreviewLoading(true);
 
+  try {
+    const { data, error } = await supabase
+      .from("memorization_records")
+      .select("material, progress")
+      .eq("student_id", student.id);
+
+    if (error) throw error;
+
+    setStudentMemorization(data || []);
+  } catch (err) {
+    console.error("Gagal memuat hafalan:", err);
+    setPreviewError("Data hafalan belum dapat dimuat.");
+  } finally {
+    setPreviewLoading(false);
+  }
+}
+
+function closeStudentPreview() {
+  setSelectedStudent(null);
+  setStudentMemorization([]);
+  setPreviewError("");
+}
   if (loading) {
     return (
       <div className="mentor-loading">
@@ -434,24 +482,36 @@ function MentorDashboard() {
             {students.length ? (
               <div className="mentor-student-grid">
                 {students.map((student) => (
-                  <article
-                    className="mentor-student-card"
-                    key={student.id}
-                  >
-                    <div className="student-avatar">
-                      {getInitials(student.full_name)}
-                    </div>
+                 <button
+  type="button"
+  className="mentor-student-card"
+  key={student.id}
+  onMouseEnter={() => openStudentPreview(student)}
+  onClick={() => openStudentPreview(student)}
+>
+  <div className="student-avatar">
+    {student.photoUrl ? (
+      <img
+        src={student.photoUrl}
+        alt={student.full_name}
+      />
+    ) : (
+      getInitials(student.full_name)
+    )}
+  </div>
 
-                    <div>
-                      <strong>{student.full_name}</strong>
-                      <p>
-                        {student.classes?.class_name || "Belum ada kelas"}
-                      </p>
-                      <small>
-                        {student.levels?.level_name || "Level belum ditentukan"}
-                      </small>
-                    </div>
-                  </article>
+  <div>
+    <strong>{student.full_name}</strong>
+    <p>
+      {student.classes?.class_name || "Belum ada kelas"}
+    </p>
+    <small>
+      {student.levels?.level_name || "Level belum ditentukan"}
+    </small>
+  </div>
+
+  <span className="student-preview-arrow">↗</span>
+</button>
                 ))}
               </div>
             ) : (
@@ -461,6 +521,125 @@ function MentorDashboard() {
             )}
           </section>
         )}
+        {selectedStudent && (
+  <div
+    className="student-preview-overlay"
+    onClick={closeStudentPreview}
+  >
+    <section
+      className="student-preview-panel"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <button
+        type="button"
+        className="student-preview-close"
+        onClick={closeStudentPreview}
+      >
+        ×
+      </button>
+
+      <div className="student-preview-header">
+        <div className="student-preview-avatar">
+          {selectedStudent.photoUrl ? (
+            <img
+              src={selectedStudent.photoUrl}
+              alt={selectedStudent.full_name}
+            />
+          ) : (
+            getInitials(selectedStudent.full_name)
+          )}
+        </div>
+
+        <div>
+          <span className="mentor-eyebrow">
+            PROFIL AKADEMIK SANTRI
+          </span>
+
+          <h2>{selectedStudent.full_name}</h2>
+
+          <p>
+            {selectedStudent.classes?.class_name || "Belum ada kelas"}
+            {" · "}
+            {selectedStudent.levels?.level_name || "Level belum ditentukan"}
+          </p>
+        </div>
+      </div>
+
+      <div className="student-preview-status">
+        <span>STATUS SANTRI</span>
+        <strong>{selectedStudent.status || "Belum ditentukan"}</strong>
+      </div>
+
+      <div className="student-preview-academic">
+        <span className="mentor-eyebrow">KEMAJUAN HAFALAN</span>
+
+        {#if false}
+        {/if}
+
+        {previewLoading ? (
+          <p>Memuat data hafalan...</p>
+        ) : previewError ? (
+          <p>{previewError}</p>
+        ) : (
+          <>
+            {(() => {
+              const completed = studentMemorization.filter(
+                (item) =>
+                  item.progress?.trim().toLowerCase() === "selesai"
+              ).length;
+
+              const percentage = Math.min(
+                100,
+                Math.round((completed / 60) * 100)
+              );
+
+              return (
+                <>
+                  <div className="student-preview-progress">
+                    <strong>{percentage}%</strong>
+                    <span>{completed} dari 60 materi selesai</span>
+                  </div>
+
+                  <div className="student-preview-progress-track">
+                    <div
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
+                </>
+              );
+            })()}
+          </>
+        )}
+      </div>
+
+      <span className="mentor-eyebrow">
+        AKSES AKADEMIK
+      </span>
+
+      <div className="student-preview-links">
+        {[
+          ["Profil", "profil.html"],
+          ["Nilai Akademik", "nilai.html"],
+          ["Absensi", "absen.html"],
+          ["Hafalan", "hafalan.html"],
+          ["Administrasi", "administrasi.html"]
+        ].map(([label, page]) => (
+          <button
+            type="button"
+            key={page}
+            onClick={() => {
+              window.location.href =
+                `/${page}?student_id=${encodeURIComponent(selectedStudent.id)}`;
+            }}
+          >
+            {label}
+            <span>↗</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  </div>
+)}
 
         {activeTab === "schedules" && (
           <>
