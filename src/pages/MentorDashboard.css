@@ -1319,3 +1319,10 @@
     grid-template-columns: 1fr;
   }
 }
+.student-preview-overlay {
+  pointer-events: none;
+}
+
+.student-preview-panel {
+  pointer-events: auto;
+}
