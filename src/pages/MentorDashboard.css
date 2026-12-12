@@ -1125,3 +1125,197 @@
   color: #fff;
   border-color: #183c32;
 }
+/* KARTU SANTRI INTERAKTIF */
+.mentor-student-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.mentor-student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(24, 60, 50, .13);
+}
+
+.student-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.student-preview-arrow {
+  margin-left: auto;
+  color: #b08a4b;
+}
+
+/* PRATINJAU PROFIL */
+.student-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(12, 28, 23, .62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.student-preview-panel {
+  position: relative;
+  width: min(100%, 540px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 20px;
+  background: #fbf8f0;
+  color: #183c32;
+  box-shadow: 0 24px 70px rgba(0,0,0,.25);
+}
+
+.student-preview-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: 0;
+  background: transparent;
+  color: #183c32;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.student-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0 24px;
+}
+
+.student-preview-avatar {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #183c32;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.student-preview-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.student-preview-header h2 {
+  margin: 6px 0;
+  font-size: 22px;
+}
+
+.student-preview-header p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.student-preview-status,
+.student-preview-academic {
+  padding: 18px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(176,138,75,.25);
+  border-radius: 14px;
+  background: white;
+}
+
+.student-preview-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.student-preview-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.student-preview-progress strong {
+  color: #183c32;
+  font-size: 32px;
+}
+
+.student-preview-progress span {
+  color: #777;
+  font-size: 12px;
+}
+
+.student-preview-progress-track {
+  height: 9px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e9e5db;
+}
+
+.student-preview-progress-track div {
+  height: 100%;
+  border-radius: inherit;
+  background: #b08a4b;
+  transition: width .3s ease;
+}
+
+.student-preview-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.student-preview-links button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px;
+  border: 1px solid rgba(24,60,50,.13);
+  border-radius: 10px;
+  background: white;
+  color: #183c32;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.student-preview-links button:hover {
+  background: #183c32;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .student-preview-panel {
+    padding: 22px 17px;
+  }
+
+  .student-preview-header {
+    align-items: flex-start;
+  }
+
+  .student-preview-avatar {
+    width: 68px;
+    height: 68px;
+  }
+
+  .student-preview-links {
+    grid-template-columns: 1fr;
+  }
+}
