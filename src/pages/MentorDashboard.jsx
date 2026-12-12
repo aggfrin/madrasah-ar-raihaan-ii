@@ -487,7 +487,8 @@ function closeStudentPreview() {
   className="mentor-student-card"
   key={student.id}
   onMouseEnter={() => openStudentPreview(student)}
-  onClick={() => openStudentPreview(student)}
+onMouseLeave={closeStudentPreview}
+onClick={() => openStudentPreview(student)}
 >
   <div className="student-avatar">
     {student.photoUrl ? (
@@ -522,10 +523,10 @@ function closeStudentPreview() {
           </section>
         )}
         {selectedStudent && (
-  <div
-    className="student-preview-overlay"
-    onClick={closeStudentPreview}
-  >
+<div
+  className="student-preview-overlay"
+  onMouseEnter={() => {}}
+>
     <section
       className="student-preview-panel"
       onClick={(event) => event.stopPropagation()}
