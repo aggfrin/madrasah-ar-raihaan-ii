@@ -494,6 +494,11 @@ function closeStudentPreview() {
   className="mentor-student-card"
   key={student.id}
  onMouseEnter={() => openStudentPreview(student)}
+onMouseLeave={(event) => {
+  if (!event.relatedTarget?.closest(".student-preview-panel")) {
+    closeStudentPreview();
+  }
+}}
 onClick={() => openStudentPreview(student)}
 >
   <div className="student-avatar">
