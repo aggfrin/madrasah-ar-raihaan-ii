@@ -573,9 +573,6 @@ function closeStudentPreview() {
       <div className="student-preview-academic">
         <span className="mentor-eyebrow">KEMAJUAN HAFALAN</span>
 
-        {#if false}
-        {/if}
-
         {previewLoading ? (
           <p>Memuat data hafalan...</p>
         ) : previewError ? (
