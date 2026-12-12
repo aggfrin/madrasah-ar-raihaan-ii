@@ -480,14 +480,20 @@ function closeStudentPreview() {
             </div>
 
             {students.length ? (
-              <div className="mentor-student-grid">
+             <div
+  className="mentor-student-grid"
+  onMouseLeave={(event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      closeStudentPreview();
+    }
+  }}
+>
                 {students.map((student) => (
                  <button
   type="button"
   className="mentor-student-card"
   key={student.id}
-  onMouseEnter={() => openStudentPreview(student)}
-onMouseLeave={closeStudentPreview}
+ onMouseEnter={() => openStudentPreview(student)}
 onClick={() => openStudentPreview(student)}
 >
   <div className="student-avatar">
