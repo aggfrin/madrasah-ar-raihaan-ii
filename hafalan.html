@@ -588,11 +588,9 @@ function populateStudentSelect(){
   });
 
   if(students.length){
-    // Baca ID santri yang dikirim dari dashboard pembimbing
     const params = new URLSearchParams(window.location.search);
     const requestedId = params.get('student_id');
 
-    // Pastikan ID tersebut memang ada dalam daftar santri yang boleh diakses
     const selectedStudent = students.find(
       student => String(student.id) === requestedId
     );
@@ -601,26 +599,6 @@ function populateStudentSelect(){
       selectedStudent ? selectedStudent.id : students[0].id
     );
 
-    select.disabled = false;
-  }else{
-    const option = document.createElement('option');
-    option.value = '';
-    option.textContent = 'Belum ada santri yang terhubung';
-    select.appendChild(option);
-    select.disabled = true;
-  }
-}
-
-  students.forEach(student=>{
-    const option = document.createElement('option');
-    option.value = student.id;
-    const className = student.classes?.class_name || '';
-    option.textContent = className ? `${student.full_name} — ${className}` : student.full_name;
-    select.appendChild(option);
-  });
-
-  if(students.length){
-    select.value = String(students[0].id);
     select.disabled = false;
   }else{
     const option = document.createElement('option');
